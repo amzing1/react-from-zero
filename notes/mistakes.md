@@ -66,8 +66,18 @@
 | 2026-11-26 | ref callback cleanup | FocusLab 返回 cleanup 但没把 object ref 置 null；attach 日志为空 | React 19 返回 cleanup 后卸载不再传 null；cleanup 里应手动清空存储的 ref；日志打印 node 才能观察 setup → cleanup → setup | Day 019 review | 2026-11-27 | 已修正（11-27，cleanup 置 null） |
 | 2026-11-26 | useRef 参数求值 | 答「一个执行函数，一个放函数地址」，没说清 useRef 实参每次 render 都会求值 | useState 的函数参数是惰性初始化器，只在挂载时调用（StrictMode 双调用）；useRef 没有该重载，参数表达式每次 render 先执行，只保留首次结果 | Day 019 检查点；Day 020 热身 Q1 | 2026-11-28 | 已复述（11-27 020 热身） |
 | 2026-11-27 | 媒体状态同步 | 认为 play/pause 后手动 toggle state 即可 | 媒体元素的真实状态由事件同步：onPlay / onPause / onEnded / onVolumeChange；play() 返回 Promise 可能被拒绝；UI 状态是外部系统的投影，不是事实来源 | Day 019 热身 Q5 / MediaLab review | 2026-11-28 | 已修正（11-27，代码） |
-| 2026-11-27 | 依赖数组与引用 | 020 自测 Q1 只答了 Object.is 比较规则，没答内联对象/函数每次 render 新引用导致 Effect 每次执行 | 内联对象/函数每次 render 都是新引用 → Object.is 失败 → 每次执行；解法：定义移进 Effect / 组件外、useMemo / useCallback、useEffectEvent（021）；ref.current 变化不触发 Effect | Day 020 自测 Q1 | 2026-11-28 | 部分掌握（11-27） |
+| 2026-11-27 | 依赖数组与引用 | 020 自测 Q1 只答了 Object.is 比较规则，没答内联对象/函数每次 render 新引用导致 Effect 每次执行；11-28 又把 `useRef` 当作稳定依赖的手段 | 内联对象/函数每次 render 都是新引用 → Object.is 失败 → 每次执行；解法：定义移进 Effect / 组件外、useMemo / useCallback、useEffectEvent（021）；ref.current 变化不触发 Effect，不是稳定依赖的工具 | Day 020 自测 Q1；Day 021 热身 Q1 | 2026-11-29 | 部分纠正（11-28） |
 | 2026-11-27 | 订阅 Effect 漏依赖数组 | CleanupLab 初版 Effect 没写 []，等于每次 render 重新订阅 | 只订阅一次的 Effect 必须 [] + cleanup；加 state 展示后能验证 resize 不会重复订阅 | Day 020 代码 review | 2026-11-28 | 已修正（11-27，补 []） |
+| 2026-11-28 | useEffectEvent identity | 自测 Q4 答成「identity 稳定」，紧接着又说「放进依赖每次 render 都执行」，自相矛盾 | 官方：identity intentionally changes every render；正因如此禁止放进依赖；最新值靠内部共享 `ref.impl`，不是靠函数稳定；与 useCallback 的「依赖不变则稳定、必须进依赖」相反 | Day 021 自测 Q4；补测 Q1 | 2026-11-29 | 已纠正（11-28 补测正确） |
+| 2026-11-28 | 内联依赖的解法 | 热身 Q1 把 `useRef` 当成稳定依赖的手段 | 移进 Effect / 组件外；`useMemo` 稳值、`useCallback` 稳函数；读最新值用 `useEffectEvent` 或 ref 最新值模式；`ref.current` 不参与依赖比较 | Day 021 热身 Q1 | 2026-11-29 | 部分纠正（11-28，解法已讲评） |
+| 2026-11-28 | Effect 准入判据与场景 | 自测 Q1 只列了派生、重置两类，漏交互、通知父级、链式、外部 store、初始化 | 判据：组件显示 vs 用户行为；派生→render、重置→key、交互→事件、通知父级→同一事件/受控、链式→合并、外部 store→useSyncExternalStore、初始化→模块级；合法三类：外部系统同步、显示上报、网络同步 + cleanup | Day 021 自测 Q1 | 2026-11-29 | 待复习 |
+| 2026-11-29 | 自定义 Hook 规则与条件调用 | 只答出三条规则，未答出条件调用报错机制 | Hook 状态按调用顺序存在 fiber 的 hook 链表；条件 / 循环 / 提前 return 让第 N 个 Hook 对应错节点或数量不足，报 Rendered fewer/more hooks than expected；use 前缀供 ESLint 识别 | Day 022 自测 Q2；补测 Q1 | 2026-11-30 | 部分掌握（11-29 已讲评） |
+| 2026-11-29 | 自定义 Hook 返回 object | 把对象新引用说成「造成频繁 render」；修复答 useMemo / useCallback | 对象本身不触发 render；影响 Effect deps、memo、useMemo；调用方解构原始值；useMemo 只在必须整体传递且测量到问题时用；useCallback 稳函数不稳对象 | Day 022 自测 Q3；补测 Q2 | 2026-11-30 | 已纠正（11-29 补测正确） |
+| 2026-11-29 | 防抖与 useDeferredValue | 实现没说完，未答两者区别 | useEffect + setTimeout + cleanup；对象引用导致定时器重置；deferred 是并发调度、无固定延迟、可中断 / 放弃；debounce 有固定延迟 | Day 022 自测 Q4；补测 Q3 | 2026-11-30 | 部分纠正（11-29） |
+| 2026-11-29 | useFetch vs Query / Vue composable | 只答竞态，Query 与 Vue 对比未答 | Query 负责缓存 / 去重 / 重试 / 失效 / 分页 / SSR；自造 useFetch 只覆盖 loading / error / data + 竞态；Vue composable 组合响应式对象、自动依赖追踪，React Hook 组合 render 快照与调用顺序 | Day 022 自测 Q6；补测 Q3 | 2026-11-30 | 部分掌握（11-29） |
+| 2026-11-29 | Error Boundary 捕获范围 | 把 use(promise) reject 说成不捕获 | 边界捕获 render / 生命周期 / 构造函数中的错误；use(promise) reject 在 render 抛出，能被捕获；不捕获事件 / 异步 / SSR / 边界自身 | Day 023 自测 Q1；补测 Q1 | 2026-11-30 | 已纠正（11-29） |
+| 2026-11-29 | Error Boundary 重置语义 | 把 reset 说成重置子组件 state；resetKeys 说成重挂载；key 与边界自身报错混淆 | reset 只清边界 error state；子树是否重挂载取决于 fallback 是否卸载；父层 key 强制重挂载边界 + 子树；resetKeys 变化触发 reset（不是 remount）；边界自身抛错需上层边界 | Day 023 自测 Q3；补测 Q2 | 2026-11-30 | 部分掌握（11-29） |
+| 2026-11-29 | lazy 命名导出与 Vue 对照 | 命名导出语法写错；Vue 映射未答 | lazy(() => import('./panels').then(mod => ({ default: mod.NamedPanel })))；加载失败由 Error Boundary；Vue onErrorCaptured / defineAsyncComponent / Suspense 对应边界 / lazy / Suspense | Day 023 自测 Q6；补测 Q3 | 2026-11-30 | 部分掌握（11-29） |
 
 ## 高频错误清单
 
@@ -105,6 +115,21 @@
 | 条件挂载 vs 提前 return | 挂载/卸载 vs 保持挂载；state 与 Effect 行为不同 | 部分掌握（11-24） |
 | reducer 内的随机/时间戳 | 不纯；id/时间戳在事件处理生成，action 携带 | 已修正（11-25） |
 | never 的职责 | 只做编译期穷尽检查；消灭不可能状态靠互斥联合成员 | 已复述（11-25） |
+| useEffectEvent identity | 不稳定，每次 render 都变；不能进依赖；只能在 Effect / Effect Event 内调用 | 已纠正（11-28） |
+| Effect 准入 | 先问「显示 vs 交互」；派生 render、重置 key、交互事件、外部 store 用 useSyncExternalStore | 待复习（11-28） |
+| 内联依赖解法 | 移进 Effect / useMemo / useCallback / useEffectEvent；不是 useRef | 部分纠正（11-28） |
+| 自定义 Hook 规则 | use 前缀、顶层调用、Hook 可调 Hook；条件调用破坏 fiber hook 链表顺序 | 部分掌握（11-29） |
+| Hook 返回 object | 解构原始值；useMemo 仅必要时；useCallback 不解决对象 | 已纠正（11-29） |
+| debounce vs deferred | 固定延迟 vs 并发调度、无固定延迟 | 部分纠正（11-29） |
+| useFetch vs Query | 玩具 vs 生产数据层：缓存 / 去重 / 重试 / SSR | 部分掌握（11-29） |
+
+### 错误与加载
+
+| 错误 | 正确理解 | 状态 |
+|---|---|---|
+| Error Boundary 捕获范围 | render / 生命周期 / 构造函数；不含事件 / 异步 / SSR / 自身 | 已纠正（11-29） |
+| 边界重置 | reset 清错误；key 重挂载；resetKeys 触发 reset | 部分掌握（11-29） |
+| lazy | 顶层声明；命名导出映射；失败由边界兜 | 部分掌握（11-29） |
 
 ### 并发与 React 19
 
@@ -153,3 +178,6 @@
 | 2026-11-26 | 019 热身 + 检查点 + 前三个 demo review | 热身 3.8/5；检查点 state/ref/变量 4/4，useRef 求值时机 0.6；review 发现 render 读 ref、cleanup 未置 null | 已写入错题；019 暂停，下次先修 |
 | 2026-11-27 | 019 收尾：热身 3.9/5、自测 5.1/6、代码 review | render 读 ref / cleanup 已修正；媒体状态改事件驱动；FancyInput 类型与 deps 修正 | 已写入错题；019 完成 |
 | 2026-11-27 | 020 自测（6 题）+ 代码 review | 自测 5.3/6；Q1 漏内联依赖原因；CleanupLab 漏 [] 已修 | 已写入错题；020 完成 |
+| 2026-11-28 | 021 自测（6 题）+ 补测（2 题） | 自测 4.2/6；Q4 identity 答反，Q1 场景不全；补测 2/2 通过 | 已写入错题；021 完成；Q1 场景清单 11-29 复习 |
+| 2026-11-29 | 022 自测（6 题）+ 补测（3 题） | 自测 3.7/6；补测 2.5/3；规则机制、object 引用、debounce/deferred、Query/Vue 是缺口 | 已写入错题；022 完成；11-30 复习 |
+| 2026-11-29 | 023 自测（核心 5 题）+ 补测（3 题） | 首测 3.5/5；补测 2.2/3；捕获范围已纠正；重置语义、Vue 对照仍弱 | 已写入错题；023 完成；11-30 复习 |

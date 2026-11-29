@@ -7,12 +7,12 @@
 ## 当前状态
 
 - **当前阶段**：阶段 1 · React 核心
-- **下一个课时**：021 · useEffect 深入 II：你可能不需要 Effect、useEffectEvent
+- **下一个课时**：024 · 项目 B（下）+ 周复盘
 - **进行中**：无
-- **已完成**：20 / 108
-- **连续学习**：6 天（11-22 至 11-27；11-21 中断）
+- **已完成**：23 / 108
+- **连续学习**：8 天（11-22 至 11-29；11-21 中断）
 - **开始日期**：2026-11-15
-- **最近更新**：2026-11-27
+- **最近更新**：2026-11-29
 - **计划周期**：18 周（每天约 2 小时，每周 6 天）
 
 ## 阶段进度
@@ -20,7 +20,7 @@
 | 阶段 | 课时范围 | 完成 |
 |---|---|---|
 | 0 · 起跑 | 001–006 | 6 / 6 ✅ |
-| 1 · React 核心 | 007–030 | 14 / 24 |
+| 1 · React 核心 | 007–030 | 17 / 24 |
 | 2 · 并发与新范式 | 031–042 | 0 / 12 |
 | 3 · 生态与工程化 | 043–066 | 0 / 24 |
 | 4 · Next.js 与 RSC | 067–078 | 0 / 12 |
@@ -64,9 +64,9 @@
 
 - [x] 019 · useRef、DOM 与 useImperativeHandle（2026-11-27 完成；自测 5.1/6；typecheck/lint/build 通过）
 - [x] 020 · useEffect 深入 I：依赖、清理、闭包、竞态（2026-11-27 完成；自测 5.3/6；typecheck/lint/build 通过）
-- [ ] 021 · useEffect 深入 II：你可能不需要 Effect、useEffectEvent
-- [ ] 022 · 自定义 Hook 设计与 VueUse 对比
-- [ ] 023 · Error Boundary、Suspense、lazy
+- [x] 021 · useEffect 深入 II：你可能不需要 Effect、useEffectEvent（2026-11-28 完成；自测 4.2/6，补测 2/2 通过；构建检查待确认）
+- [x] 022 · 自定义 Hook 设计与 VueUse 对比（2026-11-29 完成；自测 3.7/6，补测 2.5/3 通过；观察与构建检查待确认）
+- [x] 023 · Error Boundary、Suspense、lazy（2026-11-29 完成；自测核心 3.5/5，补测 2.2/3 通过；重置语义待复习；观察与构建检查待确认）
 - [ ] 024 · 项目 B（下）+ 周复盘
 
 **第 5 周 · 组件模式、性能与测试**
@@ -250,19 +250,19 @@
 | 2026-11-25 | 014 | 1) 自动批处理覆盖哪些场景？React 17 vs 18+ 的区别？2) flushSync 做什么？两次独立调用 render 几次？代价是什么？3) 两个兄弟组件共享状态时 state 放哪？提升太高有什么问题？ | 部分完成（11-26 热身 Q4 批处理/flushSync；其余顺延） |
 | 2026-11-26 | 015 | 1) 受控 vs 非受控的区别？文件输入为什么必须非受控？2) 多字段 state 怎么组织？checkbox/radio/select/textarea 各注意什么？3) `v-model` 对应什么？`.trim`/`.number`/`.lazy` 怎么实现？错误对象为什么不进 state？ | 部分完成（11-26 热身 Q3 文件输入正确；只写 value 的警告未答出，顺延） |
 | 2026-11-26 | 016 | 1) useState vs useReducer 怎么选？reducer 适合哪几类场景？2) reducer 为什么必须纯？StrictMode 双调用会暴露什么？连续两次 dispatch，render 几次、reducer 执行几次？3) 判别联合怎么消灭不可能状态？`never` 负责什么？非法转移在哪一层处理？ | 部分完成（11-26 热身 Q2 render 1 次正确；reducer 次数仍答错，顺延） |
-| 2026-11-26 | 017 | 1) Context value 变化时哪些组件重渲染？内联 value 的问题？三种优化？2) React.memo 能阻止 context 更新吗？为什么？3) Context + useReducer 为什么拆 state/dispatch？Vue provide/inject 与 React Context 的差异？ | 部分完成（11-26 热身 Q1 Vue 对比仍不完整，11-29 再测） |
+| 2026-11-26 | 017 | 1) Context value 变化时哪些组件重渲染？内联 value 的问题？三种优化？2) React.memo 能阻止 context 更新吗？为什么？3) Context + useReducer 为什么拆 state/dispatch？Vue provide/inject 与 React Context 的差异？ | 部分完成（11-26 热身 Q1 Vue 对比仍不完整；11-29 未覆盖，顺延） |
 | 2026-11-27 | 005 | 1) 环境变量加载 + strictImportMetaEnv？2) 五层基线/初始化 checklist？3) Profiler 如何定位重渲染？ | 未完成，顺延（11-27 未覆盖） |
 | 2026-11-27 | 006 | 1) Vue 的「细粒度」在哪一层？React 为什么只能组件级重渲染？2) 跳过子组件重渲染的三种手段？useMemo 为什么不算？3) RSC 与 SSR 的区别？Server Component 会 hydrate 吗？ | 未完成，顺延（11-27 未覆盖） |
 | 2026-11-27 | 013 | 1) `useState(expensive())` vs `useState(() => expensive())` 执行次数？StrictMode 差异？2) 为什么直接改 state 不触发更新？Object.is 起什么作用？嵌套对象怎么写不可变更新？3) 三次 `setN(n+1)` vs 三次 `setN(x=>x+1)` 从 0 开始的结果？写出队列过程。 | 未完成，顺延（11-27 未覆盖） |
 | 2026-11-27 | 014 | 1) 自动批处理覆盖哪些场景？React 17 vs 18+ 的区别？2) flushSync 做什么？两次独立调用 render 几次？代价是什么？3) 两个兄弟组件共享状态时 state 放哪？提升太高有什么问题？ | 未完成，顺延（11-27 未覆盖） |
-| 2026-11-28 | 015 | 1) 受控 vs 非受控的区别？文件输入为什么必须非受控？2) 多字段 state 怎么组织？checkbox/radio/select/textarea 各注意什么？3) `v-model` 对应什么？`.trim`/`.number`/`.lazy` 怎么实现？错误对象为什么不进 state？ | 待复习 |
-| 2026-11-28 | 016 | 1) useState vs useReducer？什么时候该用 reducer？2) reducer 为什么必须纯？StrictMode 如何检查？3) 状态机思维：判别联合怎么消灭不可能状态？ | 待复习 |
-| 2026-11-28 | 017 | 1) Context value 变化时哪些组件重渲染？内联 value 的问题？三种优化？2) React.memo 能阻止 context 更新吗？为什么？3) Context + useReducer 为什么拆 state/dispatch？Vue provide/inject 与 React Context 的差异？ | 待复习 |
-| 2026-11-29 | 007 | 1) `<div>` 和 `<Foo>` 编译后第一个参数差在哪？为什么必须大写？2) Fragment 短语法能加 key 吗？`<Fragment key>` 呢？3) `0 && <X />` 渲染什么？为什么？ | 待复习 |
-| 2026-11-29 | 008 | 1) Vue 的具名插槽、作用域插槽在 React 里怎么写？2) 为什么不能直接调用组件函数？3) children 作为 prop 为什么可能减少重渲染？ | 待复习 |
-| 2026-11-29 | 009 | 1) render/commit 各做什么？commit 四个子阶段？哪个可中断？2) 为什么 render 必须纯？StrictMode 下 render/commit/Effect 各几次（开发/生产）？3) 三次 `setN(n+1)` vs 三次 `setN(x=>x+1)` 的结果？为什么？ | 待复习 |
-| 2026-11-29 | 010 | 1) 为什么 index 作为 key 在重排时会出问题？给一个具体场景。2) key 每次 render 都变会怎样？key 能通过 props 拿到吗？3) React 事件监听器挂在哪里？target vs currentTarget？stopPropagation vs preventDefault？ | 待复习 |
-| 2026-11-29 | 011 | 1) 为什么过滤结果要 render 时派生，而不是放 state？2) 受控 vs 非受控：只写 onChange 不写 value 会怎样？清除筛选时为什么必须受控？3) 列表 key 用什么？index 在过滤/重排时为什么出问题？ | 待复习 |
+| 2026-11-28 | 015 | 1) 受控 vs 非受控的区别？文件输入为什么必须非受控？2) 多字段 state 怎么组织？checkbox/radio/select/textarea 各注意什么？3) `v-model` 对应什么？`.trim`/`.number`/`.lazy` 怎么实现？错误对象为什么不进 state？ | 部分完成（11-28 热身 Q4；多字段/修饰符顺延） |
+| 2026-11-28 | 016 | 1) useState vs useReducer？什么时候该用 reducer？2) reducer 为什么必须纯？StrictMode 如何检查？3) 状态机思维：判别联合怎么消灭不可能状态？ | 未完成，顺延（11-28 未覆盖） |
+| 2026-11-28 | 017 | 1) Context value 变化时哪些组件重渲染？内联 value 的问题？三种优化？2) React.memo 能阻止 context 更新吗？为什么？3) Context + useReducer 为什么拆 state/dispatch？Vue provide/inject 与 React Context 的差异？ | 部分完成（11-28 热身 Q5；memo/Provider 对比顺延） |
+| 2026-11-29 | 007 | 1) `<div>` 和 `<Foo>` 编译后第一个参数差在哪？为什么必须大写？2) Fragment 短语法能加 key 吗？`<Fragment key>` 呢？3) `0 && <X />` 渲染什么？为什么？ | 未完成，顺延（11-29 未覆盖） |
+| 2026-11-29 | 008 | 1) Vue 的具名插槽、作用域插槽在 React 里怎么写？2) 为什么不能直接调用组件函数？3) children 作为 prop 为什么可能减少重渲染？ | 未完成，顺延（11-29 未覆盖） |
+| 2026-11-29 | 009 | 1) render/commit 各做什么？commit 四个子阶段？哪个可中断？2) 为什么 render 必须纯？StrictMode 下 render/commit/Effect 各几次（开发/生产）？3) 三次 `setN(n+1)` vs 三次 `setN(x=>x+1)` 的结果？为什么？ | 未完成，顺延（11-29 未覆盖） |
+| 2026-11-29 | 010 | 1) 为什么 index 作为 key 在重排时会出问题？给一个具体场景。2) key 每次 render 都变会怎样？key 能通过 props 拿到吗？3) React 事件监听器挂在哪里？target vs currentTarget？stopPropagation vs preventDefault？ | 未完成，顺延（11-29 未覆盖） |
+| 2026-11-29 | 011 | 1) 为什么过滤结果要 render 时派生，而不是放 state？2) 受控 vs 非受控：只写 onChange 不写 value 会怎样？清除筛选时为什么必须受控？3) 列表 key 用什么？index 在过滤/重排时为什么出问题？ | 未完成，顺延（11-29 未覆盖） |
 | 2026-12-01 | 002 | 1) render/commit 各做什么？2) render 为何必须纯？3) StrictMode 双调用范围与 Effect 处理？ | 待复习 |
 | 2026-12-01 | 013 | 1) `useState(expensive())` vs `useState(() => expensive())` 执行次数？StrictMode 差异？2) 为什么直接改 state 不触发更新？Object.is 起什么作用？嵌套对象怎么写不可变更新？3) 三次 `setN(n+1)` vs 三次 `setN(x=>x+1)` 从 0 开始的结果？写出队列过程。 | 待复习 |
 | 2026-12-01 | 014 | 1) 自动批处理覆盖哪些场景？React 17 vs 18+ 的区别？2) flushSync 做什么？两次独立调用 render 几次？代价是什么？3) 两个兄弟组件共享状态时 state 放哪？提升太高有什么问题？ | 待复习 |
@@ -284,17 +284,29 @@
 | 2026-12-10 | 016 | 1) useState vs useReducer？什么时候该用 reducer？2) reducer 为什么必须纯？StrictMode 如何检查？3) 状态机思维：判别联合怎么消灭不可能状态？ | 待复习 |
 | 2026-12-10 | 017 | 1) Context value 变化时哪些组件重渲染？内联 value 的问题？三种优化？2) React.memo 能阻止 context 更新吗？为什么？3) Context + useReducer 为什么拆 state/dispatch？Vue provide/inject 与 React Context 的差异？ | 待复习 |
 | 2026-11-27 | 018 | 1) 任务数据 / 筛选条件 / 表单草稿 / 派生值各放哪里？判据是什么？为什么频率不是首要判据？2) 一次「前进」会重渲染哪些组件？TaskItem 没订阅 Context 为什么也重渲染？Composer 为什么不会？3) 编辑为什么用本地草稿？直接绑 task 的两种坏结局？ | 部分完成（11-27 热身：Q1 判据仍弱、Q2 正确；Q3 编辑草稿顺延） |
-| 2026-11-29 | 018 | 1) 任务数据 / 筛选条件 / 表单草稿 / 派生值各放哪里？判据是什么？为什么频率不是首要判据？2) 一次「前进」会重渲染哪些组件？TaskItem 没订阅 Context 为什么也重渲染？Composer 为什么不会？3) 编辑为什么用本地草稿？直接绑 task 的两种坏结局？ | 待复习 |
+| 2026-11-29 | 018 | 1) 任务数据 / 筛选条件 / 表单草稿 / 派生值各放哪里？判据是什么？为什么频率不是首要判据？2) 一次「前进」会重渲染哪些组件？TaskItem 没订阅 Context 为什么也重渲染？Composer 为什么不会？3) 编辑为什么用本地草稿？直接绑 task 的两种坏结局？ | 未完成，顺延（11-29 未覆盖） |
 | 2026-12-03 | 018 | 1) 任务数据 / 筛选条件 / 表单草稿 / 派生值各放哪里？判据是什么？为什么频率不是首要判据？2) 一次「前进」会重渲染哪些组件？TaskItem 没订阅 Context 为什么也重渲染？Composer 为什么不会？3) 编辑为什么用本地草稿？直接绑 task 的两种坏结局？ | 待复习 |
 | 2026-12-11 | 018 | 1) 任务数据 / 筛选条件 / 表单草稿 / 派生值各放哪里？判据是什么？为什么频率不是首要判据？2) 一次「前进」会重渲染哪些组件？TaskItem 没订阅 Context 为什么也重渲染？Composer 为什么不会？3) 编辑为什么用本地草稿？直接绑 task 的两种坏结局？ | 待复习 |
-| 2026-11-28 | 019 | 1) useRef vs useState：为什么改 ref.current 不触发渲染？useRef(expensive()) 与 useState(() => expensive()) 的求值差异？state/ref/普通变量各适合什么？2) DOM ref 何时赋值？render 为什么不能读写？ref callback cleanup 在 React 19 / StrictMode 下的行为？3) React 19 ref-as-prop 与 forwardRef；useImperativeHandle 的适用场景与依赖数组；Vue ref()/模板 ref/defineExpose 的对应？ | 待复习 |
+| 2026-11-28 | 019 | 1) useRef vs useState：为什么改 ref.current 不触发渲染？useRef(expensive()) 与 useState(() => expensive()) 的求值差异？state/ref/普通变量各适合什么？2) DOM ref 何时赋值？render 为什么不能读写？ref callback cleanup 在 React 19 / StrictMode 下的行为？3) React 19 ref-as-prop 与 forwardRef；useImperativeHandle 的适用场景与依赖数组；Vue ref()/模板 ref/defineExpose 的对应？ | 部分完成（11-28 热身 Q3；其余顺延） |
 | 2026-11-30 | 019 | 1) useRef vs useState：为什么改 ref.current 不触发渲染？useRef(expensive()) 与 useState(() => expensive()) 的求值差异？state/ref/普通变量各适合什么？2) DOM ref 何时赋值？render 为什么不能读写？ref callback cleanup 在 React 19 / StrictMode 下的行为？3) React 19 ref-as-prop 与 forwardRef；useImperativeHandle 的适用场景与依赖数组；Vue ref()/模板 ref/defineExpose 的对应？ | 待复习 |
 | 2026-12-04 | 019 | 1) useRef vs useState：为什么改 ref.current 不触发渲染？useRef(expensive()) 与 useState(() => expensive()) 的求值差异？state/ref/普通变量各适合什么？2) DOM ref 何时赋值？render 为什么不能读写？ref callback cleanup 在 React 19 / StrictMode 下的行为？3) React 19 ref-as-prop 与 forwardRef；useImperativeHandle 的适用场景与依赖数组；Vue ref()/模板 ref/defineExpose 的对应？ | 待复习 |
 | 2026-12-12 | 019 | 1) useRef vs useState：为什么改 ref.current 不触发渲染？useRef(expensive()) 与 useState(() => expensive()) 的求值差异？state/ref/普通变量各适合什么？2) DOM ref 何时赋值？render 为什么不能读写？ref callback cleanup 在 React 19 / StrictMode 下的行为？3) React 19 ref-as-prop 与 forwardRef；useImperativeHandle 的适用场景与依赖数组；Vue ref()/模板 ref/defineExpose 的对应？ | 待复习 |
-| 2026-11-28 | 020 | 1) useEffect 依赖比较规则：不传 / [] / [a,b]？内联对象/函数为什么每次执行？ref.current 为什么不算依赖？2) cleanup 时机？StrictMode 挂载 setup→cleanup→setup 的目的？闭包陷阱三种解法？3) 请求竞态怎么产生？ignore flag 与 AbortController 的区别？useEffect 与 useLayoutEffect 的选型？ | 待复习 |
+| 2026-11-28 | 020 | 1) useEffect 依赖比较规则：不传 / [] / [a,b]？内联对象/函数为什么每次执行？ref.current 为什么不算依赖？2) cleanup 时机？StrictMode 挂载 setup→cleanup→setup 的目的？闭包陷阱三种解法？3) 请求竞态怎么产生？ignore flag 与 AbortController 的区别？useEffect 与 useLayoutEffect 的选型？ | 部分完成（11-28 热身 Q1/Q2；闭包三解法/useLayoutEffect 顺延） |
 | 2026-11-30 | 020 | 1) useEffect 依赖比较规则：不传 / [] / [a,b]？内联对象/函数为什么每次执行？ref.current 为什么不算依赖？2) cleanup 时机？StrictMode 挂载 setup→cleanup→setup 的目的？闭包陷阱三种解法？3) 请求竞态怎么产生？ignore flag 与 AbortController 的区别？useEffect 与 useLayoutEffect 的选型？ | 待复习 |
 | 2026-12-04 | 020 | 1) useEffect 依赖比较规则：不传 / [] / [a,b]？内联对象/函数为什么每次执行？ref.current 为什么不算依赖？2) cleanup 时机？StrictMode 挂载 setup→cleanup→setup 的目的？闭包陷阱三种解法？3) 请求竞态怎么产生？ignore flag 与 AbortController 的区别？useEffect 与 useLayoutEffect 的选型？ | 待复习 |
 | 2026-12-12 | 020 | 1) useEffect 依赖比较规则：不传 / [] / [a,b]？内联对象/函数为什么每次执行？ref.current 为什么不算依赖？2) cleanup 时机？StrictMode 挂载 setup→cleanup→setup 的目的？闭包陷阱三种解法？3) 请求竞态怎么产生？ignore flag 与 AbortController 的区别？useEffect 与 useLayoutEffect 的选型？ | 待复习 |
+| 2026-11-29 | 021 | 1) 「你可能不需要 Effect」的判据是什么？至少说 5 类坏 Effect 及替代方案；哪些 Effect 是合理的？2) useEffectEvent 与 useCallback / ref 最新值的区别？identity 稳定吗？为什么不能进依赖？只能在哪些地方调用？3) Vue computed / watch / watchEffect 与 React 的对应？为什么 Vue 没有 stale closure，而 React 有？ | 未完成，顺延（11-29 未覆盖） |
+| 2026-12-01 | 021 | 1) 「你可能不需要 Effect」的判据是什么？至少说 5 类坏 Effect 及替代方案；哪些 Effect 是合理的？2) useEffectEvent 与 useCallback / ref 最新值的区别？identity 稳定吗？为什么不能进依赖？只能在哪些地方调用？3) Vue computed / watch / watchEffect 与 React 的对应？为什么 Vue 没有 stale closure，而 React 有？ | 待复习 |
+| 2026-12-05 | 021 | 1) 「你可能不需要 Effect」的判据是什么？至少说 5 类坏 Effect 及替代方案；哪些 Effect 是合理的？2) useEffectEvent 与 useCallback / ref 最新值的区别？identity 稳定吗？为什么不能进依赖？只能在哪些地方调用？3) Vue computed / watch / watchEffect 与 React 的对应？为什么 Vue 没有 stale closure，而 React 有？ | 待复习 |
+| 2026-12-13 | 021 | 1) 「你可能不需要 Effect」的判据是什么？至少说 5 类坏 Effect 及替代方案；哪些 Effect 是合理的？2) useEffectEvent 与 useCallback / ref 最新值的区别？identity 稳定吗？为什么不能进依赖？只能在哪些地方调用？3) Vue computed / watch / watchEffect 与 React 的对应？为什么 Vue 没有 stale closure，而 React 有？ | 待复习 |
+| 2026-11-30 | 022 | 1) 自定义 Hook 的本质与三条规则？条件调用为什么报错（fiber hook 链表）？tuple / object 返回值怎么选？2) useDebouncedValue / useDebouncedCallback 的实现与坑？useDeferredValue 的区别？useEffectEvent 在 Hook 回调里何时可用 / 不可用？3) useLocalStorage / useFetch 的边界（SSR、异常、竞态、卸载、Abort）？为什么生产用 TanStack Query？Vue composable 与 React Hook 的本质差异？ | 待复习 |
+| 2026-12-02 | 022 | 1) 自定义 Hook 的本质与三条规则？条件调用为什么报错（fiber hook 链表）？tuple / object 返回值怎么选？2) useDebouncedValue / useDebouncedCallback 的实现与坑？useDeferredValue 的区别？useEffectEvent 在 Hook 回调里何时可用 / 不可用？3) useLocalStorage / useFetch 的边界（SSR、异常、竞态、卸载、Abort）？为什么生产用 TanStack Query？Vue composable 与 React Hook 的本质差异？ | 待复习 |
+| 2026-12-06 | 022 | 1) 自定义 Hook 的本质与三条规则？条件调用为什么报错（fiber hook 链表）？tuple / object 返回值怎么选？2) useDebouncedValue / useDebouncedCallback 的实现与坑？useDeferredValue 的区别？useEffectEvent 在 Hook 回调里何时可用 / 不可用？3) useLocalStorage / useFetch 的边界（SSR、异常、竞态、卸载、Abort）？为什么生产用 TanStack Query？Vue composable 与 React Hook 的本质差异？ | 待复习 |
+| 2026-12-14 | 022 | 1) 自定义 Hook 的本质与三条规则？条件调用为什么报错（fiber hook 链表）？tuple / object 返回值怎么选？2) useDebouncedValue / useDebouncedCallback 的实现与坑？useDeferredValue 的区别？useEffectEvent 在 Hook 回调里何时可用 / 不可用？3) useLocalStorage / useFetch 的边界（SSR、异常、竞态、卸载、Abort）？为什么生产用 TanStack Query？Vue composable 与 React Hook 的本质差异？ | 待复习 |
+| 2026-11-30 | 023 | 1) Error Boundary 捕获哪些错误、不捕获哪四类？为什么函数组件不能做？getDerivedStateFromError / componentDidCatch 的分工？2) reset / key / resetKeys 的语义与取舍？retry 为什么可能立刻再报错？Suspense 与 Error Boundary 的分工？3) lazy 的原理、命名导出、加载失败处理？use(promise) 的缓存要求？Vue onErrorCaptured / defineAsyncComponent / Suspense 的对应？ | 待复习 |
+| 2026-12-02 | 023 | 1) Error Boundary 捕获哪些错误、不捕获哪四类？为什么函数组件不能做？getDerivedStateFromError / componentDidCatch 的分工？2) reset / key / resetKeys 的语义与取舍？retry 为什么可能立刻再报错？Suspense 与 Error Boundary 的分工？3) lazy 的原理、命名导出、加载失败处理？use(promise) 的缓存要求？Vue onErrorCaptured / defineAsyncComponent / Suspense 的对应？ | 待复习 |
+| 2026-12-06 | 023 | 1) Error Boundary 捕获哪些错误、不捕获哪四类？为什么函数组件不能做？getDerivedStateFromError / componentDidCatch 的分工？2) reset / key / resetKeys 的语义与取舍？retry 为什么可能立刻再报错？Suspense 与 Error Boundary 的分工？3) lazy 的原理、命名导出、加载失败处理？use(promise) 的缓存要求？Vue onErrorCaptured / defineAsyncComponent / Suspense 的对应？ | 待复习 |
+| 2026-12-14 | 023 | 1) Error Boundary 捕获哪些错误、不捕获哪四类？为什么函数组件不能做？getDerivedStateFromError / componentDidCatch 的分工？2) reset / key / resetKeys 的语义与取舍？retry 为什么可能立刻再报错？Suspense 与 Error Boundary 的分工？3) lazy 的原理、命名导出、加载失败处理？use(promise) 的缓存要求？Vue onErrorCaptured / defineAsyncComponent / Suspense 的对应？ | 待复习 |
 
 ## 待解决疑问
 
@@ -305,6 +317,12 @@
 | 2026-11-26 | 11-26 到期复习：015/016/017 与顺延 013/014/003 | 热身覆盖 013/014/015/016/017 部分；003 与其余子题顺延，分批进热身 |
 | 2026-11-26 | 019 暂停：前三个 demo 完成，Media / Imperative / RefLab / 自测未做 | 已收尾（11-27）：5 个 demo、自测 5.1/6、检查通过 |
 | 2026-11-27 | 11-27 到期 005/006/013/014 未覆盖；018 仅覆盖 Q1/Q2 | 顺延分批进热身；018 Q1 已于 020 热身答对，Q3 11-29 再测 |
+| 2026-11-28 | 11-28 到期复习 015/016/017/019/020 | 热身覆盖 015/017/019/020 部分，016 未覆盖；其余子题顺延分批进热身 |
+| 2026-11-28 | 021 代码由 Claude 代写，`typecheck/lint/build` 未执行 | VSCode 诊断为空，不等于完整构建；下次打开项目先确认 |
+| 2026-11-29 | 11-29 到期复习 007–011 / 018 Q3 / 021 / 017 复测未覆盖 | 顺延分批进热身 |
+| 2026-11-29 | 022 运行观察与 `typecheck/lint/build` 未确认 | 下次打开项目先跑；观察日志补记 |
+| 2026-11-29 | 023 retry 行为已确认（count 从 0 开始，子树卸载后重挂载）；`typecheck/lint/build` 未确认 | 下次打开项目先跑；重置语义 11-30 复习 |
+| 2026-11-29 | Error Boundary 重置语义补测仍弱 | 11-30 复习：reset 只清 error state；key 重挂载；resetKeys 触发 reset |
 
 ## 薄弱点与补强
 
@@ -324,7 +342,7 @@
 | useMemo vs memo | 自测 Q2 把 useMemo 当作跳过子组件重渲染的手段 | Day 027 + 11-23 复习 | 待补 |
 | JSX 编译与组件大小写 | 自测 Q2 没答出「字符串 tag vs 变量引用」 | Day 007 已讲；11-23 复习 | 已掌握（11-23，Q1 正确） |
 | Fragment 短语法 key | 自测 Q4 说短语法能加 key | Day 007 已讲；11-23 复习 | 已复述（11-22） |
-| 受控组件 | 011 Q6 曾把非受控重置时点说错；015 自测 Q2/Q3 细节不全，补测通过 | Day 017 + 复习 | 已巩固（11-25），细节待复测 |
+| 受控组件 | 011 Q6 曾把非受控重置时点说错；015 自测 Q2/Q3 细节不全，补测通过；11-28 热身未答出「只写 onChange」的方向 | Day 017 + 复习 | 部分（11-28 已分方向讲评） |
 | 文件输入 | 015 Q4 忘记原因；补测已答出 value 只读/安全限制 | Day 019 + 复习 | 已复述（11-25） |
 | v-model 修饰符 | 015 Q5 `.lazy` 未答；补测 onBlur | Day 015 已讲；11-26 复习 | 已复述（11-25） |
 | Vue provide/inject vs Context | 017 Q6 简化；11-26 第二次热身答出「响应式来自 ref/reactive，与 provide 无关」，但 Context 按 Object.is 通知全体消费者仍未提 | 11-29 复习 + Day 017 | 部分纠正（11-26） |
@@ -338,18 +356,26 @@
 | flushSync 次数 | 014 Q2 以为 flushSync 固定 render 3 次 | Day 014 已讲；11-25 复习 | 已复述（11-24） |
 | index key 机制 | 010 Q1 答得不具体；012 Q5 仍说「跳过 DOM 更新」；013 Q7 已答对 | Day 010 已讲 | 已掌握（11-24） |
 | 事件委托位置 | 热身时说监听器挂在 fiber 节点；自测 Q3 已答对根容器 | Day 010 已讲；11-23 复习 | 已掌握（11-23，Q5 正确） |
-| Hooks 调用规则 | 006 已能正确解释：hook 状态按调用顺序存在 fiber 链表上，条件调用导致节点错位 | 阶段 5 Hooks 源码深化 | 已纠正（11-20） |
+| Hooks 调用规则 | 006 已能正确解释：hook 状态按调用顺序存在 fiber 链表上，条件调用导致节点错位；022 自测只答出规则，未答出报错机制 | 阶段 5 Hooks 源码深化 + 11-30 复习 | 部分掌握（11-29） |
 | reducer 纯度与 StrictMode | 补测只说现象，没说出同引用 bailout 与双调用目的 | Day 016 已讲；11-26 复习 | 已纠正（11-25） |
 | never 的职责 | 把 never 当成消灭不可能状态的工具 | Day 016 已讲；11-26 复习 | 已纠正（11-25） |
 | dispatch 队列语义 | 以为 dispatch 立刻执行 reducer、执行次数固定；11-26 复测 render 1 次对、reducer 次数仍错 | Day 016 已讲；11-29 复习；Day 020/089 深化 | 部分掌握（11-26 复测） |
 | 状态分区判据 | 018 自测 Q1 只用「变化频率」；11-27 020 热身完整答出判据 | 11-29 复习 | 已纠正（11-27） |
-| Context 重渲染机制 | 018 自测 Q4 混同；11-27 复测机制正确，漏「稳定 children」 | 11-29 复习 + Day 027 | 部分纠正（11-27） |
+| Context 重渲染机制 | 018 自测 Q4 混同；11-27 复测机制正确，漏「稳定 children」；11-28 热身仍说「消费者 + 后代」，需精确为「只调度消费者，后代按普通规则」 | 11-29 复习 + Day 027 | 部分纠正（11-28） |
 | Pinia actions 映射 | 018 自测 Q5 把 actions 直接等同 dispatch | 018 复习 | 部分掌握（11-26） |
 | 编辑草稿本地化 | 018 自测 Q6 未答出两种坏结局；11-27 复测只答出一种 | 11-29 复习 | 部分掌握（11-27） |
 | render 期间读 ref | 019 RefVsStateLab 在 JSX 中直接读 countRef.current | 019 收尾修正 + 复习 | 已修正（11-27，state 快照） |
 | ref callback cleanup | 019 FocusLab 返回 cleanup 但未清空 object ref，attach 日志为空 | 019 收尾修正 | 已修正（11-27，cleanup 置 null） |
 | useRef 参数求值 | 019 检查点答「保存函数地址」；11-27 020 热身已完整答对 | 11-28 复习 | 已复述（11-27） |
-| 内联对象 / 函数依赖 | 020 自测 Q1 只答比较规则，没答引用变化导致每次执行 | 021 + 11-28 复习 | 部分掌握（11-27） |
+| 内联对象 / 函数依赖 | 020 自测 Q1 只答比较规则；11-28 热身又把 `useRef` 当成稳定依赖的手段 | 021 + 11-29 复习 | 部分纠正（11-28，解法已讲评） |
+| useEffectEvent identity | 021 自测 Q4 答成「identity 稳定」，与「进依赖每次 render 都执行」自相矛盾 | 021 补测 + 11-29 复习 | 已纠正（11-28，补测 2/2） |
+| Effect 准入判据与场景 | 021 自测 Q1 只列派生 / 重置两类，漏交互、通知父级、链式、外部 store、初始化 | 11-29 复习 + 021 | 部分掌握（11-28） |
+| 自定义 Hook 返回 object | 022 自测把「对象新引用」说成频繁 render；修复误答 useMemo / useCallback | 11-30 复习 + 022 | 已纠正（11-29 补测正确） |
+| 防抖 vs useDeferredValue | 022 自测实现未说全，未答两者区别；补测基本正确 | 11-30 复习 | 部分纠正（11-29） |
+| 自造 useFetch vs Query | 022 自测 Q6 0.4，只答竞态；Query 的缓存 / 去重 / 重试 / SSR 与 Vue composable 对比未答全 | 11-30 复习 + Day 049 | 部分掌握（11-29） |
+| Error Boundary 捕获范围 | 023 自测 Q1 把 use(promise) reject 说成不捕获 | 11-30 复习 + 023 | 已纠正（11-29 补测） |
+| Error Boundary 重置语义 | 023 自测 Q3 / 补测 Q2 把 reset 说成重置子组件 state；resetKeys 说成重挂载；key 与边界自身错误混淆 | 11-30 复习 + 023 | 部分掌握（11-29） |
+| lazy / Vue 对照 | 023 自测 Q6 命名导出写错、Vue 映射未答 | 11-30 复习 + 阶段 4 | 部分掌握（11-29） |
 | 媒体状态同步 | 11-27 热身 Q5 答「每次调用手动同步」，忽略 play() Promise 拒绝与事件驱动 | 019 复习 + Day 020 | 已修正（11-27，代码） |
 
 ## 诊断结果（Day 001 填写）
@@ -384,3 +410,6 @@
 | 2026-11-26 | 019 | useRef、DOM 与 useImperativeHandle | ~1h（暂停） | 热身 3.8/5；RefVsState/Focus/Measure 三个 demo；review 指出 render 读 ref、cleanup 未置 null；待 Media/Imperative/RefLab/自测/检查 |
 | 2026-11-27 | 019 | useRef、DOM 与 useImperativeHandle（收尾） | ~1.5h | 热身 3.9/5；完成 Media/Imperative/FancyInput，媒体状态改事件驱动；自测 5.1/6；typecheck/lint/build 通过 |
 | 2026-11-27 | 020 | useEffect 深入 I：依赖、清理、闭包、竞态 | ~2h | 热身 4.5/5；Deps/Closure/Race/Cleanup 四个 demo；修正 CleanupLab 漏 []；自测 5.3/6；typecheck/lint/build 通过 |
+| 2026-11-28 | 021 | useEffect 深入 II：你可能不需要 Effect、useEffectEvent | ~1.5h | 热身 4.0/5；12 类坏 Effect 与替代；useEffectEvent 规则与实现；用户完成 DerivedLab，Claude 代写 Reset/Notify/EffectEventLab；自测 4.2/6，补测 2/2 通过；构建检查待确认 |
+| 2026-11-29 | 022 | 自定义 Hook 设计与 VueUse 对比 | ~2h（跨 11-28/29） | 用户实现 useDebouncedValue / useDebouncedCallback / useLocalStorage / useFetch；Claude 修正 localStorage、扩展 useFetch、补 demo；自测 3.7/6，补测 2.5/3 通过；观察与构建检查待确认 |
+| 2026-11-29 | 023 | Error Boundary、Suspense、lazy | ~1.5h | 用户实现 ErrorBoundary / BuggyCounter / EventErrorDemo + App 组合；review 修正 catch any / console.error；自测核心 3.5/5，补测 2.2/3 通过；重置语义待复习；观察与构建检查待确认 |

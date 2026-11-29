@@ -98,6 +98,46 @@
 | `onMounted` / `onUnmounted` | `useEffect(..., [])` + cleanup | React 用同一套机制 |
 | 自动依赖追踪 | 手动依赖数组 | 引用变化也会触发 React Effect；Vue 按属性依赖触发 |
 
+### Day 021 补充：computed / watch 与「不需要 Effect」
+
+| Vue | React | 关键差异 |
+|---|---|---|
+| `computed` | render 派生 / `useMemo` | Vue 自动追踪并缓存；React 默认每次 render 重算，贵才 memo |
+| `watch(..., { immediate: true })` 同步派生 | 通常不需要 Effect | 派生直接 render 算；Effect 只同步外部系统 |
+| `watch` 里发请求 | `useEffect` + cleanup（或 Query / 框架 loader） | 随参数变化的请求是 Effect 的合法特例 |
+| watch 回调读最新响应式值 | `useEffectEvent` / ref 最新值 | Vue 持有稳定 ref/proxy，执行时读 `.value`；React 闭包捕获某次 render 的变量 |
+| `onMounted` 初始化应用 | 模块级初始化 | React 的 mount Effect 在 StrictMode 下双调用 |
+
+Vue 不是天生免疫 stale closure：如果在 setup 时把响应式对象解构成原始值保存，同样会失去响应性。关键在于「稳定引用 + 调用时读取」。React 的 render 作用域变量每次都是新的，Effect 闭包捕获的是快照；`useEffectEvent` 用共享 `ref.impl` 让旧函数读到最新回调。
+
+> 判断口诀：**能算的 render 算，用户做的进事件，换实例用 key，只有同步外部系统才用 Effect。**
+
+### Day 022 补充：自定义 Hook 与 Vue composable
+
+| Vue composable / VueUse | React 自定义 Hook | 关键差异 |
+|---|---|---|
+| `useCounter` 返回 ref | `useCounter` 返回当前 render 的值 | Vue 持有稳定响应式对象；React 每次 render 生成快照 |
+| 解构需 `toRefs` 保响应性 | 直接解构值 / 函数 | React 无自动解包；解构的是当次快照 |
+| `watchEffect` 自动依赖追踪 | 手动 deps | Vue 自动收集；React 靠引用比较 |
+| `refDebounced` / `useDebounceFn` | `useDebouncedValue` / `useDebouncedCallback` | 防抖值 vs 防抖函数；React 回调要 ref 取最新 |
+| `useLocalStorage` | 自写 / usehooks-ts | VueUse 内置 serializer / 跨标签；React 常自写 |
+| `useFetch` | 自写 / TanStack Query | React 生产更偏 Query；Vue 生态常用 VueUse |
+| composable 可组合 | Hook 可调 Hook | 都要求顶层调用；React 靠调用顺序存状态 |
+
+一句：Vue 组合**响应式对象**，React 组合 **render 快照 + 调用顺序**。自定义 Hook 每次调用状态独立，需要共享时提升到 Context / 状态库。
+
+### Day 023 补充：错误、Suspense 与异步组件
+
+| Vue | React | 关键差异 |
+|---|---|---|
+| `onErrorCaptured` / `errorCaptured` | Error Boundary 类组件 | Vue 是 Hook / 选项，返回 `false` 阻止冒泡；React 只能类，最近边界渲染 fallback |
+| `app.config.errorHandler` | `onUncaughtError` / `onCaughtError` | 全局兜底；React 区分 caught / uncaught / recoverable |
+| `<Suspense>`（实验） | `<Suspense>`（稳定） | React 集成 lazy / use / 流式 SSR / transition |
+| `defineAsyncComponent` | `lazy` | Vue 可配 loading / error / delay；React 交给 Suspense + Error Boundary |
+| `async setup` | `use(promise)`（Day 039） | Vue 组件级异步；React 渲染中读缓存的 Promise |
+
+一句：React 用**组件边界**兜错误、**Suspense** 管等待、**lazy** 做代码分割；组合时 Error Boundary 在外，Suspense 在内。
+
 ## 三、生命周期对照
 
 | Vue | React | 说明 |
