@@ -82,6 +82,13 @@
 | 2026-11-30 | 版本 key 的语义 | 认为版本 key 是「让老版本数据依旧可用」 | 版本 key 隔离不兼容结构：新 key 默认忽略旧数据，或写 migration 从旧 key 读取转换；「兼容」靠迁移，不是 key 自动完成 | Day 024 自测 Q2；补测 Q1 | 2026-12-01 | 已纠正（11-30 补测） |
 | 2026-11-30 | lazy chunk 失败后的重试 | 两次认为给 Error Boundary 加 key / 调 `reset()` 可恢复 | lazy 对象缓存 rejected payload；`reset()` 只清边界 error；边界 key 不重建 lazy 实例，重新渲染仍抛缓存错误。方案：整页刷新、`lazyWithRetry`、按 attempt 重建 lazy 实例 | Day 024 自测 Q4；补测 Q2 | 2026-12-03 | 基本掌握（11-30 补测正确，需再测） |
 | 2026-11-30 | isTask 运行时校验 | 初版只校验 status/priority，缺 id/title 等字段；坏数据会进入列表并在 `toLowerCase` 崩溃 | `JSON.parse` 返回 `unknown`，TS 不保护运行时；逐字段校验并复用 `TASK_STATUSES` / `TASK_PRIORITIES`；回退必须在数据层 | Day 024 代码 review | 2026-12-01 | 已修正（11-30） |
+| 2026-11-30 | Context 订阅与 element bailout | 025 检查点答「Tabs 内部 setState 后 Context value 不变、Tab/Panel 不重渲染」，三个「不会」只对了 element 引用不变 | Context value 变化（Object.is）会独立调度所有 `useContext` 消费者，穿透 memo / 同 element bailout；`TabsList` 不消费才跳过，非消费者后代按普通规则 | Day 025 检查点 Q3 | 2026-12-01 | 部分纠正（11-30 讲评） |
+| 2026-11-30 | HOC 在 render 内创建 | 把 `withRenderLog(MouseTracker)` 写在 `MouseDemo` 内 | 每次 render 产生新组件类型 → 子树卸载重挂载（state / Effect 重置）；HOC 调用必须在模块顶层；oxlint `react/static-components` 会报 | Day 025 代码 review | 2026-12-01 | 已修正（11-30） |
+| 2026-11-30 | 订阅 Effect 漏 `[]`（复发） | `MouseTracker` 与 `useMouse` 两版 Effect 都未传依赖数组 | 只订阅一次的外部系统 Effect 必须 `[]` + cleanup；否则每次 render 摘挂 mousemove 监听；与 020 CleanupLab 同错 | Day 025 代码 review | 2026-12-01 | 已修正（11-30） |
+| 2026-11-30 | 受控切换警告范围 | 认为自定义组件在受控/非受控间切换也会触发控制台警告 | 只有原生表单控件（input/select 等）切换会警告；自定义组件静默切换，`value` 从有到 `undefined` 会回退内部 state，来源分叉更隐蔽 | Day 025 自测 Q2 | 2026-12-01 | 部分纠正（11-30） |
+| 2026-11-30 | render props 与 Hook | 首测未答；补测答出「Hook 封装逻辑、状态实例私有；父级需要根据子组件状态渲染时用 render props；作用域插槽 ↔ render props」 | render props = 组件管行为、调用方管渲染；Hook = 逻辑复用但每个调用状态独立；跨组件共享状态需 render props / compound + Context / 状态库 | Day 025 补测 S1 | 2026-12-03 | 补测通过（11-30） |
+| 2026-11-30 | HOC 典型问题 | 只答嵌套地狱；漏 props 命名冲突、ref 透传、静态属性丢失、render 内创建 | Hooks 取代「逻辑注入型 HOC」，但横切包裹（权限、错误边界、埋点、主题）仍适用；Error Boundary / Suspense 本身不是 HOC | Day 025 自测 Q4 / 补测 S2 | 2026-12-03 | 部分纠正（11-30） |
+| 2026-11-30 | headless 定义 | 只答「UI 与逻辑分离」 | 状态 + 交互行为 + 可访问性（aria / 键盘 / 焦点）与样式分离；两种形态：headless hook、无样式 compound；设计系统底座；Vue 对应 VueUse composable + Reka UI | Day 025 自测 Q5 / 补测 S3 | 2026-12-03 | 部分掌握（11-30） |
 
 ## 高频错误清单
 
@@ -126,6 +133,17 @@
 | Hook 返回 object | 解构原始值；useMemo 仅必要时；useCallback 不解决对象 | 已纠正（11-29） |
 | debounce vs deferred | 固定延迟 vs 并发调度、无固定延迟 | 部分纠正（11-29） |
 | useFetch vs Query | 玩具 vs 生产数据层：缓存 / 去重 / 重试 / SSR | 部分掌握（11-29） |
+
+### 组件模式
+
+| 错误 | 正确理解 | 状态 |
+|---|---|---|
+| HOC 在 render 内创建 | 每次新类型 → 子树卸载重挂载；模块顶层创建 | 已修正（11-30） |
+| 同元素引用 bailout 挡 Context | 挡不住；消费者按 value 独立调度 | 部分纠正（11-30） |
+| 受控切换警告范围 | 仅原生表单控件；自定义组件静默切换 | 部分纠正（11-30） |
+| render props vs Hook | Hook 逻辑复用、状态私有；render props 把渲染权交给调用方；作用域插槽 ↔ render props | 补测通过（11-30） |
+| HOC 只有嵌套地狱 | 还有 props 冲突 / ref / 静态属性 / render 内创建；横切包裹仍适用 | 部分纠正（11-30） |
+| headless = 无样式 | 状态 + 交互 + a11y；hook / 无样式 compound 两形态；VueUse + Reka UI | 部分掌握（11-30） |
 
 ### 错误与加载
 
@@ -186,3 +204,4 @@
 | 2026-11-29 | 022 自测（6 题）+ 补测（3 题） | 自测 3.7/6；补测 2.5/3；规则机制、object 引用、debounce/deferred、Query/Vue 是缺口 | 已写入错题；022 完成；11-30 复习 |
 | 2026-11-29 | 023 自测（核心 5 题）+ 补测（3 题） | 首测 3.5/5；补测 2.2/3；捕获范围已纠正；重置语义、Vue 对照仍弱 | 已写入错题；023 完成；11-30 复习 |
 | 2026-11-30 | 024 热身（5 题）+ 自测（5 题）+ 补测（2 题） | 热身 3.65/5；自测 3.2/5；补测 1.7/2；持久化读写位置、版本 key、lazy chunk 重试是缺口；补测纠正版本 key 与 chunk 重试 | 已写入错题；024 完成；构建检查待回报 |
+| 2026-11-30 | 025 热身（4 题）+ 自测（5 题）+ 补测（3 题） | 热身 3.6/5；自测 2.5/5（Q3 未答）；补测 2.2/3；HOC 创建位置、Effect 漏 []、Context 传播、headless 是缺口；补测纠正 render props/HOC/headless 要点 | 已写入错题；025 完成；运行时日志实验待回报 |

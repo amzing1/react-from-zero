@@ -150,6 +150,20 @@ Vue 不是天生免疫 stale closure：如果在 setup 时把响应式对象解�
 
 一句：Vue 的持久化与聚焦靠响应式系统和生命周期钩子自动完成；React 要显式选择「初始化 / Effect / commit 后」的位置，并自己处理缓存失败的重试。
 
+### Day 025 补充：组件模式与 Vue 的映射
+
+| Vue | React | 关键差异 |
+|---|---|---|
+| 具名插槽 + `provide/inject` | compound components + Context | Vue 插槽是模板结构；React 子组件从 Context 读隐式状态，结构任意、可打乱 |
+| 作用域插槽 | render props / children as function | 都把内部状态回传给调用方渲染 |
+| Mixin | HOC | 都做横切复用、都有命名冲突；被 Composition API / Hooks 取代逻辑注入部分 |
+| composable | 自定义 Hook | composable 可条件调用、组合响应式对象；Hook 必须顶层调用、状态按 fiber 链表顺序存放 |
+| `v-model` | `value` + `onValueChange`（组件库再加 `defaultValue`） | Vue 双向绑定；React 受控单向，内部不自更新 |
+| 无样式组件库（Reka UI） | headless（Radix UI / Headless UI） | 状态 + 交互 + a11y 与样式分离 |
+| `<slot :item="x" />` 回调函数 | `children: (state) => ReactNode` | 类型上用函数签名表达，TS 推断强于 Vue 插槽 |
+
+一句：**compound ≈ 具名插槽 + provide/inject，render props ≈ 作用域插槽，HOC ≈ Mixin，headless ≈ Reka UI / VueUse。** 但 React 的 Context 消费者会因 value 引用变化整体重渲染，Vue 的 provide/inject 配合响应式系统可细粒度更新。
+
 ## 三、生命周期对照
 
 | Vue | React | 说明 |
@@ -241,6 +255,8 @@ function handleKeyChange(next: string) {
 13. **条件调用 Hook**：Vue composable 可以在条件里调用，React Hook 不行；这来自 Hook 链表的实现方式。
 14. **重渲染直觉**：Vue 精确更新依赖；React 默认重渲染整个组件子树，靠拆分、状态下移、memo/Compiler 优化。
 15. **异步组件/路由**：React 需要 `lazy` + `Suspense`，或使用框架路由的懒加载。
+16. **HOC 写在 render 里**：每次 render 产生新组件类型 → 子树卸载重挂载；HOC 在模块顶层创建。
+17. **headless 等于无样式**：核心是状态、交互行为与 a11y（aria / 键盘 / 焦点），不是删掉 CSS。
 
 ## 七、建议的学习方式
 

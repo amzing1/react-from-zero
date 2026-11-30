@@ -7,9 +7,9 @@
 ## 当前状态
 
 - **当前阶段**：阶段 1 · React 核心
-- **下一个课时**：025 · 组件模式：compound/render props/HOC/headless
+- **下一个课时**：026 · 组件 API 设计与 TS 泛型/多态组件
 - **进行中**：无
-- **已完成**：24 / 108
+- **已完成**：25 / 108
 - **连续学习**：9 天（11-22 至 11-30；11-21 中断）
 - **开始日期**：2026-11-15
 - **最近更新**：2026-11-30
@@ -20,7 +20,7 @@
 | 阶段 | 课时范围 | 完成 |
 |---|---|---|
 | 0 · 起跑 | 001–006 | 6 / 6 ✅ |
-| 1 · React 核心 | 007–030 | 18 / 24 |
+| 1 · React 核心 | 007–030 | 19 / 24 |
 | 2 · 并发与新范式 | 031–042 | 0 / 12 |
 | 3 · 生态与工程化 | 043–066 | 0 / 24 |
 | 4 · Next.js 与 RSC | 067–078 | 0 / 12 |
@@ -71,7 +71,7 @@
 
 **第 5 周 · 组件模式、性能与测试**
 
-- [ ] 025 · 组件模式：compound/render props/HOC/headless
+- [x] 025 · 组件模式：compound/render props/HOC/headless（2026-11-30 完成；热身 3.6/5，自测 2.5/5，补测 2.2/3 通过；typecheck/lint/build 通过）
 - [ ] 026 · 组件 API 设计与 TS 泛型/多态组件
 - [ ] 027 · 性能基础：memo/useMemo/useCallback/Profiler
 - [ ] 028 · 测试入门：Vitest + RTL
@@ -311,6 +311,10 @@
 | 2026-12-03 | 024 | 1) 持久化为什么「读」放惰性初始化、「写」放 Effect？render 里读 localStorage 有什么问题？StrictMode 双写为什么通常无害？2) 坏数据校验三件套（try/catch、类型守卫、版本 key）各解决什么？版本 key 的「丢弃 vs 迁移」怎么选？为什么回退必须在数据层？3) `useAutoFocus` 为什么用 Effect 而不是 render？与 `autoFocus` 怎么选？`usePersistentReducer` 的复用边界？ | 待复习 |
 | 2026-12-07 | 024 | 1) lazy chunk 加载失败后，为什么 `reset()` 和给边界加 `key` 都无效？真正能恢复的方案？2) Error Boundary 与 Suspense 的分工与嵌套顺序？3) 019–023 一周主线是什么？各自的 Vue 对应？ | 待复习 |
 | 2026-12-15 | 024 | 1) lazy chunk 加载失败后，为什么 `reset()` 和给边界加 `key` 都无效？真正能恢复的方案？2) Error Boundary 与 Suspense 的分工与嵌套顺序？3) 019–023 一周主线是什么？各自的 Vue 对应？ | 待复习 |
+| 2026-12-01 | 025 | 1) 四种组件模式的适用边界？compound 为什么用 Context？受控/非受控 API 怎么写？2) render props 与 Hook 的取舍？HOC 的问题与剩余场景？Vue 插槽/Mixin/composable 的对应？3) headless 的核心与落地？Tabs 的 aria / 键盘 / focus 管理要点？ | 待复习 |
+| 2026-12-03 | 025 | 1) 四种组件模式的适用边界？compound 为什么用 Context？受控/非受控 API 怎么写？2) render props 与 Hook 的取舍？HOC 的问题与剩余场景？Vue 插槽/Mixin/composable 的对应？3) headless 的核心与落地？Tabs 的 aria / 键盘 / focus 管理要点？ | 待复习 |
+| 2026-12-07 | 025 | 1) 四种组件模式的适用边界？compound 为什么用 Context？受控/非受控 API 怎么写？2) render props 与 Hook 的取舍？HOC 的问题与剩余场景？Vue 插槽/Mixin/composable 的对应？3) headless 的核心与落地？Tabs 的 aria / 键盘 / focus 管理要点？ | 待复习 |
+| 2026-12-15 | 025 | 1) 四种组件模式的适用边界？compound 为什么用 Context？受控/非受控 API 怎么写？2) render props 与 Hook 的取舍？HOC 的问题与剩余场景？Vue 插槽/Mixin/composable 的对应？3) headless 的核心与落地？Tabs 的 aria / 键盘 / focus 管理要点？ | 待复习 |
 
 ## 待解决疑问
 
@@ -328,6 +332,8 @@
 | 2026-11-29 | 023 retry 行为已确认（count 从 0 开始，子树卸载后重挂载）；`typecheck/lint/build` 未确认 | 构建检查已确认（11-30）；重置语义 11-30 已复测 |
 | 2026-11-29 | Error Boundary 重置语义补测仍弱 | 已复习（11-30 自测+补测通过；chunk 失败下 reset / 边界 key 均无效已纠正） |
 | 2026-11-30 | 024 收尾：Suspense fallback 仍是文本，`loadTasks` / `saveTasks` 死代码 | `typecheck/lint/build` 已通过（11-30 用户本地）；骨架屏与死代码暂不处理 |
+| 2026-11-30 | 025 运行时观察未回报：`TabsList` 日志实验、键盘 aria 实机行为 | 构建检查已通过；待用户 `pnpm dev` 验证 |
+| 2026-11-30 | 025 部分实现由 Claude 代改（用户确认理解逻辑） | Tabs aria/键盘、HOC 提升、demo 拆分；用户需能独立复述四种模式取舍 |
 
 ## 薄弱点与补强
 
@@ -386,6 +392,11 @@
 | 持久化 schema 与版本 key | 024 首测把版本 key 说成「让老数据依旧可用」；补测已区分丢弃 vs 迁移 | 024 复习队列 | 已纠正（11-30 补测） |
 | lazy chunk 失败重试 | 023 复习与 024 首测两次认为 reset / 边界 key 可恢复；补测已说明 lazy 缓存 rejection、边界 key 无效 | 024 复习队列 + Day 039 | 部分掌握（11-30 补测正确，需再测） |
 | 运行时数据校验 | 024 初版 `isTask` 只校验 status/priority，坏数据会在列表渲染崩溃 | 024 复习 + 028 测试 | 已修正（11-30 代码） |
+| Context 与 element bailout 的边界 | 025 检查点把「Tabs setState 后 Context value 不变、Tab/Panel 不重渲染」答成三个「不会」；混淆 element 引用 bailout 与 Context 独立订阅 | 025 讲评 + 026 复习 | 部分纠正（11-30） |
+| HOC 创建位置 | 025 把 `withRenderLog` 写在 render 内，每次 mousemove 子树卸载重挂载；`displayName` 误写 `withAuth` | 025 review + 复习队列 | 已修正（11-30，oxlint static-components 验证） |
+| Effect 订阅漏 `[]`（复发） | 025 `MouseTracker` / `useMouse` 两处 Effect 初次未传依赖数组；与 020 CleanupLab 同款 | 025 review + 020/022 复习 | 已修正（11-30） |
+| 受控切换警告范围 | 025 自测认为自定义组件受控/非受控切换也会控制台警告 | 025 讲评 + 026 | 部分纠正（11-30） |
+| render props / HOC / headless | 025 自测 Q3 未答、Q4 漏典型问题、Q5 只答「UI 与逻辑分离」；补测能说出取舍与 Vue 映射 | 025 复习队列 + 026 | 部分掌握（11-30 补测） |
 
 ## 诊断结果（Day 001 填写）
 
@@ -423,3 +434,4 @@
 | 2026-11-29 | 022 | 自定义 Hook 设计与 VueUse 对比 | ~2h（跨 11-28/29） | 用户实现 useDebouncedValue / useDebouncedCallback / useLocalStorage / useFetch；Claude 修正 localStorage、扩展 useFetch、补 demo；自测 3.7/6，补测 2.5/3 通过；观察与构建检查待确认 |
 | 2026-11-29 | 023 | Error Boundary、Suspense、lazy | ~1.5h | 用户实现 ErrorBoundary / BuggyCounter / EventErrorDemo + App 组合；review 修正 catch any / console.error；自测核心 3.5/5，补测 2.2/3 通过；重置语义待复习；观察与构建检查待确认 |
 | 2026-11-30 | 024 | 项目 B（下）+ 周复盘 | ~2h | 持久化（惰性 init + Effect）、usePersistentReducer / useAutoFocus、lazy 统计面板 + 边界/重试；review 修 isTask 字段、storage key、retry；热身 3.65/5，自测 3.2/5，补测 1.7/2 通过；typecheck/lint/build 通过 |
+| 2026-11-30 | 025 | 组件模式：compound/render props/HOC/headless | ~2h | Tabs（compound + 受控/非受控 + aria/键盘）、MouseTracker（Hook / render props / HOC 对比）；review 修 HOC 在 render 内创建、Effect 漏 []、aria 缺失、demo 隔离；热身 3.6/5，自测 2.5/5，补测 2.2/3 通过；typecheck/lint/build 通过 |
