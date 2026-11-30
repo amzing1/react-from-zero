@@ -1,5 +1,6 @@
 import { useId, useState, type SubmitEvent } from 'react'
 import { TASK_PRIORITIES, type Task } from './types'
+import { useAutoFocus } from '@/hooks/useAutoFocus'
 
 export type TaskFormValues = Pick<
   Task,
@@ -28,6 +29,7 @@ const EMPTY_FORM: TaskFormValues = {
 
 const TaskForm = (props: Props) => {
   const uid = useId()
+  const autoFocusRef = useAutoFocus<HTMLInputElement>()
   const [form, setForm] = useState<TaskFormValues>(
     props.type === 'edit'
       ? {
@@ -68,6 +70,7 @@ const TaskForm = (props: Props) => {
           id={`${uid}-title`}
           value={form.title}
           placeholder="必填"
+          ref={autoFocusRef}
           onChange={(event) => handleChange({ title: event.target.value })}
         />
       </div>

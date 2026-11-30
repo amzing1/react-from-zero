@@ -138,6 +138,18 @@ Vue 不是天生免疫 stale closure：如果在 setup 时把响应式对象解�
 
 一句：React 用**组件边界**兜错误、**Suspense** 管等待、**lazy** 做代码分割；组合时 Error Boundary 在外，Suspense 在内。
 
+### Day 024 补充：持久化、聚焦与 chunk 重试
+
+| Vue | React | 关键差异 |
+|---|---|---|
+| `watch(state, () => localStorage.setItem(...), { deep: true })` | Effect 依赖 `[state]` 写回 | Vue 自动追踪；React 手写依赖 |
+| VueUse `useLocalStorage` | `usePersistentReducer` / `useLocalStorage` | Vue 返回响应式 ref 自动同步；React 惰性 init 读 + Effect 写，注意 StrictMode 双执行 |
+| 模板 ref + `onMounted` / `nextTick` | `useRef` + Effect | Vue mounted 时 DOM 已就绪；React ref 在 commit 后赋值，render 期间为 `null` |
+| `autoFocus` 属性 | 同左 / ref + Effect | 动态挂载、需要额外行为时用 Effect |
+| `defineAsyncComponent` 的 errorComponent | Error Boundary + `lazy` | Vue 可配 error/loading/delay；React 组合边界与 Suspense，chunk 失败需刷新或 `lazyWithRetry` |
+
+一句：Vue 的持久化与聚焦靠响应式系统和生命周期钩子自动完成；React 要显式选择「初始化 / Effect / commit 后」的位置，并自己处理缓存失败的重试。
+
 ## 三、生命周期对照
 
 | Vue | React | 说明 |

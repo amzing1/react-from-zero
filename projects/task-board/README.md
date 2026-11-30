@@ -1,4 +1,4 @@
-# 项目 B · 任务管理面板（上）
+# 项目 B · 任务管理面板
 
 > 对应课时：018（上）· 024（下）· 047（状态库重构）
 > 技术栈：Vite + React 19 + TypeScript（样式与测试后续补）
@@ -35,6 +35,14 @@ pnpm typecheck && pnpm lint && pnpm build
 - 统计：各状态数量 + 显示 X / 共 Y
 - 两种空状态：无任务 / 筛选无结果
 
+## 已实现（024）
+
+- **持久化**：`usePersistentReducer`（惰性初始化读 + Effect 写）；`taskStorage` 提供 `STORAGE_KEY`、`isTask` 全字段校验、`parseTasks`
+- **坏数据兜底**：非法 JSON / 非数组 / 字段缺失 → 回退 seed，不白屏
+- **自动聚焦**：`useAutoFocus` 用于 `TaskForm` 标题输入（新增与编辑）
+- **懒加载**：`StatusSummary` 模块顶层 `lazy`（500ms 人为延迟）；`ErrorBoundary` 外层 + `Suspense` 内层，错误态可 reset
+- **已知边界**：chunk 加载失败时 `reset()` 无效（lazy 缓存 rejection），需刷新或 `lazyWithRetry`
+
 ## 关键设计决策
 
 | 状态 | 位置 | 理由 |
@@ -68,7 +76,13 @@ src/
     TaskForm.tsx           # add / edit 共用，受控草稿
     StatusSummary.tsx      # 状态计数 + 显示 X / 共 Y
     TaskLab.tsx            # 组合根
+    taskStorage.ts         # STORAGE_KEY / isTask / parseTasks
     data/seedTasks.ts
+  hooks/
+    usePersistentReducer.ts  # 泛型持久化 reducer
+    useAutoFocus.ts          # 挂载后聚焦
+  components/
+    ErrorBoundary.tsx        # 类组件错误边界
   App.tsx / main.tsx / index.css
 ```
 
@@ -80,11 +94,14 @@ src/
 - [x] 无任务 / 筛选无结果两种空状态正确
 - [x] 编辑可取消，取消后任务不变
 - [ ] 任务变化时 `render task composer` 不打印，`render task item` 打印（机制已实现，控制台可复看）
-- [x] 控制台无 key 警告与 React 报错（代码检查通过）
+- [x] 刷新页面任务保留；坏数据回退 seed，不白屏（代码检查通过）
+- [x] 新增 / 编辑表单打开时标题输入框自动聚焦
+- [x] 统计面板懒加载：加载态 → 内容；错误态可 reset
+- [x] `pnpm typecheck` / `pnpm lint` / `pnpm build` 通过（2026-11-30）
 
 ## 已知问题与后续
 
-- 024：localStorage 持久化、`useRef` 聚焦、自定义 Hook、ErrorBoundary / Suspense / lazy
+- 024 收尾：Suspense fallback 仍是纯文本（未做骨架屏）；`loadTasks` / `saveTasks` 死代码待清理
 - 047：迁移 Zustand / RTK，记录选型对比
 - 028：补 Vitest + RTL，优先测 `taskSelectors` 与 reducer
 - 样式：目前仅基础 `index.css`，后续用 CSS Modules 或 Tailwind（二选一）

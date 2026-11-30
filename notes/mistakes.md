@@ -78,6 +78,10 @@
 | 2026-11-29 | Error Boundary 捕获范围 | 把 use(promise) reject 说成不捕获 | 边界捕获 render / 生命周期 / 构造函数中的错误；use(promise) reject 在 render 抛出，能被捕获；不捕获事件 / 异步 / SSR / 边界自身 | Day 023 自测 Q1；补测 Q1 | 2026-11-30 | 已纠正（11-29） |
 | 2026-11-29 | Error Boundary 重置语义 | 把 reset 说成重置子组件 state；resetKeys 说成重挂载；key 与边界自身报错混淆 | reset 只清边界 error state；子树是否重挂载取决于 fallback 是否卸载；父层 key 强制重挂载边界 + 子树；resetKeys 变化触发 reset（不是 remount）；边界自身抛错需上层边界 | Day 023 自测 Q3；补测 Q2 | 2026-11-30 | 部分掌握（11-29） |
 | 2026-11-29 | lazy 命名导出与 Vue 对照 | 命名导出语法写错；Vue 映射未答 | lazy(() => import('./panels').then(mod => ({ default: mod.NamedPanel })))；加载失败由 Error Boundary；Vue onErrorCaptured / defineAsyncComponent / Suspense 对应边界 / lazy / Suspense | Day 023 自测 Q6；补测 Q3 | 2026-11-30 | 部分掌握（11-29） |
+| 2026-11-30 | 持久化读写位置 | 把「render 里读 localStorage」与「Effect 写入」混成「每次 render 都执行」 | 读放惰性初始化（每次挂载一次）；写放 Effect 且依赖 `[tasks]`（挂载后 + tasks 变化）；每次 render 执行的是 render 里读外部存储——不纯、可能重复/丢弃、SSR 崩 | Day 024 自测 Q1 | 2026-12-01 | 已纠正（11-30 讲评） |
+| 2026-11-30 | 版本 key 的语义 | 认为版本 key 是「让老版本数据依旧可用」 | 版本 key 隔离不兼容结构：新 key 默认忽略旧数据，或写 migration 从旧 key 读取转换；「兼容」靠迁移，不是 key 自动完成 | Day 024 自测 Q2；补测 Q1 | 2026-12-01 | 已纠正（11-30 补测） |
+| 2026-11-30 | lazy chunk 失败后的重试 | 两次认为给 Error Boundary 加 key / 调 `reset()` 可恢复 | lazy 对象缓存 rejected payload；`reset()` 只清边界 error；边界 key 不重建 lazy 实例，重新渲染仍抛缓存错误。方案：整页刷新、`lazyWithRetry`、按 attempt 重建 lazy 实例 | Day 024 自测 Q4；补测 Q2 | 2026-12-03 | 基本掌握（11-30 补测正确，需再测） |
+| 2026-11-30 | isTask 运行时校验 | 初版只校验 status/priority，缺 id/title 等字段；坏数据会进入列表并在 `toLowerCase` 崩溃 | `JSON.parse` 返回 `unknown`，TS 不保护运行时；逐字段校验并复用 `TASK_STATUSES` / `TASK_PRIORITIES`；回退必须在数据层 | Day 024 代码 review | 2026-12-01 | 已修正（11-30） |
 
 ## 高频错误清单
 
@@ -181,3 +185,4 @@
 | 2026-11-28 | 021 自测（6 题）+ 补测（2 题） | 自测 4.2/6；Q4 identity 答反，Q1 场景不全；补测 2/2 通过 | 已写入错题；021 完成；Q1 场景清单 11-29 复习 |
 | 2026-11-29 | 022 自测（6 题）+ 补测（3 题） | 自测 3.7/6；补测 2.5/3；规则机制、object 引用、debounce/deferred、Query/Vue 是缺口 | 已写入错题；022 完成；11-30 复习 |
 | 2026-11-29 | 023 自测（核心 5 题）+ 补测（3 题） | 首测 3.5/5；补测 2.2/3；捕获范围已纠正；重置语义、Vue 对照仍弱 | 已写入错题；023 完成；11-30 复习 |
+| 2026-11-30 | 024 热身（5 题）+ 自测（5 题）+ 补测（2 题） | 热身 3.65/5；自测 3.2/5；补测 1.7/2；持久化读写位置、版本 key、lazy chunk 重试是缺口；补测纠正版本 key 与 chunk 重试 | 已写入错题；024 完成；构建检查待回报 |
