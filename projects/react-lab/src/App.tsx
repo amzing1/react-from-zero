@@ -1,33 +1,14 @@
-import { lazy, Suspense } from 'react'
-import BuggyCounter from './components/day023/BuggyCounter'
-import ErrorBoundary from './components/day023/ErrorBoundary'
-import Loading from './components/day023/Loading'
-
-const EventErrorDemo = lazy(async () => {
-  await new Promise((resolve) => {
-    setTimeout(() => {
-      resolve(true)
-    }, 3000)
-  })
-  return import('./components/day023/EventErrorDemo')
-})
+import MouseDemo from './components/day025/MouseTracker'
+import TabsDemo from './components/day025/TabsDemo'
 
 function App() {
   return (
     <div>
-      <ErrorBoundary
-        fallback={(error, reset) => (
-          <div>
-            {error.message}
-            <button onClick={reset}>retry</button>
-          </div>
-        )}
-      >
-        <BuggyCounter />
-        <Suspense fallback={<Loading />}>
-          <EventErrorDemo />
-        </Suspense>
-      </ErrorBoundary>
+      <h2>Day 025 · Tabs（compound + 受控/非受控）</h2>
+      <TabsDemo />
+      <hr />
+      <h2>Day 025 · render props / Hook / HOC</h2>
+      <MouseDemo />
     </div>
   )
 }
