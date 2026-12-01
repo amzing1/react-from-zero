@@ -164,6 +164,20 @@ Vue 不是天生免疫 stale closure：如果在 setup 时把响应式对象解�
 
 一句：**compound ≈ 具名插槽 + provide/inject，render props ≈ 作用域插槽，HOC ≈ Mixin，headless ≈ Reka UI / VueUse。** 但 React 的 Context 消费者会因 value 引用变化整体重渲染，Vue 的 provide/inject 配合响应式系统可细粒度更新。
 
+### Day 026 补充：组件 API 与类型系统
+
+| Vue | React | 关键差异 |
+|---|---|---|
+| `<script setup generic="T">` | `function List<T>()`（`.tsx` 箭头写 `<T,>`） | 都从 props 推断；React 靠 TS 泛型，Vue 靠 SFC 编译宏 |
+| `defineProps<Props>()` | `interface Props` + 参数解构 | Vue 编译宏；React 普通类型，无运行时声明 |
+| `defineSlots` | `children` / render props 的函数类型 | Vue 显式声明插槽类型；React 用 `ReactNode` / 函数签名表达 |
+| `<component :is="tag">` | `as` 多态 prop | Vue 运行时动态组件；React 用泛型在**编译期**收窄 props 与 ref |
+| `defineEmits` | `onXxx` 回调 props | Vue 宏声明事件；React 就是函数 prop |
+| `defineExpose` | `useImperativeHandle` / ref-as-prop | React 19 ref 是普通 prop，新代码不必 `forwardRef` |
+| `PropType` / 运行时 validator | TS 类型 + 运行时校验 | 类型只保护编译期，接口 / localStorage 数据仍要类型守卫 |
+
+一句：Vue 的泛型组件与插槽类型靠 SFC 编译宏；React 用普通 TS 泛型、`ComponentProps` 与判别联合把组件契约写进调用签名，并用 `@ts-expect-error` 做类型回归测试。
+
 ## 三、生命周期对照
 
 | Vue | React | 说明 |

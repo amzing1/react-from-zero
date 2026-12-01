@@ -89,6 +89,10 @@
 | 2026-11-30 | render props 与 Hook | 首测未答；补测答出「Hook 封装逻辑、状态实例私有；父级需要根据子组件状态渲染时用 render props；作用域插槽 ↔ render props」 | render props = 组件管行为、调用方管渲染；Hook = 逻辑复用但每个调用状态独立；跨组件共享状态需 render props / compound + Context / 状态库 | Day 025 补测 S1 | 2026-12-03 | 补测通过（11-30） |
 | 2026-11-30 | HOC 典型问题 | 只答嵌套地狱；漏 props 命名冲突、ref 透传、静态属性丢失、render 内创建 | Hooks 取代「逻辑注入型 HOC」，但横切包裹（权限、错误边界、埋点、主题）仍适用；Error Boundary / Suspense 本身不是 HOC | Day 025 自测 Q4 / 补测 S2 | 2026-12-03 | 部分纠正（11-30） |
 | 2026-11-30 | headless 定义 | 只答「UI 与逻辑分离」 | 状态 + 交互行为 + 可访问性（aria / 键盘 / 焦点）与样式分离；两种形态：headless hook、无样式 compound；设计系统底座；Vue 对应 VueUse composable + Reka UI | Day 025 自测 Q5 / 补测 S3 | 2026-12-03 | 部分掌握（11-30） |
+| 2026-12-01 | 泛型组件推断与约束 | 首测只答「extends 或调用方传入」，漏显式类型参数时机、约束作用与 `memo` 丢泛型 | 推断来自 `items` 元素类型；`<T extends { id: string }>` 可省 `getKey` 并把契约写进类型；空数组 / `any` / 联合类型推断不唯一时用 `<List<User>>`；`.tsx` 箭头泛型写 `<T,>`；`memo()` 与 `React.FC` 会丢泛型 | Day 026 自测 Q1；补测 Q1 | 2026-12-02 | 基本掌握（12-01 补测） |
+| 2026-12-01 | 多态组件 props 与 ref | 首测能组合 `Omit` / `RefOf`，但未答 ref 必须包成 `{ ref?: ... }`、内部断言隔离 | `Omit<ComponentPropsWithoutRef<C>, keyof OwnProps \| 'as'>` 防止同名 prop 交叉成 `never`、防止 `as` 进 DOM；ref 写成 `{ ref?: ComponentPropsWithRef<C>['ref'] }`；动态标签的实现断言只留一处并注释，公共签名无 `any` | Day 026 自测 Q2；补测 Q2 | 2026-12-02 | 基本掌握（12-01 补测） |
+| 2026-12-01 | 判别联合的 never 穷尽检查 | 首测只答类型上的 `defaultValue?: never`，未答实现里 `default` 分支的 `never` 赋值 | `default: { const exhaustive: never = props }`：新增变体未处理时编译失败；类型运行时擦除，JS / 接口数据仍可能传非法组合，需要运行时兜底 | Day 026 自测 Q3；补测 Q3 | 2026-12-02 | 基本掌握（12-01 补测） |
+| 2026-12-01 | 组件 API 的 Vue 对照 | Q5 只答三条原则，Vue `generic` / `defineSlots` / `<component :is>` 映射未答 | `generic="T"` ↔ TS 泛型组件；`defineProps` ↔ `interface Props` + 参数解构；`defineSlots` ↔ `children` / render props 函数类型；`<component :is>` ↔ `as`（运行时动态 vs 编译期收窄）；`defineEmits` ↔ `onXxx` 回调 | Day 026 自测 Q5；补测 Q4 | 2026-12-02 | 已纠正（12-01 补测） |
 
 ## 高频错误清单
 
@@ -205,3 +209,4 @@
 | 2026-11-29 | 023 自测（核心 5 题）+ 补测（3 题） | 首测 3.5/5；补测 2.2/3；捕获范围已纠正；重置语义、Vue 对照仍弱 | 已写入错题；023 完成；11-30 复习 |
 | 2026-11-30 | 024 热身（5 题）+ 自测（5 题）+ 补测（2 题） | 热身 3.65/5；自测 3.2/5；补测 1.7/2；持久化读写位置、版本 key、lazy chunk 重试是缺口；补测纠正版本 key 与 chunk 重试 | 已写入错题；024 完成；构建检查待回报 |
 | 2026-11-30 | 025 热身（4 题）+ 自测（5 题）+ 补测（3 题） | 热身 3.6/5；自测 2.5/5（Q3 未答）；补测 2.2/3；HOC 创建位置、Effect 漏 []、Context 传播、headless 是缺口；补测纠正 render props/HOC/headless 要点 | 已写入错题；025 完成；运行时日志实验待回报 |
+| 2026-12-01 | 026 热身（5 题）+ 自测（5 题）+ 补测（4 题） | 热身 3.95/5；自测 3.25/5；补测 3.45/3；泛型约束、多态 ref 形状、`never` 穷尽检查、Vue 对照是缺口；补测全部纠正 | 已写入错题；026 完成；typecheck/lint/build 通过 |
