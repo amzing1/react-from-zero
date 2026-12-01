@@ -93,6 +93,8 @@
 | 2026-12-01 | 多态组件 props 与 ref | 首测能组合 `Omit` / `RefOf`，但未答 ref 必须包成 `{ ref?: ... }`、内部断言隔离 | `Omit<ComponentPropsWithoutRef<C>, keyof OwnProps \| 'as'>` 防止同名 prop 交叉成 `never`、防止 `as` 进 DOM；ref 写成 `{ ref?: ComponentPropsWithRef<C>['ref'] }`；动态标签的实现断言只留一处并注释，公共签名无 `any` | Day 026 自测 Q2；补测 Q2 | 2026-12-02 | 基本掌握（12-01 补测） |
 | 2026-12-01 | 判别联合的 never 穷尽检查 | 首测只答类型上的 `defaultValue?: never`，未答实现里 `default` 分支的 `never` 赋值 | `default: { const exhaustive: never = props }`：新增变体未处理时编译失败；类型运行时擦除，JS / 接口数据仍可能传非法组合，需要运行时兜底 | Day 026 自测 Q3；补测 Q3 | 2026-12-02 | 基本掌握（12-01 补测） |
 | 2026-12-01 | 组件 API 的 Vue 对照 | Q5 只答三条原则，Vue `generic` / `defineSlots` / `<component :is>` 映射未答 | `generic="T"` ↔ TS 泛型组件；`defineProps` ↔ `interface Props` + 参数解构；`defineSlots` ↔ `children` / render props 函数类型；`<component :is>` ↔ `as`（运行时动态 vs 编译期收窄）；`defineEmits` ↔ `onXxx` 回调 | Day 026 自测 Q5；补测 Q4 | 2026-12-02 | 已纠正（12-01 补测） |
+| 2026-12-01 | 性能对照实验的控制变量 | 027 `RenderCountLab` 初版 `PlainChild` 传变化的 `count`、`MemoChild` 传常量 `3`，渲染差异不能归因于 memo | 对照实验只保留一个变量：两个子组件传相同 props，memo 是唯一差异；日志文案必须可归属到具体组件 | Day 027 代码 review | 2026-12-02 | 已修正（12-01） |
+| 2026-12-01 | 订阅 Effect 漏 `[]` 与 cleanup（第三次） | 027 `MemoCostLab` 的 `setInterval` Effect 无依赖数组、无 cleanup，interval 随 render 累积 | `useEffect(() => { const id = setInterval(...); return () => clearInterval(id) }, [])`；StrictMode 的 setup→cleanup→setup 会直接暴露泄漏；与 020 / 025 同错 | Day 027 代码 review | 2026-12-02 | 已修正（12-01），027 收尾复测 |
 
 ## 高频错误清单
 

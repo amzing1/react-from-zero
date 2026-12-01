@@ -8,7 +8,7 @@
 
 - **当前阶段**：阶段 1 · React 核心
 - **下一个课时**：027 · 性能基础：memo/useMemo/useCallback/Profiler
-- **进行中**：无
+- **进行中**：027 · 性能基础（完成任务 1–2：RenderCountLab / MemoCostLab；待 CallbackLab、ContextMemoLab、ProfilerLab、App 接入、三件套与自测）
 - **已完成**：26 / 108
 - **连续学习**：10 天（11-22 至 12-01；11-21 中断）
 - **开始日期**：2026-11-15
@@ -340,6 +340,8 @@
 | 2026-11-30 | 025 部分实现由 Claude 代改（用户确认理解逻辑） | Tabs aria/键盘、HOC 提升、demo 拆分；用户需能独立复述四种模式取舍 |
 | 2026-12-01 | 026 部分实现由 Claude 代做（`List` 收尾、`Box` 实现、type-tests、demo） | 用户确认理解逻辑；需能独立复述泛型 / 多态 / 判别联合 |
 | 2026-12-01 | 026 dev 运行观察未回报（可选） | 需要时 `pnpm dev` 查看 Day026Demo |
+| 2026-12-01 | 027 进行中：RenderCountLab / MemoCostLab 完成；CallbackLab、ContextMemoLab、ProfilerLab、App 接入、自测未做 | 下次继续，先收尾再推进 028 |
+| 2026-12-01 | 027 收尾注意：`App.tsx` 当前只挂 `RenderCountLab`（day025/026 入口被移除） | 收尾时整理 day025–027 入口再跑三件套 |
 
 ## 薄弱点与补强
 
@@ -400,7 +402,8 @@
 | 运行时数据校验 | 024 初版 `isTask` 只校验 status/priority，坏数据会在列表渲染崩溃 | 024 复习 + 028 测试 | 已修正（11-30 代码） |
 | Context 与 element bailout 的边界 | 025 检查点把「Tabs setState 后 Context value 不变、Tab/Panel 不重渲染」答成三个「不会」；混淆 element 引用 bailout 与 Context 独立订阅 | 025 讲评 + 026 复习 | 已纠正（12-01 热身 Q1 答对） |
 | HOC 创建位置 | 025 把 `withRenderLog` 写在 render 内，每次 mousemove 子树卸载重挂载；`displayName` 误写 `withAuth` | 025 review + 复习队列 | 已修正（11-30，oxlint static-components 验证） |
-| Effect 订阅漏 `[]`（复发） | 025 `MouseTracker` / `useMouse` 两处 Effect 初次未传依赖数组；与 020 CleanupLab 同款 | 025 review + 020/022 复习 | 已修正（11-30） |
+| Effect 订阅漏 `[]`（复发） | 025 `MouseTracker` / `useMouse` 两处 Effect 初次未传依赖数组；027 `MemoCostLab` 的 `setInterval` 再次漏 `[]` 且无 cleanup（第三次） | 025 review + 020/022 复习 + 027 收尾复测 | 已修正（12-01），需 027 收尾复测 |
+| 对照实验控制变量 | 027 `RenderCountLab` 初版 `PlainChild` 传变化 count、`MemoChild` 传常量，差异无法归因 memo | 027 复习 + 028 测试 | 已修正（12-01） |
 | 受控切换警告范围 | 025 自测认为自定义组件受控/非受控切换也会控制台警告 | 025 讲评 + 026 | 已纠正（12-01 热身 Q2 重新讲评：仅原生表单控件警告） |
 | render props / HOC / headless | 025 自测 Q3 未答、Q4 漏典型问题、Q5 只答「UI 与逻辑分离」；补测能说出取舍与 Vue 映射 | 025 复习队列 + 026 | 部分掌握（11-30 补测） |
 | 泛型组件推断与约束 | 026 首测漏约束作用、显式类型参数时机、`memo` 丢泛型；补测 0.8 | 026 复习队列 | 基本掌握（12-01 补测） |
@@ -446,3 +449,4 @@
 | 2026-11-30 | 024 | 项目 B（下）+ 周复盘 | ~2h | 持久化（惰性 init + Effect）、usePersistentReducer / useAutoFocus、lazy 统计面板 + 边界/重试；review 修 isTask 字段、storage key、retry；热身 3.65/5，自测 3.2/5，补测 1.7/2 通过；typecheck/lint/build 通过 |
 | 2026-11-30 | 025 | 组件模式：compound/render props/HOC/headless | ~2h | Tabs（compound + 受控/非受控 + aria/键盘）、MouseTracker（Hook / render props / HOC 对比）；review 修 HOC 在 render 内创建、Effect 漏 []、aria 缺失、demo 隔离；热身 3.6/5，自测 2.5/5，补测 2.2/3 通过；typecheck/lint/build 通过 |
 | 2026-12-01 | 026 | 组件 API 设计与 TS 泛型/多态组件 | ~2h | List<T> 泛型、Box 多态 as + ref、Alert 判别联合、type-tests 正负例、Day026Demo；review 修 List 非泛型/empty、Box Omit/ref 形状、类型测试假阳性；热身 3.95/5，自测 3.25/5，补测 3.45/3 通过；typecheck/lint/build 通过 |
+| 2026-12-01 | 027 | 性能基础：memo/useMemo/useCallback/Profiler（进行中） | ~1h | RenderCountLab：plain / memo / 内联对象 / 稳定 children 四组对照 + useMemo/原始值两种修复；MemoCostLab：10 万条过滤约 4ms，稳定依赖只算一次，内联对象依赖每次重算；review 修 Effect 漏 `[]` 与 cleanup 复发；待 Callback/Context/Profiler/App/自测 |
