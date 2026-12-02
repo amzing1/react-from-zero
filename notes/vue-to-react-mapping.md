@@ -178,6 +178,20 @@ Vue 不是天生免疫 stale closure：如果在 setup 时把响应式对象解�
 
 一句：Vue 的泛型组件与插槽类型靠 SFC 编译宏；React 用普通 TS 泛型、`ComponentProps` 与判别联合把组件契约写进调用签名，并用 `@ts-expect-error` 做类型回归测试。
 
+### Day 027 补充：性能与更新粒度
+
+| Vue | React | 关键差异 |
+|---|---|---|
+| `computed` | `useMemo` | Vue 自动追踪依赖、按需失效；React 手写 deps、只做引用缓存 |
+| 模板自动依赖追踪 | 无 | Vue 更新到属性级；React 组件级重渲染 + reconcile |
+| `v-memo` | `memo` / `useMemo` | Vue 模板子树跳过；React 组件级 / 值级 |
+| `watch` 自动收集依赖 | `useEffect` 手写 deps | 手动依赖导致 stale closure / 漏依赖 |
+| `shallowRef` / `markRaw` | 无直接对应 | 控制响应式深度 vs 控制引用比较 |
+| 响应式运行时 | React Compiler | Vue 运行时追踪；Compiler 是编译期静态分析，不改变运行时模型 |
+| Vue DevTools Performance | React DevTools Profiler / `<Profiler>` | 都按组件测量；React 看 `actualDuration` / `baseDuration` |
+
+一句：Vue 的细粒度来自运行时依赖追踪；React 默认父级渲染带动子树，所以用状态下移、children 提升、组件拆分收窄渲染范围，最后才是 memo。缓存是否值得由 Profiler 的「计算成本 × 重渲染频率」决定；Compiler 把常见 memo 化自动化，但不替代测量。
+
 ## 三、生命周期对照
 
 | Vue | React | 说明 |

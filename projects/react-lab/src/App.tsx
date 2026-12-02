@@ -1,12 +1,9 @@
-
-import MemoCostLab from './components/day027/MemoCostLab'
-import RenderCountLab from './components/day027/RenderCountLab'
+import Day027Demo from './components/day027/Day027Demo'
 
 function App() {
   return (
     <div>
-     {/* <RenderCountLab /> */}
-     <MemoCostLab />
+      <Day027Demo />
     </div>
   )
 }

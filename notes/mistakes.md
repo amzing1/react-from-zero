@@ -94,7 +94,10 @@
 | 2026-12-01 | 判别联合的 never 穷尽检查 | 首测只答类型上的 `defaultValue?: never`，未答实现里 `default` 分支的 `never` 赋值 | `default: { const exhaustive: never = props }`：新增变体未处理时编译失败；类型运行时擦除，JS / 接口数据仍可能传非法组合，需要运行时兜底 | Day 026 自测 Q3；补测 Q3 | 2026-12-02 | 基本掌握（12-01 补测） |
 | 2026-12-01 | 组件 API 的 Vue 对照 | Q5 只答三条原则，Vue `generic` / `defineSlots` / `<component :is>` 映射未答 | `generic="T"` ↔ TS 泛型组件；`defineProps` ↔ `interface Props` + 参数解构；`defineSlots` ↔ `children` / render props 函数类型；`<component :is>` ↔ `as`（运行时动态 vs 编译期收窄）；`defineEmits` ↔ `onXxx` 回调 | Day 026 自测 Q5；补测 Q4 | 2026-12-02 | 已纠正（12-01 补测） |
 | 2026-12-01 | 性能对照实验的控制变量 | 027 `RenderCountLab` 初版 `PlainChild` 传变化的 `count`、`MemoChild` 传常量 `3`，渲染差异不能归因于 memo | 对照实验只保留一个变量：两个子组件传相同 props，memo 是唯一差异；日志文案必须可归属到具体组件 | Day 027 代码 review | 2026-12-02 | 已修正（12-01） |
-| 2026-12-01 | 订阅 Effect 漏 `[]` 与 cleanup（第三次） | 027 `MemoCostLab` 的 `setInterval` Effect 无依赖数组、无 cleanup，interval 随 render 累积 | `useEffect(() => { const id = setInterval(...); return () => clearInterval(id) }, [])`；StrictMode 的 setup→cleanup→setup 会直接暴露泄漏；与 020 / 025 同错 | Day 027 代码 review | 2026-12-02 | 已修正（12-01），027 收尾复测 |
+| 2026-12-01 | 订阅 Effect 漏 `[]` 与 cleanup（第三次） | 027 `MemoCostLab` 的 `setInterval` Effect 无依赖数组、无 cleanup，interval 随 render 累积 | `useEffect(() => { const id = setInterval(...); return () => clearInterval(id) }, [])`；StrictMode 的 setup→cleanup→setup 会直接暴露泄漏；与 020 / 025 同错 | Day 027 代码 review | 2026-12-02 | 已修正（12-01），027 收尾复测通过 |
+| 2026-12-02 | 重渲染 bailout 清单 | 027 自测 Q1 把 `useMemo` / `useCallback` 当成 bailout，漏 children 引用稳定与同引用 state | bailout 三类：state 同引用、children element 引用稳定、`memo` 浅比较相等；`useMemo` / `useCallback` 不是 bailout，只是让 memo 能比较通过 | Day 027 自测 Q1；补测 Q1 | 2026-12-03 | 已纠正（12-02 补测 1.0） |
+| 2026-12-02 | 结构性优化机制 | 027 自测 Q4 只答「减少子组件渲染」，未展开三种手段的机制与实例 | 状态下移缩小重渲染范围；children 引用稳定让子树直接 bailout；拆分隔离无关更新。优先于 memo：零比较成本、从源头解决结构问题；项目 B `TaskComposer` 只订阅 dispatch + 稳定 children | Day 027 自测 Q4；补测 Q2 | 2026-12-03 | 基本掌握（12-02 补测 0.95） |
+| 2026-12-02 | Compiler 与 Vue 性能对照 | 027 自测 Q5 0.55；剩余手写场景与 `computed` / `v-memo` 映射不清 | Compiler 默认免手写；仍需手写：第三方稳定引用、外部可变数据、极端性能场景、未启用 Compiler；`computed` ↔ `useMemo`，`v-memo` ↔ `memo`；Compiler 编译期静态分析 vs Vue 运行时依赖追踪 | Day 027 自测 Q5；补测 Q3 | 2026-12-03 | 已纠正（12-02 补测 0.9） |
 
 ## 高频错误清单
 
@@ -212,3 +215,4 @@
 | 2026-11-30 | 024 热身（5 题）+ 自测（5 题）+ 补测（2 题） | 热身 3.65/5；自测 3.2/5；补测 1.7/2；持久化读写位置、版本 key、lazy chunk 重试是缺口；补测纠正版本 key 与 chunk 重试 | 已写入错题；024 完成；构建检查待回报 |
 | 2026-11-30 | 025 热身（4 题）+ 自测（5 题）+ 补测（3 题） | 热身 3.6/5；自测 2.5/5（Q3 未答）；补测 2.2/3；HOC 创建位置、Effect 漏 []、Context 传播、headless 是缺口；补测纠正 render props/HOC/headless 要点 | 已写入错题；025 完成；运行时日志实验待回报 |
 | 2026-12-01 | 026 热身（5 题）+ 自测（5 题）+ 补测（4 题） | 热身 3.95/5；自测 3.25/5；补测 3.45/3；泛型约束、多态 ref 形状、`never` 穷尽检查、Vue 对照是缺口；补测全部纠正 | 已写入错题；026 完成；typecheck/lint/build 通过 |
+| 2026-12-02 | 027 热身（5 题）+ 自测（5 题）+ 补测（3 题） | 热身 4.4/5；自测 3.3/5；补测 2.85/3；bailout 清单、结构优化机制、Compiler/Vue 对应是缺口；补测全部纠正 | 已写入错题；027 完成；typecheck/lint/build 通过 |
