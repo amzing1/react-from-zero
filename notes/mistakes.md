@@ -101,6 +101,17 @@
 | 2026-12-03 | debounce / throttle / useDeferredValue 选型 | 首测只列场景未对应方案；deferred 只说「低优先级」 | debounce 停止后一次；throttle 每 delay 最多一次；useDeferredValue 是并发渲染的滞后值，无固定延迟、不 abort 请求、不减少请求数 | Day 029 自测 Q1；补测 Q1 | 2026-12-04 | 基本掌握（12-03 补测 0.9） |
 | 2026-12-03 | AbortController 与 AbortError | 首测没答 signal 怎么传、AbortError 是什么；success 守卫原因 | signal 传 fetch/axios；abort 后 Promise 以 AbortError（DOMException，name 为 AbortError）拒绝；success 分支也要守卫——Promise 已 resolve 时 abort 无法再让它 reject；ignore flag 只防写状态 | Day 029 自测 Q2；补测 Q2 | 2026-12-04 | 已纠正（12-03 补测 1.0） |
 | 2026-12-03 | Effect 内同步 setState / 派生状态 | 029 初版在 Effect 里同步 setState idle；lint 报 set-state-in-effect，Compiler 跳过优化 | idle / loading 可由输入与请求键在 render 时派生；Effect 只同步外部系统并异步写结果；请求键 = query + attempt + simulateError，键不匹配即 loading | Day 029 lint + 重构 | 2026-12-04 | 已纠正（12-03，用户复述 0.85） |
+| 2026-12-03 | render 纯度 | 030 A2 只答 render 可中断，未答为什么必须纯 | render 可能重复执行、被中断 / 丢弃，StrictMode 开发双调用；纯函数保证同输入同输出、可安全重放；副作用放事件 / Effect | Day 030 A2.1 | 2026-12-04 | 待复习 |
+| 2026-12-03 | 判别联合 + never 机制 | 030 A3 只答「编译期间发现」 | 成员用字面量 status 互斥，数据随状态携带，非法组合无法构造；default 里 `const exhaustive: never = state` 赋值检查，新增状态未处理则编译失败 | Day 030 A3.3 | 2026-12-04 | 复述不完整（026 已补测） |
+| 2026-12-03 | 嵌套不可变更新（复发） | 030 A4 写成 `{...a, b: {...c, d: 'd'}}`，展开错对象且缺层级 | 每层展开原对象：`{ ...prev, profile: { ...prev.profile, address: { ...prev.profile.address, city } } }` | Day 030 A4.2 | 2026-12-04 | 复发（013 已纠正） |
+| 2026-12-03 | ref.current 不是依赖 | 030 B1 答「ref 引用稳定」 | React 不追踪 ref.current 的读写；改它不调度 render，Effect 无法感知变化；ref 对象稳定不是原因 | Day 030 B1.1 | 2026-12-04 | 复发（019/020 已讲） |
+| 2026-12-03 | React 19 ref callback cleanup | 030 B3 答「自动返回 null」 | ref callback 可返回 cleanup；返回后卸载时调用 cleanup，不再用 null 调用 callback；StrictMode 仍是 setup → cleanup → setup；未返回 cleanup 时才以 null 调用 | Day 030 B3.2 | 2026-12-04 | 复发（019 已修正） |
+| 2026-12-03 | lazy 命名导出（复发） | 030 C3 写成 `const Named = () => import(...).then(...)`，缺 `lazy()` | `const Named = lazy(() => import('./page').then(mod => ({ default: mod.Named })))` | Day 030 C3.2 | 2026-12-04 | 复发（023 已讲） |
+| 2026-12-03 | Tabs 可访问性 | 只答 tabindex 0 是当前、Tab 键到下一个 tab | roving tabindex（当前 0，其余 -1）；ArrowLeft/Right + Home/End；Tab 移出 tablist；role=tablist/tab/tabpanel、aria-selected/controls/labelledby；焦点管理 | Day 030 C1.3 | 2026-12-04 | 待复习 |
+| 2026-12-03 | 代码挑错：竞态与错误处理 | C3 只找到 state 机 / 派生 / 依赖 3 处，漏最关键的两类 | 缺 AbortController + cleanup → 竞态 / 过期结果；缺 response.ok 与 catch → 错误未处理、loading 卡死；另缺 debounce、loading 派生 | Day 030 C3.3 | 2026-12-04 | 待复习 |
+| 2026-12-03 | 条件调用报错机制 | 030 B2 说成「第 n 个 hook 对应到第 n+1 个 fiber」 | hook 状态按调用顺序存在组件 fiber 的 memoizedState 链表节点上；条件调用让第 N 个 hook 读写到别的节点，数量 / 顺序不匹配 → Rendered fewer/more hooks | Day 030 B2.1 | 2026-12-04 | 待复习 |
+| 2026-12-03 | Vue 插槽 / Mixin / composable 映射 | C1 只答 children | 默认插槽 ↔ children；具名 ↔ ReactNode prop；作用域 ↔ render props；Mixin ↔ HOC/Hook；composable ↔ Hook | Day 030 C1.2 | 2026-12-04 | 待复习 |
+| 2026-12-03 | Profiler 流程 / Compiler 边界 | 030 C3.4 未作答 | Profiler：录制交互 → commit 火焰图 → actualDuration vs baseDuration → 定位重渲染 → 修复 → 重录；Compiler 自动 memo，仍需手写：第三方边界、外部可变数据、极端性能、编译器 bailout / 未启用 | Day 030 C3.4 | 2026-12-04 | 未作答 |
 
 ## 高频错误清单
 
@@ -111,7 +122,8 @@
 | index key 重排 | 按位置复用同一 DOM/state，不是跳过更新 | 已掌握（11-24） |
 | 三次 updater | 0→1→2→3；初始 0 不算一次更新 | 已掌握（11-24） |
 | 非受控输入 | 值由 DOM 管；重渲染保留，卸载重挂载才重置 | 已纠正（11-23） |
-| 嵌套更新 | 每层都要 `key: { ...obj.key }` | 已纠正（11-24） |
+| 嵌套更新 | 每层都要 `key: { ...obj.key }` | 复发（12-03 030） |
+| render 纯度 | 可重复 / 可中断 / 丢弃 + StrictMode 双调用；必须同输入同输出 | 待复习（12-03） |
 | 批处理范围 | React 17 只在 React 事件里批；18+ 扩到异步/原生 | 已复述（11-24） |
 | flushSync 次数 | 按 flush 批次，不是 setState 数量 | 已复述（11-24） |
 | 受控只写 value | 只读 + 开发警告；undefined 触发切换警告 | 已复述（11-25） |
@@ -145,6 +157,9 @@
 | Hook 返回 object | 解构原始值；useMemo 仅必要时；useCallback 不解决对象 | 已纠正（11-29） |
 | debounce vs throttle vs deferred | 停止后一次 vs 固定频率 vs 并发调度；deferred 不碰网络 | 已纠正（12-03 029 补测） |
 | Effect 内同步 setState | idle / loading 可由输入与请求键派生；Effect 只写外部结果 | 已纠正（12-03） |
+| ref.current 不是依赖 | 改 ref 不调度 render；引用稳定不是原因 | 复发（12-03） |
+| ref callback cleanup | 返回 cleanup 后卸载调用它，不用 null 再调 | 复发（12-03） |
+| 条件调用机制 | hook 节点按顺序存在 fiber.memoizedState 链表；错位 / 数量不匹配 | 待复习（12-03） |
 | useFetch vs Query | 玩具 vs 生产数据层：缓存 / 去重 / 重试 / SSR | 部分掌握（11-29） |
 
 ### 组件模式
@@ -157,6 +172,8 @@
 | render props vs Hook | Hook 逻辑复用、状态私有；render props 把渲染权交给调用方；作用域插槽 ↔ render props | 补测通过（11-30） |
 | HOC 只有嵌套地狱 | 还有 props 冲突 / ref / 静态属性 / render 内创建；横切包裹仍适用 | 部分纠正（11-30） |
 | headless = 无样式 | 状态 + 交互 + a11y；hook / 无样式 compound 两形态；VueUse + Reka UI | 部分掌握（11-30） |
+| Tabs a11y | roving tabindex + 方向键 + roles / aria + 焦点管理 | 待复习（12-03） |
+| Vue 插槽 / Mixin 映射 | 默认 / 具名 / 作用域插槽 ↔ children / ReactNode / render props；Mixin ↔ HOC/Hook | 待复习（12-03） |
 
 ### 错误与加载
 
@@ -164,7 +181,7 @@
 |---|---|---|
 | Error Boundary 捕获范围 | render / 生命周期 / 构造函数；不含事件 / 异步 / SSR / 自身 | 已纠正（11-29） |
 | 边界重置 | reset 清错误；key 重挂载；resetKeys 触发 reset | 部分掌握（11-29） |
-| lazy | 顶层声明；命名导出映射；失败由边界兜 | 部分掌握（11-29） |
+| lazy | 顶层声明；命名导出需 `lazy()` 包裹；失败由边界兜 | 复发（12-03） |
 
 ### 并发与 React 19
 
@@ -221,3 +238,4 @@
 | 2026-12-01 | 026 热身（5 题）+ 自测（5 题）+ 补测（4 题） | 热身 3.95/5；自测 3.25/5；补测 3.45/3；泛型约束、多态 ref 形状、`never` 穷尽检查、Vue 对照是缺口；补测全部纠正 | 已写入错题；026 完成；typecheck/lint/build 通过 |
 | 2026-12-02 | 027 热身（5 题）+ 自测（5 题）+ 补测（3 题） | 热身 4.4/5；自测 3.3/5；补测 2.85/3；bailout 清单、结构优化机制、Compiler/Vue 对应是缺口；补测全部纠正 | 已写入错题；027 完成；typecheck/lint/build 通过 |
 | 2026-12-03 | 029 热身（4 题）+ 自测（5 题）+ 补测（2 题） | 热身 2.55/4；自测 3.65/5；补测 1.9/2；debounce/throttle/deferred 映射、AbortError 细节、never 赋值是缺口；补测纠正选型与取消 | 已写入错题；029 完成；typecheck/lint/build 通过 |
+| 2026-12-03 | 030 阶段 1 闭卷测验（10 题） | 74.9/100（A 32.5/40，B 21.25/30，C 21.1/30）；未达 80；render 纯度、never、嵌套不可变、ref.current、ref cleanup、Tabs a11y、lazy、代码挑错、C3.4 是缺口 | 已写入错题；安排 030A 补强 + B 卷重测 |

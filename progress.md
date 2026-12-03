@@ -8,7 +8,7 @@
 
 - **当前阶段**：阶段 1 · React 核心
 - **下一个课时**：030 · 阶段 1 复盘、闭卷测验与项目 review
-- **进行中**：无
+- **进行中**：030 · 阶段 1 复盘、闭卷测验与项目 review（首测 74.9/100，未达 80；待 030A 补强 + B 卷重测）
 - **已完成**：29 / 108
 - **连续学习**：12 天（11-22 至 12-03；11-21 中断）
 - **开始日期**：2026-11-15
@@ -357,6 +357,7 @@
 | 2026-12-03 | 003 / 015 / 017 今日到期未覆盖 | 继续顺延分批进热身 |
 | 2026-12-03 | 029 完成；typecheck/lint/build 通过 | 已确认：用户回报全绿；测试按约定不进复习；`useUserSearch` 由 Claude 按用户要求重构 |
 | 2026-12-03 | 029 lint 报 `react(set-state-in-effect)` | 已解决：改为请求键 + render 派生；lint 0 warnings；用户复述派生判据 0.85 |
+| 2026-12-03 | 030 阶段 1 首测 74.9/100，未达 80 | 未通过：A 32.5/40，B 21.25/30，C 21.1/30；安排 030A 补强后 B 卷重测；通过前不进入阶段 2 |
 
 ## 薄弱点与补强
 
@@ -432,6 +433,14 @@
 | debounce / throttle / deferred 选型 | 029 首测场景未对应方案（0.7），补测 0.9；deferred 不 abort / 不减请求 | 029 复习队列 | 基本掌握（12-03） |
 | AbortController 与 AbortError | 首测漏 signal 传递与错误类型；success 守卫原因补测答对 | 029 复习队列 | 已纠正（12-03 补测 1.0） |
 | Effect 内同步 setState / 派生状态 | 029 lint 触发 set-state-in-effect，Compiler 跳过优化；重构为请求键 + render 派生 | 029 复习 + 030 复盘 | 已纠正（12-03，复述 0.85） |
+| render 纯度 / commit 子阶段 | 030 A2 漏答「render 为什么必须纯」；只背流程 | 030A 补强 + B 卷 | 待补（12-03） |
+| 判别联合 + never 机制 | 030 A3 只答「编译期间发现」，缺互斥成员、数据随状态、`never` 赋值检查 | 030A 补强 + B 卷 | 复述不完整（12-03） |
+| 嵌套不可变更新（复发） | 030 A4 写成 `{...a, b: {...c, d: 'd'}}`，展开错对象且缺层级 | 030A 补强 + B 卷 | 复发（12-03，013 已纠正） |
+| ref.current 不是依赖（复发） | 030 B1 答「ref 引用稳定」；实际是 React 不追踪 ref.current 的读写 | 030A 补强 + B 卷 | 复发（12-03，019/020 已讲） |
+| React 19 ref callback cleanup（复发） | 030 B3 说成「自动返回 null」；返回 cleanup 后卸载调用 cleanup | 030A 补强 + B 卷 | 复发（12-03，019 已修正） |
+| lazy 命名导出（复发） | 030 C3 写成 `() => import(...).then(...)`，缺 `lazy()` | 030A 补强 + B 卷 | 复发（12-03，023 已讲） |
+| Tabs a11y / 代码挑错 | 030 C1 只答 Tab 键与 tabindex；C3 挑错漏竞态与错误处理 | 030A 补强 + B 卷 | 待补（12-03） |
+| Profiler / Compiler 边界 | 030 C3.4 未作答；Profiler 流程与 Compiler 后手写场景不熟 | 030A 补强 + 阶段 2 | 待补（12-03） |
 
 ## 诊断结果（Day 001 填写）
 
@@ -475,3 +484,4 @@
 | 2026-12-02 | 027 | 性能基础：memo/useMemo/useCallback/Profiler（收尾） | ~1.5h | CallbackLab（内联 / useCallback / stale closure）、ContextMemoLab（消费者穿透 memo / 非消费者跳过）、ProfilerLab（Claude 代做并讲评）、Day027Demo + App 整理；热身 4.4/5，自测 3.3/5，补测 2.85/3 通过；typecheck/lint/build 通过 |
 | 2026-12-03 | 028 | 测试入门：Vitest + RTL | ~2h（跨 12-02/03） | 项目 A/B 配置 Vitest 5 + RTL；NoteBoard 5 条集成测试（TagFilter 改 button + aria-pressed）；taskReducer 7 条 + usePersistentReducer 4 条；coverage 96.96% / 78.94%；test/typecheck/lint/build 通过；用户要求测试内容不进复习队列 |
 | 2026-12-03 | 029 | 项目 C：搜索、防抖、取消请求与测试 | ~2h | 热身 2.55/4；实现 useUserSearch（idle/loading/success/error、abort + 双守卫、retry）；lint set-state-in-effect → 请求键 + render 派生重构；自测 3.65/5，补测 1.9/2；typecheck/lint/build 通过；测试按约定不进复习 |
+| 2026-12-03 | 030 | 阶段 1 复盘与闭卷测验（进行中） | ~1h | 热身 2.9/4；首测 74.9/100（A 32.5 / B 21.25 / C 21.1），未达 80；缺口：render 纯度、never、嵌套不可变、ref.current/ref cleanup、Tabs a11y、lazy 命名导出、代码挑错、C3.4 未答；安排 030A 补强 + B 卷重测 |
