@@ -113,6 +113,15 @@
 | 2026-12-03 | Vue 插槽 / Mixin / composable 映射 | C1 只答 children | 默认插槽 ↔ children；具名 ↔ ReactNode prop；作用域 ↔ render props；Mixin ↔ HOC/Hook；composable ↔ Hook | Day 030 C1.2 | 2026-12-04 | 待复习 |
 | 2026-12-03 | Profiler 流程 / Compiler 边界 | 030 C3.4 未作答 | Profiler：录制交互 → commit 火焰图 → actualDuration vs baseDuration → 定位重渲染 → 修复 → 重录；Compiler 自动 memo，仍需手写：第三方边界、外部可变数据、极端性能、编译器 bailout / 未启用 | Day 030 C3.4 | 2026-12-04 | 未作答 |
 
+| 2026-12-04 | commit 可中断性 / passive 时机 | 030 B 卷答「passive 可中断」 | commit 全程不可中断；`useEffect` 在 commit 后由 Scheduler 调度、通常绘制后执行；`useLayoutEffect` 在 layout 阶段、绘制前 | Day 030 B 卷 A1.2 | 2026-12-05 | Claude 代答，待自测 |
+| 2026-12-04 | StrictMode 双调用的目的 | 只答「放大副作用」 | ① 暴露不纯 render；② 检查 Effect cleanup 是否完整；③ 为可复用状态（隐藏/显示、卸载重挂载）做准备 | Day 030 B 卷 A1.3 | 2026-12-05 | Claude 代答，待自测 |
+| 2026-12-04 | cleanup 执行时机 | 只答「挂载/重新 setup 前」 | 依赖变化导致 Effect 重跑前先 cleanup 旧 Effect；组件卸载时 cleanup；StrictMode 挂载 setup → cleanup → setup | Day 030 B 卷 B1.2 | 2026-12-05 | Claude 代答，待自测 |
+| 2026-12-04 | 条件调用 Hook 的错位 | 说成「第 n 个 hook 对应第 n+1 个 fiber」 | 同一 fiber 的 memoizedState 链表按调用顺序存 hook 节点；第 n 次调用取第 n 个节点，条件调用导致节点错位或数量不匹配，报 Rendered fewer/more hooks | Day 030 B 卷 B2.1 | 2026-12-05 | 待复习（12-04 B 卷仍错） |
+| 2026-12-04 | useDeferredValue vs debounce | 只答「提升渲染性能」 | deferred 是并发调度：无固定延迟、可跳过中间值、只影响渲染优先级；debounce 是定时器：停止输入 delay 后执行；deferred 不发起/取消请求，不能替代 AbortController | Day 030 B 卷 B2.2 | 2026-12-07 | Claude 代答，待自测 |
+| 2026-12-04 | fetch 错误处理 | TodoPanel 两次漏 response.ok / catch / AbortError | fetch 对 4xx/5xx 仍 resolve，需要 response.ok；网络/JSON 错误要 catch 并写 error 态；finally 复位 loading；AbortError 忽略；cleanup abort | Day 030 B 卷 C3.3；030A 练习 | 2026-12-11 | 待复习（12-04） |
+| 2026-12-04 | useImperativeHandle deps | 只答「是依赖数组」 | 省略 deps 每次 render 重建（不 stale，但 identity 变）；[] 只建一次，读 state 会 stale；[count] 随 count 重建；createHandle 读到的响应式值都要写进 deps | Day 030 B 卷 B3.3 | 2026-12-07 | Claude 代答，待自测 |
+| 2026-12-04 | 多态组件内部断言隔离 | 未答 | 公共签名用泛型 C + Omit 组合 props；内部把 as 断言为 ElementType，只留一处并注释；ref 用 { ref?: ComponentPropsWithRef<C>['ref'] }；type tests 锁 API | Day 030 C2.2 | 2026-12-07 | Claude 代答，待自测 |
+
 ## 高频错误清单
 
 ### 状态与渲染
@@ -122,8 +131,8 @@
 | index key 重排 | 按位置复用同一 DOM/state，不是跳过更新 | 已掌握（11-24） |
 | 三次 updater | 0→1→2→3；初始 0 不算一次更新 | 已掌握（11-24） |
 | 非受控输入 | 值由 DOM 管；重渲染保留，卸载重挂载才重置 | 已纠正（11-23） |
-| 嵌套更新 | 每层都要 `key: { ...obj.key }` | 复发（12-03 030） |
-| render 纯度 | 可重复 / 可中断 / 丢弃 + StrictMode 双调用；必须同输入同输出 | 待复习（12-03） |
+| 嵌套更新 | 每层都要 `key: { ...obj.key }` | 已纠正（12-04 B 卷 A4） |
+| render 纯度 | 可重复 / 可中断 / 丢弃 + StrictMode 双调用；必须同输入同输出 | 已补（12-04 B 卷 A1）；12-05 复查 |
 | 批处理范围 | React 17 只在 React 事件里批；18+ 扩到异步/原生 | 已复述（11-24） |
 | flushSync 次数 | 按 flush 批次，不是 setState 数量 | 已复述（11-24） |
 | 受控只写 value | 只读 + 开发警告；undefined 触发切换警告 | 已复述（11-25） |
@@ -157,9 +166,9 @@
 | Hook 返回 object | 解构原始值；useMemo 仅必要时；useCallback 不解决对象 | 已纠正（11-29） |
 | debounce vs throttle vs deferred | 停止后一次 vs 固定频率 vs 并发调度；deferred 不碰网络 | 已纠正（12-03 029 补测） |
 | Effect 内同步 setState | idle / loading 可由输入与请求键派生；Effect 只写外部结果 | 已纠正（12-03） |
-| ref.current 不是依赖 | 改 ref 不调度 render；引用稳定不是原因 | 复发（12-03） |
-| ref callback cleanup | 返回 cleanup 后卸载调用它，不用 null 再调 | 复发（12-03） |
-| 条件调用机制 | hook 节点按顺序存在 fiber.memoizedState 链表；错位 / 数量不匹配 | 待复习（12-03） |
+| ref.current 不是依赖 | 改 ref 不调度 render；引用稳定不是原因 | 已纠正（12-04 B 卷 B1） |
+| ref callback cleanup | 返回 cleanup 后卸载调用它，不用 null 再调 | 已纠正（12-04 B 卷 B3） |
+| 条件调用机制 | hook 节点按顺序存在 fiber.memoizedState 链表；错位 / 数量不匹配 | 仍错（12-04 B 卷）；12-05 复查 |
 | useFetch vs Query | 玩具 vs 生产数据层：缓存 / 去重 / 重试 / SSR | 部分掌握（11-29） |
 
 ### 组件模式
@@ -172,7 +181,7 @@
 | render props vs Hook | Hook 逻辑复用、状态私有；render props 把渲染权交给调用方；作用域插槽 ↔ render props | 补测通过（11-30） |
 | HOC 只有嵌套地狱 | 还有 props 冲突 / ref / 静态属性 / render 内创建；横切包裹仍适用 | 部分纠正（11-30） |
 | headless = 无样式 | 状态 + 交互 + a11y；hook / 无样式 compound 两形态；VueUse + Reka UI | 部分掌握（11-30） |
-| Tabs a11y | roving tabindex + 方向键 + roles / aria + 焦点管理 | 待复习（12-03） |
+| Tabs a11y | roving tabindex + 方向键 + roles / aria + 焦点管理 | 不纳入复习（12-04 用户要求） |
 | Vue 插槽 / Mixin 映射 | 默认 / 具名 / 作用域插槽 ↔ children / ReactNode / render props；Mixin ↔ HOC/Hook | 待复习（12-03） |
 
 ### 错误与加载
@@ -181,7 +190,7 @@
 |---|---|---|
 | Error Boundary 捕获范围 | render / 生命周期 / 构造函数；不含事件 / 异步 / SSR / 自身 | 已纠正（11-29） |
 | 边界重置 | reset 清错误；key 重挂载；resetKeys 触发 reset | 部分掌握（11-29） |
-| lazy | 顶层声明；命名导出需 `lazy()` 包裹；失败由边界兜 | 复发（12-03） |
+| lazy | 顶层声明；命名导出需 `lazy()` 包裹；失败由边界兜 | 已纠正（12-04 热身） |
 
 ### 并发与 React 19
 

@@ -6,13 +6,13 @@
 
 ## 当前状态
 
-- **当前阶段**：阶段 1 · React 核心
-- **下一个课时**：030 · 阶段 1 复盘、闭卷测验与项目 review
-- **进行中**：030 · 阶段 1 复盘、闭卷测验与项目 review（首测 74.9/100，未达 80；待 030A 补强 + B 卷重测）
-- **已完成**：29 / 108
-- **连续学习**：12 天（11-22 至 12-03；11-21 中断）
+- **当前阶段**：阶段 2 · 并发渲染与 React 19 新范式
+- **下一个课时**：031 · 并发渲染心智模型
+- **进行中**：无
+- **已完成**：30 / 108
+- **连续学习**：13 天（11-22 至 12-04；11-21 中断）
 - **开始日期**：2026-11-15
-- **最近更新**：2026-12-03
+- **最近更新**：2026-12-04
 - **计划周期**：18 周（每天约 2 小时，每周 6 天）
 
 ## 阶段进度
@@ -20,7 +20,7 @@
 | 阶段 | 课时范围 | 完成 |
 |---|---|---|
 | 0 · 起跑 | 001–006 | 6 / 6 ✅ |
-| 1 · React 核心 | 007–030 | 23 / 24 |
+| 1 · React 核心 | 007–030 | 24 / 24 ✅ |
 | 2 · 并发与新范式 | 031–042 | 0 / 12 |
 | 3 · 生态与工程化 | 043–066 | 0 / 24 |
 | 4 · Next.js 与 RSC | 067–078 | 0 / 12 |
@@ -77,7 +77,7 @@
 - [x] 028 · 测试入门：Vitest + RTL（2026-12-03 完成；项目 A 5 条 + 项目 B 12 条测试全绿；typecheck/lint/build 通过；按用户要求测试内容不进入复习队列）
 - [x] 029 · 项目 C：搜索、防抖、取消请求与测试（2026-12-03 完成；热身 2.55/4，自测 3.65/5，补测 1.9/2；typecheck/lint/build 通过；useUserSearch 由 Claude 按用户要求重构为请求键派生）
 
-- [ ] 030 · 阶段 1 复盘、闭卷测验与项目 review
+- [x] 030 · 阶段 1 复盘、闭卷测验与项目 review（2026-12-04 完成；A 卷 74.9，B 卷已答 58.5/70（83.6%），定向 8 题由 Claude 代答并确认直接过；a11y / 测试不纳入复习）
 
 ### 阶段 2 · 并发渲染与 React 19 新范式（第 6–7 周）
 
@@ -328,6 +328,10 @@
 | 2026-12-06 | 029 | 1) debounce / throttle / `useDeferredValue` 的边界？搜索为什么用 debounce？2) AbortController + cleanup + 守卫如何解决竞态？`AbortError` 与 ignore flag 的区别？3) 搜索状态机与空状态设计？Vue `watch` / `onCleanup` / VueUse 的对应？ | 待复习 |
 | 2026-12-10 | 029 | 1) debounce / throttle / `useDeferredValue` 的边界？搜索为什么用 debounce？2) AbortController + cleanup + 守卫如何解决竞态？`AbortError` 与 ignore flag 的区别？3) 搜索状态机与空状态设计？Vue `watch` / `onCleanup` / VueUse 的对应？ | 待复习 |
 | 2026-12-18 | 029 | 1) debounce / throttle / `useDeferredValue` 的边界？搜索为什么用 debounce？2) AbortController + cleanup + 守卫如何解决竞态？`AbortError` 与 ignore flag 的区别？3) 搜索状态机与空状态设计？Vue `watch` / `onCleanup` / VueUse 的对应？ | 待复习 |
+| 2026-12-05 | 030 | 1) commit 为什么不可中断？`useEffect` 与 `useLayoutEffect` 分别在什么时机执行？StrictMode 双调用的三个目的？2) Effect cleanup 在哪些时刻执行？依赖变化时先 cleanup 还是先 setup？3) 条件调用 Hook 时第 n 个 hook 读到谁的 state？为什么不是「第 n+1 个 fiber」？ | 待复习 |
+| 2026-12-07 | 030 | 1) `useDeferredValue` 与 debounce 的区别？为什么不能替代取消请求？2) `useImperativeHandle` 的 deps 省略 / `[]` / `[count]` 分别什么行为？3) 多态组件内部断言如何隔离，避免泄漏给调用方？ | 待复习 |
+| 2026-12-11 | 030 | 1) 代码挑错：fetch 失败 / 4xx / Abort 各缺什么处理？失败时 loading 与 UI 会怎样？2) 判别联合 + `never` 的三层分工？3) 闭包三解法与适用场景？ | 待复习 |
+| 2026-12-19 | 030 | 1) render 三性质与 commit 子阶段？2) React 19 ref callback cleanup 与对象 ref 的卸载行为差异？3) Context 变化时谁重渲染？三种优化？ | 待复习 |
 
 ## 待解决疑问
 
@@ -358,6 +362,10 @@
 | 2026-12-03 | 029 完成；typecheck/lint/build 通过 | 已确认：用户回报全绿；测试按约定不进复习；`useUserSearch` 由 Claude 按用户要求重构 |
 | 2026-12-03 | 029 lint 报 `react(set-state-in-effect)` | 已解决：改为请求键 + render 派生；lint 0 warnings；用户复述派生判据 0.85 |
 | 2026-12-03 | 030 阶段 1 首测 74.9/100，未达 80 | 未通过：A 32.5/40，B 21.25/30，C 21.1/30；安排 030A 补强后 B 卷重测；通过前不进入阶段 2 |
+| 2026-12-04 | 030 B 卷全量版重复过多，用户要求复测只考失分点 | 已调整：A/B 部分 58.5/70（83.6%）；C 部分不再整段考，定向 8 题由 Claude 代答（用户确认直接过）；阶段 1 判定通过 |
+| 2026-12-04 | 定向 8 题由 Claude 代答，未由用户闭卷复述 | 答案已记录在 `daily/day-030a.md`；030 复习队列 12-05 起抽查 commit 可中断性 / StrictMode 三目的 / hook 链表 / 错误处理，面试前建议自测 |
+| 2026-12-04 | 项目 A/B/C 2 分钟口述 review 未单独做 | 以 028 测试与 029 收尾记录替代；用户整体确认直接过，阶段 1 通过 |
+| 2026-12-03 | 用户要求 a11y 内容不进入复习队列 | 已确认：日常用组件库，知道概念即可；030A Tabs 练习跳过，B 卷不考 a11y，后续复习不安排 |
 
 ## 薄弱点与补强
 
@@ -433,14 +441,20 @@
 | debounce / throttle / deferred 选型 | 029 首测场景未对应方案（0.7），补测 0.9；deferred 不 abort / 不减请求 | 029 复习队列 | 基本掌握（12-03） |
 | AbortController 与 AbortError | 首测漏 signal 传递与错误类型；success 守卫原因补测答对 | 029 复习队列 | 已纠正（12-03 补测 1.0） |
 | Effect 内同步 setState / 派生状态 | 029 lint 触发 set-state-in-effect，Compiler 跳过优化；重构为请求键 + render 派生 | 029 复习 + 030 复盘 | 已纠正（12-03，复述 0.85） |
-| render 纯度 / commit 子阶段 | 030 A2 漏答「render 为什么必须纯」；只背流程 | 030A 补强 + B 卷 | 待补（12-03） |
-| 判别联合 + never 机制 | 030 A3 只答「编译期间发现」，缺互斥成员、数据随状态、`never` 赋值检查 | 030A 补强 + B 卷 | 复述不完整（12-03） |
-| 嵌套不可变更新（复发） | 030 A4 写成 `{...a, b: {...c, d: 'd'}}`，展开错对象且缺层级 | 030A 补强 + B 卷 | 复发（12-03，013 已纠正） |
-| ref.current 不是依赖（复发） | 030 B1 答「ref 引用稳定」；实际是 React 不追踪 ref.current 的读写 | 030A 补强 + B 卷 | 复发（12-03，019/020 已讲） |
-| React 19 ref callback cleanup（复发） | 030 B3 说成「自动返回 null」；返回 cleanup 后卸载调用 cleanup | 030A 补强 + B 卷 | 复发（12-03，019 已修正） |
-| lazy 命名导出（复发） | 030 C3 写成 `() => import(...).then(...)`，缺 `lazy()` | 030A 补强 + B 卷 | 复发（12-03，023 已讲） |
-| Tabs a11y / 代码挑错 | 030 C1 只答 Tab 键与 tabindex；C3 挑错漏竞态与错误处理 | 030A 补强 + B 卷 | 待补（12-03） |
-| Profiler / Compiler 边界 | 030 C3.4 未作答；Profiler 流程与 Compiler 后手写场景不熟 | 030A 补强 + 阶段 2 | 待补（12-03） |
+| render 纯度 / commit 子阶段 | 030 A2 漏答「render 为什么必须纯」；只背流程；B 卷误答 passive 可中断 | 030 复习队列 12-05 | 已补（12-04 B 卷 A1 7/10）；commit 可中断性待自测 |
+| 判别联合 + never 机制 | 030 A3 只答「编译期间发现」，缺互斥成员、数据随状态、`never` 赋值检查 | 030 复习队列 12-11 | 已掌握（12-04 B 卷 A3 10/10） |
+| 嵌套不可变更新（复发） | 030 A4 写成 `{...a, b: {...c, d: 'd'}}`，展开错对象且缺层级 | 030 复习队列 12-19 | 已纠正（12-04 B 卷 A4 10/10） |
+| ref.current 不是依赖（复发） | 030 B1 答「ref 引用稳定」；实际是 React 不追踪 ref.current 的读写 | 030 复习队列 12-19 | 已纠正（12-04 B 卷 B1 8/10） |
+| React 19 ref callback cleanup（复发） | 030 B3 说成「自动返回 null」；返回 cleanup 后卸载调用 cleanup | 030 复习队列 12-19 | 已纠正（12-04 B 卷 B3 8/10） |
+| lazy 命名导出（复发） | 030 C3 写成 `() => import(...).then(...)`，缺 `lazy()` | 030 复习队列 12-19 | 已纠正（12-04 热身答对） |
+| Tabs a11y / 代码挑错 | 030 C1 只答 Tab 键与 tabindex；C3 挑错漏竞态与错误处理 | 代码挑错 030 复习队列 12-11；a11y 不复习（12-03 用户要求） | a11y 仅了解；代码挑错待复习（12-04） |
+| Profiler / Compiler 边界 | 030 C3.4 未作答；Profiler 流程与 Compiler 后手写场景不熟 | 030 复习队列 12-11 | 部分补（12-04 B 卷 A1），待复查 |
+| commit 可中断性 / passive 时机 | B 卷答「passive 可中断」 | commit 全程不可中断；`useEffect` 在 commit 后调度、通常绘制后执行；`useLayoutEffect` 在 layout 阶段、绘制前 | 030 复习队列 12-05 | Claude 代答（12-04），待自测 |
+| Hook 链表错位（复发） | 030 B2 / B 卷仍说成「第 n 个 hook 对应第 n+1 个 fiber」 | 同一 fiber 的 memoizedState 链表按调用顺序存节点；条件调用导致第 n 个 hook 读写到别的节点，数量不匹配报错 | 030 复习队列 12-05 | 待复习（12-04） |
+| useDeferredValue 边界 | B 卷只答「提升渲染性能」 | 并发调度、无固定延迟、可跳过中间值；不发起/取消请求，不能替代 AbortController | 030 复习队列 12-07 | 待复习（12-04） |
+| useImperativeHandle deps | B 卷只答「是依赖数组」 | 省略每次重建；`[]` 只建一次会 stale；`[count]` 随 count 重建；createHandle 读到的响应式值都要写进 deps | 030 复习队列 12-07 | 待复习（12-04） |
+| 多态内部断言隔离 | 030 C2 未答 | 公共签名泛型 + Omit；内部把 `as` 断言为 ElementType 且只留一处；type tests 锁 API | 030 复习队列 12-07 | 待复习（12-04） |
+| fetch 错误处理（复发） | C3 / 030A 练习两次漏 `response.ok` / catch / AbortError | 4xx/5xx 仍 resolve；错误要 catch、finally 复位 loading、AbortError 忽略；cleanup abort 防竞态 | 030 复习队列 12-11 | 待复习（12-04） |
 
 ## 诊断结果（Day 001 填写）
 
@@ -485,3 +499,4 @@
 | 2026-12-03 | 028 | 测试入门：Vitest + RTL | ~2h（跨 12-02/03） | 项目 A/B 配置 Vitest 5 + RTL；NoteBoard 5 条集成测试（TagFilter 改 button + aria-pressed）；taskReducer 7 条 + usePersistentReducer 4 条；coverage 96.96% / 78.94%；test/typecheck/lint/build 通过；用户要求测试内容不进复习队列 |
 | 2026-12-03 | 029 | 项目 C：搜索、防抖、取消请求与测试 | ~2h | 热身 2.55/4；实现 useUserSearch（idle/loading/success/error、abort + 双守卫、retry）；lint set-state-in-effect → 请求键 + render 派生重构；自测 3.65/5，补测 1.9/2；typecheck/lint/build 通过；测试按约定不进复习 |
 | 2026-12-03 | 030 | 阶段 1 复盘与闭卷测验（进行中） | ~1h | 热身 2.9/4；首测 74.9/100（A 32.5 / B 21.25 / C 21.1），未达 80；缺口：render 纯度、never、嵌套不可变、ref.current/ref cleanup、Tabs a11y、lazy 命名导出、代码挑错、C3.4 未答；安排 030A 补强 + B 卷重测 |
+| 2026-12-04 | 030 | 阶段 1 复盘与闭卷测验（完成） | ~2.5h（跨 12-03/04） | 030A 补强：render 纯度 / 判别联合 + never / 嵌套不可变 / ref cleanup / 代码挑错；B 卷 A/B 部分 58.5/70（83.6%）；C 部分按失分点定向补测，8 题由 Claude 代答（用户确认直接过）；a11y / 测试不纳入复习；阶段 1 完成 24/24，进入阶段 2 |
