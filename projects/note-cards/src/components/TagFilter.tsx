@@ -9,13 +9,15 @@ const TagFilter = ({ tags, selected, toggleSelected }: Props) => {
   return (
     <div className={styles['tag-filter']}>
       {tags.map((v) => (
-        <div
-          className={`${styles['tag-item']} ${selected.includes(v) ? styles['active'] : ''}`}
+        <button
+          type="button"
           key={v}
+          aria-pressed={selected.includes(v)}
+          className={`${styles['tag-item']} ${selected.includes(v) ? styles['active'] : ''}`}
           onClick={() => toggleSelected(v)}
         >
           {v}
-        </div>
+        </button>
       ))}
     </div>
   )

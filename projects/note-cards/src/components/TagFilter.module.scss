@@ -6,6 +6,10 @@
     border: 1px solid gray;
     border-radius: 6px;
     cursor: pointer;
+    background: transparent;
+    padding: 2px 8px;
+    color: inherit;
+    font-family: inherit;
     &.active {
       border: 1px solid pink;
       color: pink;
