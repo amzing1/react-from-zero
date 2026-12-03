@@ -7,9 +7,9 @@
 ## 当前状态
 
 - **当前阶段**：阶段 1 · React 核心
-- **下一个课时**：029 · 项目 C：搜索、防抖、取消请求与测试
+- **下一个课时**：030 · 阶段 1 复盘、闭卷测验与项目 review
 - **进行中**：无
-- **已完成**：28 / 108
+- **已完成**：29 / 108
 - **连续学习**：12 天（11-22 至 12-03；11-21 中断）
 - **开始日期**：2026-11-15
 - **最近更新**：2026-12-03
@@ -20,7 +20,7 @@
 | 阶段 | 课时范围 | 完成 |
 |---|---|---|
 | 0 · 起跑 | 001–006 | 6 / 6 ✅ |
-| 1 · React 核心 | 007–030 | 22 / 24 |
+| 1 · React 核心 | 007–030 | 23 / 24 |
 | 2 · 并发与新范式 | 031–042 | 0 / 12 |
 | 3 · 生态与工程化 | 043–066 | 0 / 24 |
 | 4 · Next.js 与 RSC | 067–078 | 0 / 12 |
@@ -75,7 +75,7 @@
 - [x] 026 · 组件 API 设计与 TS 泛型/多态组件（2026-12-01 完成；热身 3.95/5，自测 3.25/5，补测 3.45/3 通过；typecheck/lint/build 通过）
 - [x] 027 · 性能基础：memo/useMemo/useCallback/Profiler（2026-12-02 完成；热身 4.4/5，自测 3.3/5，补测 2.85/3 通过；typecheck/lint/build 通过）
 - [x] 028 · 测试入门：Vitest + RTL（2026-12-03 完成；项目 A 5 条 + 项目 B 12 条测试全绿；typecheck/lint/build 通过；按用户要求测试内容不进入复习队列）
-- [ ] 029 · 项目 C：搜索、防抖、取消请求与测试
+- [x] 029 · 项目 C：搜索、防抖、取消请求与测试（2026-12-03 完成；热身 2.55/4，自测 3.65/5，补测 1.9/2；typecheck/lint/build 通过；useUserSearch 由 Claude 按用户要求重构为请求键派生）
 
 - [ ] 030 · 阶段 1 复盘、闭卷测验与项目 review
 
@@ -324,6 +324,10 @@
 | 2026-12-05 | 027 | 1) 重渲染触发来源与 bailout？memo 浅比较/失效场景/Context 穿透？2) useMemo / useCallback 的职责、依赖规则、代价与 stale closure？React 为什么不能保证缓存命中？3) 结构优化顺序与 Profiler 流程？Compiler 后手写边界？Vue `computed` / `v-memo` 对应？ | 待复习 |
 | 2026-12-09 | 027 | 1) 重渲染触发来源与 bailout？memo 浅比较/失效场景/Context 穿透？2) useMemo / useCallback 的职责、依赖规则、代价与 stale closure？React 为什么不能保证缓存命中？3) 结构优化顺序与 Profiler 流程？Compiler 后手写边界？Vue `computed` / `v-memo` 对应？ | 待复习 |
 | 2026-12-17 | 027 | 1) 重渲染触发来源与 bailout？memo 浅比较/失效场景/Context 穿透？2) useMemo / useCallback 的职责、依赖规则、代价与 stale closure？React 为什么不能保证缓存命中？3) 结构优化顺序与 Profiler 流程？Compiler 后手写边界？Vue `computed` / `v-memo` 对应？ | 待复习 |
+| 2026-12-04 | 029 | 1) debounce / throttle / `useDeferredValue` 的边界？搜索为什么用 debounce？2) AbortController + cleanup + 守卫如何解决竞态？`AbortError` 与 ignore flag 的区别？3) 搜索状态机与空状态设计？Vue `watch` / `onCleanup` / VueUse 的对应？ | 待复习 |
+| 2026-12-06 | 029 | 1) debounce / throttle / `useDeferredValue` 的边界？搜索为什么用 debounce？2) AbortController + cleanup + 守卫如何解决竞态？`AbortError` 与 ignore flag 的区别？3) 搜索状态机与空状态设计？Vue `watch` / `onCleanup` / VueUse 的对应？ | 待复习 |
+| 2026-12-10 | 029 | 1) debounce / throttle / `useDeferredValue` 的边界？搜索为什么用 debounce？2) AbortController + cleanup + 守卫如何解决竞态？`AbortError` 与 ignore flag 的区别？3) 搜索状态机与空状态设计？Vue `watch` / `onCleanup` / VueUse 的对应？ | 待复习 |
+| 2026-12-18 | 029 | 1) debounce / throttle / `useDeferredValue` 的边界？搜索为什么用 debounce？2) AbortController + cleanup + 守卫如何解决竞态？`AbortError` 与 ignore flag 的区别？3) 搜索状态机与空状态设计？Vue `watch` / `onCleanup` / VueUse 的对应？ | 待复习 |
 
 ## 待解决疑问
 
@@ -351,6 +355,8 @@
 | 2026-12-03 | 028 测试内容按用户要求不进入复习队列 | 已确认：当前工作不需要前端测试，按需查文档；`daily/day-028.md` 已标注 |
 | 2026-12-03 | 026 / 027 / 016 热身已覆盖；023 / 022 部分掌握 | 026 泛型/多态、027 重渲染、016 reducer 已答；023 捕获范围 / resetKeys、022 useDeferredValue 已讲评，12-06 再测 |
 | 2026-12-03 | 003 / 015 / 017 今日到期未覆盖 | 继续顺延分批进热身 |
+| 2026-12-03 | 029 完成；typecheck/lint/build 通过 | 已确认：用户回报全绿；测试按约定不进复习；`useUserSearch` 由 Claude 按用户要求重构 |
+| 2026-12-03 | 029 lint 报 `react(set-state-in-effect)` | 已解决：改为请求键 + render 派生；lint 0 warnings；用户复述派生判据 0.85 |
 
 ## 薄弱点与补强
 
@@ -423,6 +429,9 @@
 | 判别联合的 never 穷尽检查 | 026 首测只答类型上的 `defaultValue?: never`，未答实现里的 `never` 赋值；补测 0.8 | 026 复习队列 | 基本掌握（12-01 补测） |
 | 组件 API 的 Vue 对照 | 026 首测 Q5 0.35，Vue `generic` / `defineSlots` / `<component :is>` 未答；补测 0.9 | 026 复习队列 | 已纠正（12-01 补测） |
 | 前端测试 | 028 完成 Vitest/RTL 基线、项目 A 5 条 + 项目 B 12 条测试；覆盖率为诊断 | 按用户要求不进入复习队列；需要时查文档 | 不纳入复习（12-03） |
+| debounce / throttle / deferred 选型 | 029 首测场景未对应方案（0.7），补测 0.9；deferred 不 abort / 不减请求 | 029 复习队列 | 基本掌握（12-03） |
+| AbortController 与 AbortError | 首测漏 signal 传递与错误类型；success 守卫原因补测答对 | 029 复习队列 | 已纠正（12-03 补测 1.0） |
+| Effect 内同步 setState / 派生状态 | 029 lint 触发 set-state-in-effect，Compiler 跳过优化；重构为请求键 + render 派生 | 029 复习 + 030 复盘 | 已纠正（12-03，复述 0.85） |
 
 ## 诊断结果（Day 001 填写）
 
@@ -465,3 +474,4 @@
 | 2026-12-01 | 027 | 性能基础：memo/useMemo/useCallback/Profiler（进行中） | ~1h | RenderCountLab：plain / memo / 内联对象 / 稳定 children 四组对照 + useMemo/原始值两种修复；MemoCostLab：10 万条过滤约 4ms，稳定依赖只算一次，内联对象依赖每次重算；review 修 Effect 漏 `[]` 与 cleanup 复发；待 Callback/Context/Profiler/App/自测 |
 | 2026-12-02 | 027 | 性能基础：memo/useMemo/useCallback/Profiler（收尾） | ~1.5h | CallbackLab（内联 / useCallback / stale closure）、ContextMemoLab（消费者穿透 memo / 非消费者跳过）、ProfilerLab（Claude 代做并讲评）、Day027Demo + App 整理；热身 4.4/5，自测 3.3/5，补测 2.85/3 通过；typecheck/lint/build 通过 |
 | 2026-12-03 | 028 | 测试入门：Vitest + RTL | ~2h（跨 12-02/03） | 项目 A/B 配置 Vitest 5 + RTL；NoteBoard 5 条集成测试（TagFilter 改 button + aria-pressed）；taskReducer 7 条 + usePersistentReducer 4 条；coverage 96.96% / 78.94%；test/typecheck/lint/build 通过；用户要求测试内容不进复习队列 |
+| 2026-12-03 | 029 | 项目 C：搜索、防抖、取消请求与测试 | ~2h | 热身 2.55/4；实现 useUserSearch（idle/loading/success/error、abort + 双守卫、retry）；lint set-state-in-effect → 请求键 + render 派生重构；自测 3.65/5，补测 1.9/2；typecheck/lint/build 通过；测试按约定不进复习 |

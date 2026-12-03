@@ -98,6 +98,9 @@
 | 2026-12-02 | 重渲染 bailout 清单 | 027 自测 Q1 把 `useMemo` / `useCallback` 当成 bailout，漏 children 引用稳定与同引用 state | bailout 三类：state 同引用、children element 引用稳定、`memo` 浅比较相等；`useMemo` / `useCallback` 不是 bailout，只是让 memo 能比较通过 | Day 027 自测 Q1；补测 Q1 | 2026-12-03 | 已纠正（12-02 补测 1.0） |
 | 2026-12-02 | 结构性优化机制 | 027 自测 Q4 只答「减少子组件渲染」，未展开三种手段的机制与实例 | 状态下移缩小重渲染范围；children 引用稳定让子树直接 bailout；拆分隔离无关更新。优先于 memo：零比较成本、从源头解决结构问题；项目 B `TaskComposer` 只订阅 dispatch + 稳定 children | Day 027 自测 Q4；补测 Q2 | 2026-12-03 | 基本掌握（12-02 补测 0.95） |
 | 2026-12-02 | Compiler 与 Vue 性能对照 | 027 自测 Q5 0.55；剩余手写场景与 `computed` / `v-memo` 映射不清 | Compiler 默认免手写；仍需手写：第三方稳定引用、外部可变数据、极端性能场景、未启用 Compiler；`computed` ↔ `useMemo`，`v-memo` ↔ `memo`；Compiler 编译期静态分析 vs Vue 运行时依赖追踪 | Day 027 自测 Q5；补测 Q3 | 2026-12-03 | 已纠正（12-02 补测 0.9） |
+| 2026-12-03 | debounce / throttle / useDeferredValue 选型 | 首测只列场景未对应方案；deferred 只说「低优先级」 | debounce 停止后一次；throttle 每 delay 最多一次；useDeferredValue 是并发渲染的滞后值，无固定延迟、不 abort 请求、不减少请求数 | Day 029 自测 Q1；补测 Q1 | 2026-12-04 | 基本掌握（12-03 补测 0.9） |
+| 2026-12-03 | AbortController 与 AbortError | 首测没答 signal 怎么传、AbortError 是什么；success 守卫原因 | signal 传 fetch/axios；abort 后 Promise 以 AbortError（DOMException，name 为 AbortError）拒绝；success 分支也要守卫——Promise 已 resolve 时 abort 无法再让它 reject；ignore flag 只防写状态 | Day 029 自测 Q2；补测 Q2 | 2026-12-04 | 已纠正（12-03 补测 1.0） |
+| 2026-12-03 | Effect 内同步 setState / 派生状态 | 029 初版在 Effect 里同步 setState idle；lint 报 set-state-in-effect，Compiler 跳过优化 | idle / loading 可由输入与请求键在 render 时派生；Effect 只同步外部系统并异步写结果；请求键 = query + attempt + simulateError，键不匹配即 loading | Day 029 lint + 重构 | 2026-12-04 | 已纠正（12-03，用户复述 0.85） |
 
 ## 高频错误清单
 
@@ -140,7 +143,8 @@
 | 内联依赖解法 | 移进 Effect / useMemo / useCallback / useEffectEvent；不是 useRef | 部分纠正（11-28） |
 | 自定义 Hook 规则 | use 前缀、顶层调用、Hook 可调 Hook；条件调用破坏 fiber hook 链表顺序 | 部分掌握（11-29） |
 | Hook 返回 object | 解构原始值；useMemo 仅必要时；useCallback 不解决对象 | 已纠正（11-29） |
-| debounce vs deferred | 固定延迟 vs 并发调度、无固定延迟 | 部分纠正（11-29） |
+| debounce vs throttle vs deferred | 停止后一次 vs 固定频率 vs 并发调度；deferred 不碰网络 | 已纠正（12-03 029 补测） |
+| Effect 内同步 setState | idle / loading 可由输入与请求键派生；Effect 只写外部结果 | 已纠正（12-03） |
 | useFetch vs Query | 玩具 vs 生产数据层：缓存 / 去重 / 重试 / SSR | 部分掌握（11-29） |
 
 ### 组件模式
@@ -216,3 +220,4 @@
 | 2026-11-30 | 025 热身（4 题）+ 自测（5 题）+ 补测（3 题） | 热身 3.6/5；自测 2.5/5（Q3 未答）；补测 2.2/3；HOC 创建位置、Effect 漏 []、Context 传播、headless 是缺口；补测纠正 render props/HOC/headless 要点 | 已写入错题；025 完成；运行时日志实验待回报 |
 | 2026-12-01 | 026 热身（5 题）+ 自测（5 题）+ 补测（4 题） | 热身 3.95/5；自测 3.25/5；补测 3.45/3；泛型约束、多态 ref 形状、`never` 穷尽检查、Vue 对照是缺口；补测全部纠正 | 已写入错题；026 完成；typecheck/lint/build 通过 |
 | 2026-12-02 | 027 热身（5 题）+ 自测（5 题）+ 补测（3 题） | 热身 4.4/5；自测 3.3/5；补测 2.85/3；bailout 清单、结构优化机制、Compiler/Vue 对应是缺口；补测全部纠正 | 已写入错题；027 完成；typecheck/lint/build 通过 |
+| 2026-12-03 | 029 热身（4 题）+ 自测（5 题）+ 补测（2 题） | 热身 2.55/4；自测 3.65/5；补测 1.9/2；debounce/throttle/deferred 映射、AbortError 细节、never 赋值是缺口；补测纠正选型与取消 | 已写入错题；029 完成；typecheck/lint/build 通过 |
