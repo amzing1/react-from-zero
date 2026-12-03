@@ -76,6 +76,7 @@
 - [x] 027 · 性能基础：memo/useMemo/useCallback/Profiler（2026-12-02 完成；热身 4.4/5，自测 3.3/5，补测 2.85/3 通过；typecheck/lint/build 通过）
 - [x] 028 · 测试入门：Vitest + RTL（2026-12-03 完成；项目 A 5 条 + 项目 B 12 条测试全绿；typecheck/lint/build 通过；按用户要求测试内容不进入复习队列）
 - [ ] 029 · 项目 C：搜索、防抖、取消请求与测试
+
 - [ ] 030 · 阶段 1 复盘、闭卷测验与项目 review
 
 ### 阶段 2 · 并发渲染与 React 19 新范式（第 6–7 周）
