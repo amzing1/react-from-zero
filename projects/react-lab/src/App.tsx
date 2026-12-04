@@ -1,9 +1,9 @@
-import Day027Demo from './components/day027/Day027Demo'
+import CounterLab from './components/day034/CounterLab'
 
 function App() {
   return (
-    <div>
-      <Day027Demo />
+    <div style={{display: 'flex', gap: '24px'}}>
+      <CounterLab />
     </div>
   )
 }
