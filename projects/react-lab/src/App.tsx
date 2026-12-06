@@ -1,9 +1,10 @@
-import OptimisticLab from './components/day038/OptimisticLab'
+import CompilerLab from './components/day041/CompilerLab'
+import CommentLab from './components/day042/CommentLab'
 
 function App() {
   return (
     <div>
-      <OptimisticLab />
+      <CommentLab />
     </div>
   )
 }
