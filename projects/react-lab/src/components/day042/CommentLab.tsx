@@ -23,10 +23,11 @@ const CommentLab = () => {
   const handleSend = (mockError = false) => {
     setErrorMsg('')
     startTransition(async () => {
+      const startValue = inputValue
       const comment: Comment = {
         id: crypto.randomUUID(),
         user: 'wqh3',
-        comment: inputValue,
+        comment: startValue,
         pending: true,
       }
       addDisplayComment(comment)
@@ -35,7 +36,9 @@ const CommentLab = () => {
           ? await postCommentError(comment)
           : await postComment(comment)
         setCommentList((prev) => [res, ...prev])
-        setInputValue('')
+        if (startValue === inputValue) {
+          setInputValue('')
+        }
       } catch (error) {
         setErrorMsg(error instanceof Error ? error.message : String(error))
       }

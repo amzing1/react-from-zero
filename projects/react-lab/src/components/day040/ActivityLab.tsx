@@ -7,6 +7,7 @@ import {
 } from 'react'
 
 const Edit = () => {
+  console.log('edit log')
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
 
@@ -30,6 +31,7 @@ const Edit = () => {
 }
 
 const Preview = () => {
+  console.log('preview log')
   return <div className="h-50vh bg-blue-300 text-white">Preview page</div>
 }
 
