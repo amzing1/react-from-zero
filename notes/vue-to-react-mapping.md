@@ -192,6 +192,20 @@ Vue 不是天生免疫 stale closure：如果在 setup 时把响应式对象解�
 
 一句：Vue 的细粒度来自运行时依赖追踪；React 默认父级渲染带动子树，所以用状态下移、children 提升、组件拆分收窄渲染范围，最后才是 memo。缓存是否值得由 Profiler 的「计算成本 × 重渲染频率」决定；Compiler 把常见 memo 化自动化，但不替代测量。
 
+### Day 044 补充：Zustand 与 Pinia
+
+| Vue / Pinia | Zustand | 关键差异 |
+|---|---|---|
+| `defineStore` + `state` | `create((set, get) => ({ ... }))` | Pinia 响应式自动追踪；Zustand 靠 selector 声明订阅切片 |
+| getters（自动缓存） | selector / render 派生 | getters 缓存值；React 侧派生在 render 算，贵才 `useMemo` |
+| actions（直接改 state） | store 方法 + `set` | Pinia 可直接赋值；Zustand 必须不可变替换 |
+| `storeToRefs` | selector / `useShallow` | 都避免整 store 订阅；v5 只做 `Object.is`，返回新对象要 `useShallow` |
+| `store.$subscribe` | `subscribe`（`useSyncExternalStore`） | 通知都是全量；渲染粒度由切片比较决定 |
+| 插件 | 中间件（persist / devtools / immer） | 机制不同，目的相同 |
+| 手写 persist（watch + localStorage） | `persist` 中间件 | version/migrate、partialize、hydration 时序（异步 / SSR） |
+
+一句：Pinia 的「细」来自响应式依赖追踪；Zustand 的「细」来自 selector 切片 + `Object.is` 比较——通知仍是全量，**细的是渲染**。
+
 ## 三、生命周期对照
 
 | Vue | React | 说明 |

@@ -1,6 +1,6 @@
 import { Suspense, use, useMemo, useState } from 'react'
 import ErrorBoundary from '../day023/ErrorBoundary'
-import { CurrencyContext, useCurrencyContext } from './CurrencyContext'
+import { CurrencyContext } from './CurrencyContext'
 
 type OrderDetail = {
   id: string

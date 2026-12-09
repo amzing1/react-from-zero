@@ -7,14 +7,14 @@
 ## 当前状态
 
 - **当前阶段**：阶段 3 · 生态与工程化
-- **下次学习**：[044 · Zustand 深入](daily/day-044.md)
-- **下一个课时**：044 · Zustand 深入
+- **下次学习**：045 · Redux Toolkit 与 RTK Query 概览
+- **下一个课时**：045 · Redux Toolkit 与 RTK Query 概览
 - **进行中**：无
 - **039–042 补课**：12-07 收尾，剩余实操移入复习队列。
-- **已完成**：43 / 108
-- **连续学习**：17 天（11-22 至 12-08；11-21 中断）
+- **已完成**：44 / 108
+- **连续学习**：18 天（11-22 至 12-09；11-21 中断；044 跨至 12-10 凌晨收尾）
 - **开始日期**：2026-11-15
-- **最近更新**：2026-12-08
+- **最近更新**：2026-12-10
 - **计划周期**：18 周（每天约 2 小时，每周 6 天）
 
 ## 阶段进度
@@ -24,7 +24,7 @@
 | 0 · 起跑 | 001–006 | 6 / 6 ✅ |
 | 1 · React 核心 | 007–030 | 24 / 24 ✅ |
 | 2 · 并发与新范式 | 031–042 | 12 / 12 ✅ |
-| 3 · 生态与工程化 | 043–066 | 1 / 24 |
+| 3 · 生态与工程化 | 043–066 | 2 / 24 |
 | 4 · Next.js 与 RSC | 067–078 | 0 / 12 |
 | 5 · 底层原理 | 079–096 | 0 / 18 |
 | 6 · 综合与输出 | 097–108 | 0 / 12 |
@@ -106,7 +106,7 @@
 **第 8 周 · 状态管理**
 
 - [x] 043 · 状态分类与选型决策树（2026-12-08 完成；热身 2.1/4，自测 2.6/3；决策图与双场景迁移表由 Claude 起草、用户审阅确认）
-- [ ] 044 · Zustand 深入
+- [x] 044 · Zustand 深入（2026-12-10 完成；热身 3.25/4，检查点 1.3/2，自测 2.1/3；typecheck/build 通过，lint 仅计数实验故意 ref 警告；UI 由 Claude 代补、用户验收通过）
 - [ ] 045 · Redux Toolkit 与 RTK Query 概览
 - [ ] 046 · Jotai、原子化状态与 XState 概览
 - [ ] 047 · 项目 B 状态重构实战
@@ -281,8 +281,8 @@
 | 2026-12-07 | 009 | 1) render/commit 各做什么？commit 四个子阶段？哪个可中断？2) 为什么 render 必须纯？StrictMode 下 render/commit/Effect 各几次（开发/生产）？3) 三次 `setN(n+1)` vs 三次 `setN(x=>x+1)` 的结果？为什么？ | 待复习 |
 | 2026-12-07 | 010 | 1) 为什么 index 作为 key 在重排时会出问题？给一个具体场景。2) key 每次 render 都变会怎样？key 能通过 props 拿到吗？3) React 事件监听器挂在哪里？target vs currentTarget？stopPropagation vs preventDefault？ | 待复习 |
 | 2026-12-07 | 011 | 1) 为什么过滤结果要 render 时派生，而不是放 state？2) 受控 vs 非受控：只写 onChange 不写 value 会怎样？清除筛选时为什么必须受控？3) 列表 key 用什么？index 在过滤/重排时为什么出问题？ | 待复习 |
-| 2026-12-09 | 013 | 1) `useState(expensive())` vs `useState(() => expensive())` 执行次数？StrictMode 差异？2) 为什么直接改 state 不触发更新？Object.is 起什么作用？嵌套对象怎么写不可变更新？3) 三次 `setN(n+1)` vs 三次 `setN(x=>x+1)` 从 0 开始的结果？写出队列过程。 | 待复习 |
-| 2026-12-09 | 014 | 1) 自动批处理覆盖哪些场景？React 17 vs 18+ 的区别？2) flushSync 做什么？两次独立调用 render 几次？代价是什么？3) 两个兄弟组件共享状态时 state 放哪？提升太高有什么问题？ | 待复习 |
+| 2026-12-09 | 013 | 1) `useState(expensive())` vs `useState(() => expensive())` 执行次数？StrictMode 差异？2) 为什么直接改 state 不触发更新？Object.is 起什么作用？嵌套对象怎么写不可变更新？3) 三次 `setN(n+1)` vs 三次 `setN(x=>x+1)` 从 0 开始的结果？写出队列过程。 | 顺延（12-09 热身未覆盖；并入后续批次） |
+| 2026-12-09 | 014 | 1) 自动批处理覆盖哪些场景？React 17 vs 18+ 的区别？2) flushSync 做什么？两次独立调用 render 几次？代价是什么？3) 两个兄弟组件共享状态时 state 放哪？提升太高有什么问题？ | 部分完成（12-09 热身 Q4 flushSync 1.0；批处理/提升顺延） |
 | 2026-12-10 | 015 | 1) 受控 vs 非受控的区别？文件输入为什么必须非受控？2) 多字段 state 怎么组织？checkbox/radio/select/textarea 各注意什么？3) `v-model` 对应什么？`.trim`/`.number`/`.lazy` 怎么实现？错误对象为什么不进 state？ | 待复习 |
 | 2026-12-10 | 016 | 1) useState vs useReducer？什么时候该用 reducer？2) reducer 为什么必须纯？StrictMode 如何检查？3) 状态机思维：判别联合怎么消灭不可能状态？ | 待复习 |
 | 2026-12-10 | 017 | 1) Context value 变化时哪些组件重渲染？内联 value 的问题？三种优化？2) React.memo 能阻止 context 更新吗？为什么？3) Context + useReducer 为什么拆 state/dispatch？Vue provide/inject 与 React Context 的差异？ | 待复习 |
@@ -324,7 +324,7 @@
 | 2026-12-16 | 026 | 1) 泛型组件推断来源与约束？`.tsx` 箭头泛型坑？`memo()` 对泛型的影响？Vue `generic="T"` 对应？2) 多态 `as` 的 Props 组合（`Omit` 两个作用）？ref 为什么用 `{ ref?: RefOf<C> }`？内部断言如何隔离？3) 判别联合 + `never` 如何消灭非法组合？受控/非受控严格联合的副作用？`ComponentProps` 家族与 React 19 ref-as-prop？ | 待复习 |
 | 2026-12-03 | 027 | 1) 重渲染触发来源与 bailout？memo 浅比较/失效场景/Context 穿透？2) useMemo / useCallback 的职责、依赖规则、代价与 stale closure？React 为什么不能保证缓存命中？3) 结构优化顺序与 Profiler 流程？Compiler 后手写边界？Vue `computed` / `v-memo` 对应？ | 已完成（12-03 热身 Q2 0.8；bailout/缓存取舍已讲评） |
 | 2026-12-05 | 027 | 1) 重渲染触发来源与 bailout？memo 浅比较/失效场景/Context 穿透？2) useMemo / useCallback 的职责、依赖规则、代价与 stale closure？React 为什么不能保证缓存命中？3) 结构优化顺序与 Profiler 流程？Compiler 后手写边界？Vue `computed` / `v-memo` 对应？ | 待复习 |
-| 2026-12-09 | 027 | 1) 重渲染触发来源与 bailout？memo 浅比较/失效场景/Context 穿透？2) useMemo / useCallback 的职责、依赖规则、代价与 stale closure？React 为什么不能保证缓存命中？3) 结构优化顺序与 Profiler 流程？Compiler 后手写边界？Vue `computed` / `v-memo` 对应？ | 待复习 |
+| 2026-12-09 | 027 | 1) 重渲染触发来源与 bailout？memo 浅比较/失效场景/Context 穿透？2) useMemo / useCallback 的职责、依赖规则、代价与 stale closure？React 为什么不能保证缓存命中？3) 结构优化顺序与 Profiler 流程？Compiler 后手写边界？Vue `computed` / `v-memo` 对应？ | 已完成（12-09 热身 Q3 0.95；bailout 与 Compiler 边界已答） |
 | 2026-12-17 | 027 | 1) 重渲染触发来源与 bailout？memo 浅比较/失效场景/Context 穿透？2) useMemo / useCallback 的职责、依赖规则、代价与 stale closure？React 为什么不能保证缓存命中？3) 结构优化顺序与 Profiler 流程？Compiler 后手写边界？Vue `computed` / `v-memo` 对应？ | 待复习 |
 | 2026-12-04 | 029 | 1) debounce / throttle / `useDeferredValue` 的边界？搜索为什么用 debounce？2) AbortController + cleanup + 守卫如何解决竞态？`AbortError` 与 ignore flag 的区别？3) 搜索状态机与空状态设计？Vue `watch` / `onCleanup` / VueUse 的对应？ | 待复习 |
 | 2026-12-06 | 029 | 1) debounce / throttle / `useDeferredValue` 的边界？搜索为什么用 debounce？2) AbortController + cleanup + 守卫如何解决竞态？`AbortError` 与 ignore flag 的区别？3) 搜索状态机与空状态设计？Vue `watch` / `onCleanup` / VueUse 的对应？ | 待复习 |
@@ -366,10 +366,14 @@
 | 2026-12-08 | 038 | 1) 乐观 setter 为什么放在 Action 内？2) 旧错误为何在 Transition 外清空？3) 同次点击的这两个更新能一起提交吗？ | 未完成，顺延（12-08 未覆盖） |
 | 2026-12-12 | 038 | 1) await 后如何将确认值更新标记为 Transition？2) 收尾为何不一定单独提交？3) 怎样在 Profiler 中区分确认值更新与 pending 结束？ | 待复习 |
 | 2026-12-20 | 038 | 1) 乐观删除评论失败时谁让评论恢复？2) 错误提示由谁维护？3) 连续操作时为什么要明确提交次序？ | 待复习 |
-| 2026-12-09 | 043 | 1) 状态归属的四条判据按什么顺序问？为什么「更新频率」不决定归属？2) 「已提交关键词」为什么不能由输入框字符派生？要支持分享链接，权威移到哪？3) 服务端列表为什么不能复制进 `useState`？TanStack Query 接管后哪些职责从 reducer 迁移走？ | 待复习 |
+| 2026-12-09 | 043 | 1) 状态归属的四条判据按什么顺序问？为什么「更新频率」不决定归属？2) 「已提交关键词」为什么不能由输入框字符派生？要支持分享链接，权威移到哪？3) 服务端列表为什么不能复制进 `useState`？TanStack Query 接管后哪些职责从 reducer 迁移走？ | 部分完成（12-09 热身 Q1 0.7；生命周期判据漏答，Q2/Q3 顺延） |
 | 2026-12-11 | 043 | 1) 状态归属的四条判据按什么顺序问？为什么「更新频率」不决定归属？2) 「已提交关键词」为什么不能由输入框字符派生？要支持分享链接，权威移到哪？3) 服务端列表为什么不能复制进 `useState`？TanStack Query 接管后哪些职责从 reducer 迁移走？ | 待复习 |
 | 2026-12-15 | 043 | 1) 状态归属的四条判据按什么顺序问？为什么「更新频率」不决定归属？2) 「已提交关键词」为什么不能由输入框字符派生？要支持分享链接，权威移到哪？3) 服务端列表为什么不能复制进 `useState`？TanStack Query 接管后哪些职责从 reducer 迁移走？ | 待复习 |
 | 2026-12-23 | 043 | 1) 状态归属的四条判据按什么顺序问？为什么「更新频率」不决定归属？2) 「已提交关键词」为什么不能由输入框字符派生？要支持分享链接，权威移到哪？3) 服务端列表为什么不能复制进 `useState`？TanStack Query 接管后哪些职责从 reducer 迁移走？ | 待复习 |
+| 2026-12-11 | 044 | 1) selector 返回新对象为什么在 v5 触发无限循环？React 在哪两个时机调用 `getSnapshot`？`useShallow` / 拆 selector 各适用什么场景？2) Zustand 的一次 `set` 如何到达 React 重渲染？`useSyncExternalStore` 的一致性检查保证的是「最新」还是「一致」？tearing 是什么？3) persist 在异步 storage 和 SSR 下各有什么首屏问题？`hasHydrated` / `skipHydration` 怎么用？`version` / `migrate` 的触发条件与失败回退是什么？ | 待复习 |
+| 2026-12-13 | 044 | 1) selector 返回新对象为什么在 v5 触发无限循环？React 在哪两个时机调用 `getSnapshot`？`useShallow` / 拆 selector 各适用什么场景？2) Zustand 的一次 `set` 如何到达 React 重渲染？`useSyncExternalStore` 的一致性检查保证的是「最新」还是「一致」？tearing 是什么？3) persist 在异步 storage 和 SSR 下各有什么首屏问题？`hasHydrated` / `skipHydration` 怎么用？`version` / `migrate` 的触发条件与失败回退是什么？ | 待复习 |
+| 2026-12-17 | 044 | 1) selector 返回新对象为什么在 v5 触发无限循环？React 在哪两个时机调用 `getSnapshot`？`useShallow` / 拆 selector 各适用什么场景？2) Zustand 的一次 `set` 如何到达 React 重渲染？`useSyncExternalStore` 的一致性检查保证的是「最新」还是「一致」？tearing 是什么？3) persist 在异步 storage 和 SSR 下各有什么首屏问题？`hasHydrated` / `skipHydration` 怎么用？`version` / `migrate` 的触发条件与失败回退是什么？ | 待复习 |
+| 2026-12-25 | 044 | 1) selector 返回新对象为什么在 v5 触发无限循环？React 在哪两个时机调用 `getSnapshot`？`useShallow` / 拆 selector 各适用什么场景？2) Zustand 的一次 `set` 如何到达 React 重渲染？`useSyncExternalStore` 的一致性检查保证的是「最新」还是「一致」？tearing 是什么？3) persist 在异步 storage 和 SSR 下各有什么首屏问题？`hasHydrated` / `skipHydration` 怎么用？`version` / `migrate` 的触发条件与失败回退是什么？ | 待复习 |
 
 ### 039–042 定向补课
 
@@ -413,6 +417,7 @@
 | 2026-12-04 | 定向 8 题由 Claude 代答，未由用户闭卷复述 | 答案已记录在 `daily/day-030a.md`；030 复习队列 12-05 起抽查 commit 可中断性 / StrictMode 三目的 / hook 链表 / 错误处理，面试前建议自测 |
 | 2026-12-04 | 项目 A/B/C 2 分钟口述 review 未单独做 | 以 028 测试与 029 收尾记录替代；用户整体确认直接过，阶段 1 通过 |
 | 2026-12-03 | 用户要求 a11y 内容不进入复习队列 | 已确认：日常用组件库，知道概念即可；030A Tabs 练习跳过，B 卷不考 a11y，后续复习不安排 |
+| 2026-12-10 | 044 UI（CartLab/ThemeLab/Day044Demo）由 Claude 代补 | 用户确认「与平常前端开发经验一致」并验收通过；store 与实验逻辑由用户实现 |
 
 ## 薄弱点与补强
 
@@ -505,6 +510,9 @@
 | 草稿 vs 确认值 | 043 检查点把「已提交关键词」误判为由输入框派生的值 | 提交快照与草稿是两个独立状态；要分享/刷新保留时权威移到 URL | 043 复习队列 + 12-10 热身 | 部分掌握（12-08 讲评） |
 | useEffect 绘制前执行 | 043 热身未答出「交互触发的更新可能绘制前同步执行」 | 035 复习队列 12-10 复测 | 待补（12-08） |
 | useFormStatus 机制 | 043 热身只答定义，未答「读最近祖先 form 的 context」 | 037 复习队列 12-10 复测 | 部分掌握（12-08） |
+| Zustand 快照稳定性 | 044 自测 Q1 0.7：未答出渲染期 / commit 前双读 `getSnapshot` 的一致性检查导致无限循环 | 044 复习队列 12-11 + Day 049 | 待补（12-10） |
+| persist 水合时序 | 044 自测 Q3 0.6：异步 storage 只说「先默认后更新」，未答闪烁与 `hasHydrated`；SSR 未答 mismatch 与 `skipHydration` | 044 复习队列 + 阶段 4 | 待补（12-10） |
+| Zustand action 读写时机 | 044 检查点 B 0.6：把 `get()` 当成闭包快照；已讲评函数式 `set` 的原子性 | 044 复习队列 | 已纠正（12-10） |
 
 ## 诊断结果（Day 001 填写）
 
@@ -561,3 +569,4 @@
 | 2026-12-06 | 039–042 | Suspense、Activity、Compiler 与评论流 | 未计时 | 复用 Promise 并接入错误边界。验证 Activity 保留草稿、隐藏清理 Effect，以及使用 Transition 触发动画。完成 Compiler 开关对照和评论提交、失败回滚与重试讲评。 |
 | 2026-12-07 | 039–042 | 定向补课 | 未计时 | 订单重试对照、评论加载恢复和草稿竞态验证通过。定向自测已讲评。Activity 日志实测按要求跳过，方向动画、Fragment ref 和 Compiler 标记核对移入后续复习。 |
 | 2026-12-08 | 043 | 状态分类与选型决策树 | ~2h | 热身 2.1/4（lazy 恢复、useEffect 绘制前、useFormStatus 机制）；七类状态 + 决策树；检查点 3.4/5（「已提交关键词」误判为派生）；决策图/双场景迁移表由 Claude 起草、用户审阅确认；自测 2.6/3；043 完成 |
+| 2026-12-10 | 044 | Zustand 深入 | ~2h（跨 12-09/10） | 热身 3.25/4；检查点 1.3/2；selector 切片 / useShallow / persist 版本迁移；购物车 + 主题 + 渲染实验；typecheck/build 通过（lint 仅故意 ref 警告）；UI 由 Claude 代补、用户验收通过；自测 2.1/3；044 完成 |

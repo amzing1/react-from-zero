@@ -1,9 +1,9 @@
-import CommentLab from './components/day042/CommentLab'
+import Day044Demo from './components/day044/Day044Demo'
 
 function App() {
   return (
     <div>
-      <CommentLab />
+      <Day044Demo />
     </div>
   )
 }
