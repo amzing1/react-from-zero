@@ -1,9 +1,9 @@
-import Day044Demo from './components/day044/Day044Demo'
+import Day046Demo from './components/day046/Day046Demo'
 
 function App() {
   return (
     <div>
-      <Day044Demo />
+      <Day046Demo />
     </div>
   )
 }
