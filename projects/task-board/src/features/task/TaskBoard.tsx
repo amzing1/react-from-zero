@@ -1,10 +1,10 @@
 import { lazy, Suspense, useState } from 'react'
-import { useTasks } from './TaskContext'
 import TaskList from './TaskList'
 import TaskToolbar from './TaskToolbar'
 import { countByStatus, selectVisibleTasks } from './taskSelectors'
 import type { TaskFilter } from './types'
 import ErrorBoundary from '@/components/ErrorBoundary'
+import { useTaskStore } from './taskStore'
 
 const StatusSummary = lazy(async () => {
   await new Promise((resolve) => {
@@ -22,7 +22,7 @@ const EMPTY_FILTER: TaskFilter = {
 }
 
 const TaskBoard = () => {
-  const tasks = useTasks()
+  const tasks = useTaskStore((s) => s.tasks)
   const [filter, setFilter] = useState<TaskFilter>(EMPTY_FILTER)
 
   const visibleTasks = selectVisibleTasks(tasks, filter)
@@ -31,10 +31,14 @@ const TaskBoard = () => {
   return (
     <section className="task-board">
       <TaskToolbar filter={filter} onChangeFilter={setFilter} />
-      <ErrorBoundary fallback={(error, reset) => <div>
-        <p>{error.message}</p>
-        <button onClick={reset}>retry</button>
-      </div>}>
+      <ErrorBoundary
+        fallback={(error, reset) => (
+          <div>
+            <p>{error.message}</p>
+            <button onClick={reset}>retry</button>
+          </div>
+        )}
+      >
         <Suspense fallback={<div>loading</div>}>
           <StatusSummary
             counts={counts}

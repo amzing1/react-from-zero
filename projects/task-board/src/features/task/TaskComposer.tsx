@@ -1,10 +1,10 @@
 import { useState } from 'react'
-import { useTaskDispatch } from './TaskContext'
 import type { Task } from './types'
 import TaskForm, { type TaskFormValues } from './TaskForm'
+import { useTaskStore } from './taskStore'
 
 const TaskComposer = () => {
-  const dispatch = useTaskDispatch()
+  const addTask = useTaskStore((s) => s.addTask)
   const [showForm, setShowForm] = useState(false)
   console.log('render task composer')
 
@@ -15,7 +15,7 @@ const TaskComposer = () => {
       status: 'todo',
       createdAt: new Date().toISOString(),
     }
-    dispatch({ type: 'CREATE_TASK', task })
+    addTask(task)
     setShowForm(false)
   }
 

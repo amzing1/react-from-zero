@@ -1,10 +1,6 @@
-import { createContext, useContext, type Dispatch } from 'react'
-import type { Task, TaskAction, TaskReducer, TaskStatus } from './types'
+import type { TaskReducer, TaskStatus } from './types'
 
-const TaskContext = createContext<Task[] | null>(null)
-const TaskDispatchContext = createContext<Dispatch<TaskAction> | null>(null)
-
-function nextStatus(status: TaskStatus): TaskStatus {
+export function nextStatus(status: TaskStatus): TaskStatus {
   switch (status) {
     case 'todo':
       return 'doing'
@@ -14,7 +10,7 @@ function nextStatus(status: TaskStatus): TaskStatus {
   }
 }
 
-const taskReducer: TaskReducer = (state, action) => {
+export const taskReducer: TaskReducer = (state, action) => {
   switch (action.type) {
     case 'CREATE_TASK':
       return [...state, action.task]
@@ -44,28 +40,4 @@ const taskReducer: TaskReducer = (state, action) => {
       return exhaustive
     }
   }
-}
-
-function useTasks(): Task[] {
-  const tasks = useContext(TaskContext)
-  if (!tasks) {
-    throw new Error('useTasks 必须在 TaskProvider 内使用')
-  }
-  return tasks
-}
-
-function useTaskDispatch(): Dispatch<TaskAction> {
-  const dispatch = useContext(TaskDispatchContext)
-  if (!dispatch) {
-    throw new Error('useTaskDispatch 必须在 TaskProvider 内使用')
-  }
-  return dispatch
-}
-
-export {
-  TaskContext,
-  TaskDispatchContext,
-  taskReducer,
-  useTasks,
-  useTaskDispatch,
 }

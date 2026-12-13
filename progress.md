@@ -7,15 +7,15 @@
 ## 当前状态
 
 - **当前阶段**：阶段 3 · 生态与工程化
-- **下次学习**：047 · 项目 B 状态重构实战
-- **下一个课时**：047 · 项目 B 状态重构实战
+- **下次学习**：051 · TanStack Query III：SSR、预取与 SWR 对比
+- **下一个课时**：051 · TanStack Query III：SSR、预取与 SWR 对比
 - **进行中**：无
 - **039–042 补课**：12-07 收尾，剩余实操移入复习队列。
-- **已完成**：46 / 108
-- **连续学习**：20 天（11-22 至 12-11；11-21 中断）
+- **已完成**：50 / 108
+- **连续学习**：23 天（11-22 至 12-14；11-21 中断）
 - **状态管理策略**：主力 Zustand；Redux/RTK、Jotai/XState 了解级、不进入复习队列；服务端状态以 TanStack Query 为主。
 - **开始日期**：2026-11-15
-- **最近更新**：2026-12-11
+- **最近更新**：2026-12-14
 - **计划周期**：18 周（每天约 2 小时，每周 6 天）
 
 ## 阶段进度
@@ -25,7 +25,7 @@
 | 0 · 起跑 | 001–006 | 6 / 6 ✅ |
 | 1 · React 核心 | 007–030 | 24 / 24 ✅ |
 | 2 · 并发与新范式 | 031–042 | 12 / 12 ✅ |
-| 3 · 生态与工程化 | 043–066 | 4 / 24 |
+| 3 · 生态与工程化 | 043–066 | 8 / 24 |
 | 4 · Next.js 与 RSC | 067–078 | 0 / 12 |
 | 5 · 底层原理 | 079–096 | 0 / 18 |
 | 6 · 综合与输出 | 097–108 | 0 / 12 |
@@ -110,13 +110,13 @@
 - [x] 044 · Zustand 深入（2026-12-10 完成；热身 3.25/4，检查点 1.3/2，自测 2.1/3；typecheck/build 通过，lint 仅计数实验故意 ref 警告；UI 由 Claude 代补、用户验收通过）
 - [x] 045 · Redux Toolkit 与 RTK Query 概览（2026-12-11 完成·了解级；热身 3.95/5；代码由 Claude 代写；typecheck/lint/build 通过；自测由 Claude 讲解；按用户要求 Redux/RTK 不进入复习队列）
 - [x] 046 · Jotai、原子化状态与 XState 概览（2026-12-11 完成·了解级；mini-jotai 与 XState 对照由 Claude 代写；typecheck/lint/build 通过；自测由 Claude 讲解；不进入复习队列）
-- [ ] 047 · 项目 B 状态重构实战
-- [ ] 048 · 周复盘：状态管理选型报告
+- [x] 047 · 项目 B 状态重构实战（2026-12-12 完成；热身 1.85/3，自测 3.6/5，定向复测 2/2；手动验收通过；typecheck/test/build 通过）
+- [x] 048 · 周复盘：状态管理选型报告（2026-12-12 完成；自测 2.75/5，定向复测 3/3；报告由 Claude 起草、用户审阅确认）
 
 **第 9 周 · 服务端状态与数据层**
 
-- [ ] 049 · TanStack Query I：缓存生命周期
-- [ ] 050 · TanStack Query II：Mutation、乐观更新、无限滚动
+- [x] 049 · TanStack Query I：缓存生命周期（2026-12-13 完成；热身 2.05/3，自测 3.9/5；typecheck/lint 通过；实验由用户确认完成）
+- [x] 050 · TanStack Query II：Mutation、乐观更新、无限滚动（2026-12-14 完成；热身 2.3/3，自测 3.4/5；MutationLab / InfiniteLab 跑通；typecheck/lint/build 通过）
 - [ ] 051 · TanStack Query III：SSR、预取与 SWR 对比
 - [ ] 052 · 数据层架构：API Client、DTO、错误与取消
 - [ ] 053 · 实时数据：WebSocket/SSE 与缓存同步
@@ -303,15 +303,15 @@
 | 2026-11-29 | 021 | 1) 「你可能不需要 Effect」的判据是什么？至少说 5 类坏 Effect 及替代方案；哪些 Effect 是合理的？2) useEffectEvent 与 useCallback / ref 最新值的区别？identity 稳定吗？为什么不能进依赖？只能在哪些地方调用？3) Vue computed / watch / watchEffect 与 React 的对应？为什么 Vue 没有 stale closure，而 React 有？ | 未完成，顺延（11-29 未覆盖） |
 | 2026-12-01 | 021 | 1) 「你可能不需要 Effect」的判据是什么？至少说 5 类坏 Effect 及替代方案；哪些 Effect 是合理的？2) useEffectEvent 与 useCallback / ref 最新值的区别？identity 稳定吗？为什么不能进依赖？只能在哪些地方调用？3) Vue computed / watch / watchEffect 与 React 的对应？为什么 Vue 没有 stale closure，而 React 有？ | 已完成（12-01 热身 Q5 0.8；useEffectEvent 调用位置已补讲） |
 | 2026-12-05 | 021 | 1) 「你可能不需要 Effect」的判据是什么？至少说 5 类坏 Effect 及替代方案；哪些 Effect 是合理的？2) useEffectEvent 与 useCallback / ref 最新值的区别？identity 稳定吗？为什么不能进依赖？只能在哪些地方调用？3) Vue computed / watch / watchEffect 与 React 的对应？为什么 Vue 没有 stale closure，而 React 有？ | 待复习 |
-| 2026-12-13 | 021 | 1) 「你可能不需要 Effect」的判据是什么？至少说 5 类坏 Effect 及替代方案；哪些 Effect 是合理的？2) useEffectEvent 与 useCallback / ref 最新值的区别？identity 稳定吗？为什么不能进依赖？只能在哪些地方调用？3) Vue computed / watch / watchEffect 与 React 的对应？为什么 Vue 没有 stale closure，而 React 有？ | 待复习 |
+| 2026-12-13 | 021 | 1) 「你可能不需要 Effect」的判据是什么？至少说 5 类坏 Effect 及替代方案；哪些 Effect 是合理的？2) useEffectEvent 与 useCallback / ref 最新值的区别？identity 稳定吗？为什么不能进依赖？只能在哪些地方调用？3) Vue computed / watch / watchEffect 与 React 的对应？为什么 Vue 没有 stale closure，而 React 有？ | 未覆盖，顺延（并入后续热身） |
 | 2026-11-30 | 022 | 1) 自定义 Hook 的本质与三条规则？条件调用为什么报错（fiber hook 链表）？tuple / object 返回值怎么选？2) useDebouncedValue / useDebouncedCallback 的实现与坑？useDeferredValue 的区别？useEffectEvent 在 Hook 回调里何时可用 / 不可用？3) useLocalStorage / useFetch 的边界（SSR、异常、竞态、卸载、Abort）？为什么生产用 TanStack Query？Vue composable 与 React Hook 的本质差异？ | 已完成（11-30 热身 Q3 0.9；三条规则与链表错位正确） |
 | 2026-12-02 | 022 | 1) 自定义 Hook 的本质与三条规则？条件调用为什么报错（fiber hook 链表）？tuple / object 返回值怎么选？2) useDebouncedValue / useDebouncedCallback 的实现与坑？useDeferredValue 的区别？useEffectEvent 在 Hook 回调里何时可用 / 不可用？3) useLocalStorage / useFetch 的边界（SSR、异常、竞态、卸载、Abort）？为什么生产用 TanStack Query？Vue composable 与 React Hook 的本质差异？ | 部分完成（12-03 热身 Q5 0.55；Hook 规则与 useDeferredValue 已纠正，12-06 再测） |
 | 2026-12-06 | 022 | 1) 自定义 Hook 的本质与三条规则？条件调用为什么报错（fiber hook 链表）？tuple / object 返回值怎么选？2) useDebouncedValue / useDebouncedCallback 的实现与坑？useDeferredValue 的区别？useEffectEvent 在 Hook 回调里何时可用 / 不可用？3) useLocalStorage / useFetch 的边界（SSR、异常、竞态、卸载、Abort）？为什么生产用 TanStack Query？Vue composable 与 React Hook 的本质差异？ | 待复习 |
-| 2026-12-14 | 022 | 1) 自定义 Hook 的本质与三条规则？条件调用为什么报错（fiber hook 链表）？tuple / object 返回值怎么选？2) useDebouncedValue / useDebouncedCallback 的实现与坑？useDeferredValue 的区别？useEffectEvent 在 Hook 回调里何时可用 / 不可用？3) useLocalStorage / useFetch 的边界（SSR、异常、竞态、卸载、Abort）？为什么生产用 TanStack Query？Vue composable 与 React Hook 的本质差异？ | 待复习 |
+| 2026-12-14 | 022 | 1) 自定义 Hook 的本质与三条规则？条件调用为什么报错（fiber hook 链表）？tuple / object 返回值怎么选？2) useDebouncedValue / useDebouncedCallback 的实现与坑？useDeferredValue 的区别？useEffectEvent 在 Hook 回调里何时可用 / 不可用？3) useLocalStorage / useFetch 的边界（SSR、异常、竞态、卸载、Abort）？为什么生产用 TanStack Query？Vue composable 与 React Hook 的本质差异？ | 部分完成（12-14 热身 Q3 0.7；Q1/Q2 此前已覆盖） |
 | 2026-11-30 | 023 | 1) Error Boundary 捕获哪些错误、不捕获哪四类？为什么函数组件不能做？getDerivedStateFromError / componentDidCatch 的分工？2) reset / key / resetKeys 的语义与取舍？retry 为什么可能立刻再报错？Suspense 与 Error Boundary 的分工？3) lazy 的原理、命名导出、加载失败处理？use(promise) 的缓存要求？Vue onErrorCaptured / defineAsyncComponent / Suspense 的对应？ | 部分完成（11-30 热身 Q4 重置语义仍混；自测 Q4 + 补测后 reset/key/chunk 重试通过；捕获范围完整表述顺延） |
 | 2026-12-02 | 023 | 1) Error Boundary 捕获哪些错误、不捕获哪四类？为什么函数组件不能做？getDerivedStateFromError / componentDidCatch 的分工？2) reset / key / resetKeys 的语义与取舍？retry 为什么可能立刻再报错？Suspense 与 Error Boundary 的分工？3) lazy 的原理、命名导出、加载失败处理？use(promise) 的缓存要求？Vue onErrorCaptured / defineAsyncComponent / Suspense 的对应？ | 部分完成（12-03 热身 Q4 0.65；捕获范围与 resetKeys 已纠正，12-06 再测） |
 | 2026-12-06 | 023 | 1) Error Boundary 捕获哪些错误、不捕获哪四类？为什么函数组件不能做？getDerivedStateFromError / componentDidCatch 的分工？2) reset / key / resetKeys 的语义与取舍？retry 为什么可能立刻再报错？Suspense 与 Error Boundary 的分工？3) lazy 的原理、命名导出、加载失败处理？use(promise) 的缓存要求？Vue onErrorCaptured / defineAsyncComponent / Suspense 的对应？ | 待复习 |
-| 2026-12-14 | 023 | 1) Error Boundary 捕获哪些错误、不捕获哪四类？为什么函数组件不能做？getDerivedStateFromError / componentDidCatch 的分工？2) reset / key / resetKeys 的语义与取舍？retry 为什么可能立刻再报错？Suspense 与 Error Boundary 的分工？3) lazy 的原理、命名导出、加载失败处理？use(promise) 的缓存要求？Vue onErrorCaptured / defineAsyncComponent / Suspense 的对应？ | 待复习 |
+| 2026-12-14 | 023 | 1) Error Boundary 捕获哪些错误、不捕获哪四类？为什么函数组件不能做？getDerivedStateFromError / componentDidCatch 的分工？2) reset / key / resetKeys 的语义与取舍？retry 为什么可能立刻再报错？Suspense 与 Error Boundary 的分工？3) lazy 的原理、命名导出、加载失败处理？use(promise) 的缓存要求？Vue onErrorCaptured / defineAsyncComponent / Suspense 的对应？ | 未覆盖，顺延（并入后续热身） |
 | 2026-12-01 | 024 | 1) 持久化为什么「读」放惰性初始化、「写」放 Effect？render 里读 localStorage 有什么问题？StrictMode 双写为什么通常无害？2) 坏数据校验三件套（try/catch、类型守卫、版本 key）各解决什么？版本 key 的「丢弃 vs 迁移」怎么选？为什么回退必须在数据层？3) `useAutoFocus` 为什么用 Effect 而不是 render？与 `autoFocus` 怎么选？`usePersistentReducer` 的复用边界？ | 已完成（12-02 热身 Q5 0.9） |
 | 2026-12-03 | 024 | 1) 持久化为什么「读」放惰性初始化、「写」放 Effect？render 里读 localStorage 有什么问题？StrictMode 双写为什么通常无害？2) 坏数据校验三件套（try/catch、类型守卫、版本 key）各解决什么？版本 key 的「丢弃 vs 迁移」怎么选？为什么回退必须在数据层？3) `useAutoFocus` 为什么用 Effect 而不是 render？与 `autoFocus` 怎么选？`usePersistentReducer` 的复用边界？ | 待复习 |
 | 2026-12-07 | 024 | 1) lazy chunk 加载失败后，为什么 `reset()` 和给边界加 `key` 都无效？真正能恢复的方案？2) Error Boundary 与 Suspense 的分工与嵌套顺序？3) 019–023 一周主线是什么？各自的 Vue 对应？ | 待复习 |
@@ -373,9 +373,25 @@
 | 2026-12-15 | 043 | 1) 状态归属的四条判据按什么顺序问？为什么「更新频率」不决定归属？2) 「已提交关键词」为什么不能由输入框字符派生？要支持分享链接，权威移到哪？3) 服务端列表为什么不能复制进 `useState`？TanStack Query 接管后哪些职责从 reducer 迁移走？ | 待复习 |
 | 2026-12-23 | 043 | 1) 状态归属的四条判据按什么顺序问？为什么「更新频率」不决定归属？2) 「已提交关键词」为什么不能由输入框字符派生？要支持分享链接，权威移到哪？3) 服务端列表为什么不能复制进 `useState`？TanStack Query 接管后哪些职责从 reducer 迁移走？ | 待复习 |
 | 2026-12-11 | 044 | 1) selector 返回新对象为什么在 v5 触发无限循环？React 在哪两个时机调用 `getSnapshot`？`useShallow` / 拆 selector 各适用什么场景？2) Zustand 的一次 `set` 如何到达 React 重渲染？`useSyncExternalStore` 的一致性检查保证的是「最新」还是「一致」？tearing 是什么？3) persist 在异步 storage 和 SSR 下各有什么首屏问题？`hasHydrated` / `skipHydration` 怎么用？`version` / `migrate` 的触发条件与失败回退是什么？ | 部分完成（12-11 热身 Q1 1.0、Q3 0.5；Q2 顺延） |
-| 2026-12-13 | 044 | 1) selector 返回新对象为什么在 v5 触发无限循环？React 在哪两个时机调用 `getSnapshot`？`useShallow` / 拆 selector 各适用什么场景？2) Zustand 的一次 `set` 如何到达 React 重渲染？`useSyncExternalStore` 的一致性检查保证的是「最新」还是「一致」？tearing 是什么？3) persist 在异步 storage 和 SSR 下各有什么首屏问题？`hasHydrated` / `skipHydration` 怎么用？`version` / `migrate` 的触发条件与失败回退是什么？ | 待复习 |
+| 2026-12-13 | 044 | 1) selector 返回新对象为什么在 v5 触发无限循环？React 在哪两个时机调用 `getSnapshot`？`useShallow` / 拆 selector 各适用什么场景？2) Zustand 的一次 `set` 如何到达 React 重渲染？`useSyncExternalStore` 的一致性检查保证的是「最新」还是「一致」？tearing 是什么？3) persist 在异步 storage 和 SSR 下各有什么首屏问题？`hasHydrated` / `skipHydration` 怎么用？`version` / `migrate` 的触发条件与失败回退是什么？ | 部分完成（12-13 热身 Q2 0.85；Q1 已于 12-11 覆盖；Q3 persist 细节待巩固） |
 | 2026-12-17 | 044 | 1) selector 返回新对象为什么在 v5 触发无限循环？React 在哪两个时机调用 `getSnapshot`？`useShallow` / 拆 selector 各适用什么场景？2) Zustand 的一次 `set` 如何到达 React 重渲染？`useSyncExternalStore` 的一致性检查保证的是「最新」还是「一致」？tearing 是什么？3) persist 在异步 storage 和 SSR 下各有什么首屏问题？`hasHydrated` / `skipHydration` 怎么用？`version` / `migrate` 的触发条件与失败回退是什么？ | 待复习 |
 | 2026-12-25 | 044 | 1) selector 返回新对象为什么在 v5 触发无限循环？React 在哪两个时机调用 `getSnapshot`？`useShallow` / 拆 selector 各适用什么场景？2) Zustand 的一次 `set` 如何到达 React 重渲染？`useSyncExternalStore` 的一致性检查保证的是「最新」还是「一致」？tearing 是什么？3) persist 在异步 storage 和 SSR 下各有什么首屏问题？`hasHydrated` / `skipHydration` 怎么用？`version` / `migrate` 的触发条件与失败回退是什么？ | 待复习 |
+| 2026-12-13 | 047 | 1) 状态归属的四条判据按什么顺序问？为什么 `filter`、表单草稿、派生值不进 store？2) persist 的 `migrate` 为什么救不了裸数组旧数据？`legacyAwareStorage` / `migrate` / `merge` / `partialize` 各负责什么？3) `TaskItem` 为什么需要 `memo` + id selector？1000 条任务时 `find` 的成本与 `Record<id, Task>` 优化？ | 已完成（12-12 定向复测 2/2；12-13 不重复） |
+| 2026-12-15 | 047 | 1) 状态归属的四条判据按什么顺序问？为什么 `filter`、表单草稿、派生值不进 store？2) persist 的 `migrate` 为什么救不了裸数组旧数据？`legacyAwareStorage` / `migrate` / `merge` / `partialize` 各负责什么？3) `TaskItem` 为什么需要 `memo` + id selector？1000 条任务时 `find` 的成本与 `Record<id, Task>` 优化？ | 待复习 |
+| 2026-12-19 | 047 | 1) 状态归属的四条判据按什么顺序问？为什么 `filter`、表单草稿、派生值不进 store？2) persist 的 `migrate` 为什么救不了裸数组旧数据？`legacyAwareStorage` / `migrate` / `merge` / `partialize` 各负责什么？3) `TaskItem` 为什么需要 `memo` + id selector？1000 条任务时 `find` 的成本与 `Record<id, Task>` 优化？ | 待复习 |
+| 2026-12-27 | 047 | 1) 状态归属的四条判据按什么顺序问？为什么 `filter`、表单草稿、派生值不进 store？2) persist 的 `migrate` 为什么救不了裸数组旧数据？`legacyAwareStorage` / `migrate` / `merge` / `partialize` 各负责什么？3) `TaskItem` 为什么需要 `memo` + id selector？1000 条任务时 `find` 的成本与 `Record<id, Task>` 优化？ | 待复习 |
+| 2026-12-13 | 048 | 1) Admin 场景：服务端列表、已提交筛选/分页、主题、备注草稿、退款向导分别放哪？用判据解释。2) Context / Zustand / Redux 的订阅与渲染差异？Jotai / XState 的增量价值与不该用的场景？3) 迁移最大的风险与两条防范？Query 接管服务端状态的职责有哪些？ | 部分完成（12-13 热身：Q1 0.8、Q2 0.4；迁移防范需复测，Q3 未覆盖） |
+| 2026-12-15 | 048 | 1) Admin 场景：服务端列表、已提交筛选/分页、主题、备注草稿、退款向导分别放哪？用判据解释。2) Context / Zustand / Redux 的订阅与渲染差异？Jotai / XState 的增量价值与不该用的场景？3) 迁移最大的风险与两条防范？Query 接管服务端状态的职责有哪些？ | 待复习 |
+| 2026-12-19 | 048 | 1) Admin 场景：服务端列表、已提交筛选/分页、主题、备注草稿、退款向导分别放哪？用判据解释。2) Context / Zustand / Redux 的订阅与渲染差异？Jotai / XState 的增量价值与不该用的场景？3) 迁移最大的风险与两条防范？Query 接管服务端状态的职责有哪些？ | 待复习 |
+| 2026-12-27 | 048 | 1) Admin 场景：服务端列表、已提交筛选/分页、主题、备注草稿、退款向导分别放哪？用判据解释。2) Context / Zustand / Redux 的订阅与渲染差异？Jotai / XState 的增量价值与不该用的场景？3) 迁移最大的风险与两条防范？Query 接管服务端状态的职责有哪些？ | 待复习 |
+| 2026-12-14 | 049 | 1) staleTime 与 gcTime 分别控制什么？默认值是多少？为什么 stale 但仍有人订阅的缓存不会被回收？2) 两个组件挂同一个 queryKey：请求几次？`isPending` 由什么决定？卸载后缓存何时删除？重挂载先显示什么、何时发请求？3) queryKey 设计错误如何导致串数据？`invalidateQueries` 的前缀匹配如何工作？为什么 Query 数据不能复制进 Zustand？ | 部分完成（12-14 热身 Q1 0.9、Q2 0.7；Q3 未覆盖，12-16 再测） |
+| 2026-12-16 | 049 | 1) staleTime 与 gcTime 分别控制什么？默认值是多少？为什么 stale 但仍有人订阅的缓存不会被回收？2) 两个组件挂同一个 queryKey：请求几次？`isPending` 由什么决定？卸载后缓存何时删除？重挂载先显示什么、何时发请求？3) queryKey 设计错误如何导致串数据？`invalidateQueries` 的前缀匹配如何工作？为什么 Query 数据不能复制进 Zustand？ | 待复习 |
+| 2026-12-20 | 049 | 1) staleTime 与 gcTime 分别控制什么？默认值是多少？为什么 stale 但仍有人订阅的缓存不会被回收？2) 两个组件挂同一个 queryKey：请求几次？`isPending` 由什么决定？卸载后缓存何时删除？重挂载先显示什么、何时发请求？3) queryKey 设计错误如何导致串数据？`invalidateQueries` 的前缀匹配如何工作？为什么 Query 数据不能复制进 Zustand？ | 待复习 |
+| 2026-12-28 | 049 | 1) staleTime 与 gcTime 分别控制什么？默认值是多少？为什么 stale 但仍有人订阅的缓存不会被回收？2) 两个组件挂同一个 queryKey：请求几次？`isPending` 由什么决定？卸载后缓存何时删除？重挂载先显示什么、何时发请求？3) queryKey 设计错误如何导致串数据？`invalidateQueries` 的前缀匹配如何工作？为什么 Query 数据不能复制进 Zustand？ | 待复习 |
+| 2026-12-15 | 050 | 1) mutation 与 query 的差异（缓存 / 去重 / 重试 / 触发）？`mutate` 与 `mutateAsync` 的错误处理各是什么？2) 乐观更新五步？`cancelQueries` 防什么？`onError` 回滚什么？`onSettled` 为什么还要 invalidate？3) `useInfiniteQuery` 的 `initialPageParam` / `getNextPageParam` / `hasNextPage` 如何配合？页码与游标怎么选？失效无限查询的代价与 `maxPages` 的作用？ | 待复习 |
+| 2026-12-17 | 050 | 1) mutation 与 query 的差异（缓存 / 去重 / 重试 / 触发）？`mutate` 与 `mutateAsync` 的错误处理各是什么？2) 乐观更新五步？`cancelQueries` 防什么？`onError` 回滚什么？`onSettled` 为什么还要 invalidate？3) `useInfiniteQuery` 的 `initialPageParam` / `getNextPageParam` / `hasNextPage` 如何配合？页码与游标怎么选？失效无限查询的代价与 `maxPages` 的作用？ | 待复习 |
+| 2026-12-21 | 050 | 1) mutation 与 query 的差异（缓存 / 去重 / 重试 / 触发）？`mutate` 与 `mutateAsync` 的错误处理各是什么？2) 乐观更新五步？`cancelQueries` 防什么？`onError` 回滚什么？`onSettled` 为什么还要 invalidate？3) `useInfiniteQuery` 的 `initialPageParam` / `getNextPageParam` / `hasNextPage` 如何配合？页码与游标怎么选？失效无限查询的代价与 `maxPages` 的作用？ | 待复习 |
+| 2026-12-29 | 050 | 1) mutation 与 query 的差异（缓存 / 去重 / 重试 / 触发）？`mutate` 与 `mutateAsync` 的错误处理各是什么？2) 乐观更新五步？`cancelQueries` 防什么？`onError` 回滚什么？`onSettled` 为什么还要 invalidate？3) `useInfiniteQuery` 的 `initialPageParam` / `getNextPageParam` / `hasNextPage` 如何配合？页码与游标怎么选？失效无限查询的代价与 `maxPages` 的作用？ | 待复习 |
 
 ### 039–042 定向补课
 
@@ -383,7 +399,7 @@
 |---|---|---|---|
 | 2026-12-08 | 1 天 | 1) 重试为何要同时换 Promise 和恢复边界？ 2) 如何用 DevTools 确认目标组件经过 Compiler 优化？ 3) 草稿版本如何识别 A→B→A？ | 部分完成（12-08 热身 Q1 方向正确、恢复方案已讲评；Q2/Q3 顺延） |
 | 2026-12-10 | 3 天 | 1) 核对当前构建中的 ViewTransition 和 addTransitionType，如何验证方向动画？ 2) 初始隐藏时何时渲染和启动 Effect？ 3) 评论读取和发布失败分别在哪里处理？ | 待复习 |
-| 2026-12-14 | 7 天 | 1) 核对当前构建中的 Fragment ref，如何做最小验证？ 2) 去掉 useMemo 后订阅重连如何定位并验收？ 3) 切换订单时给边界换 key 有何影响？ | 待复习 |
+| 2026-12-14 | 7 天 | 1) 核对当前构建中的 Fragment ref，如何做最小验证？ 2) 去掉 useMemo 后订阅重连如何定位并验收？ 3) 切换订单时给边界换 key 有何影响？ | 未覆盖，顺延（并入后续热身） |
 | 2026-12-22 | 15 天 | 1) 如何区分同订单刷新、切换订单和失败重试？ 2) 如何复测方向动画和组件的局部编译？ 3) 加载重试和发布成功时分别如何保护编辑中的草稿？ | 待复习 |
 
 ## 待解决疑问
@@ -422,6 +438,8 @@
 | 2026-12-10 | 044 UI（CartLab/ThemeLab/Day044Demo）由 Claude 代补 | 用户确认「与平常前端开发经验一致」并验收通过；store 与实验逻辑由用户实现 |
 | 2026-12-11 | RTK/RTK Query 是否深入与复习 | 已确认：只做了解，不进入复习队列；主力 Zustand，服务端状态以 TanStack Query 为主 |
 | 2026-12-11 | Jotai / XState 是否复习 | 已确认：了解级，不进入复习队列；需要时再引入真实依赖 |
+| 2026-12-12 | 047 收尾项：持久化手动验收、渲染日志对比、README / 对比表、闭卷自测 | 已解决（12-12）：旧裸数组迁移与「前进」渲染日志验收通过；自测 3.6/5，定向复测 2/2；README / 对比表已更新 |
+| 2026-12-12 | 048 选型报告：Claude 起草、用户审阅；R2/R3 在讲评后作答 | 已定稿并完成自测/复测；间隔复习需独立复述 R2/R3；Query 细节由 049–050 正常覆盖 |
 
 ## 薄弱点与补强
 
@@ -519,6 +537,10 @@
 | Zustand action 读写时机 | 044 检查点 B 0.6：把 `get()` 当成闭包快照；已讲评函数式 `set` 的原子性 | 044 复习队列 | 已纠正（12-10） |
 | RTK / RTK Query | 用户明确只做了解：不手写、不进入复习；服务端状态改用 TanStack Query | 045 已由 Claude 代写并讲解实现与边界 | 不纳入复习（2026-12-11） |
 | Jotai / XState | 用户明确只做了解：不手写、不进入复习；需要时再深入 | 046 mini-jotai 与 useReducer 状态机对照已讲解 | 不纳入复习（2026-12-11） |
+| Zustand 持久化与 selector 粒度 | 047 自测 Q3/Q4 漏 `merge` 字段级校验；Q5 未答出 `find` 的 O(n) 成本；Q1 生命周期未落到 `filter` | 047 定向复测（12-12）已讲评；1/3/7/15 天复习队列 | 已复测通过，待间隔复习 |
+| 状态管理选型与边界 | 048 自测 Q3/Q4/Q5 偏弱：Context/Zustand 只答「局部 vs 全局」、Jotai 漏答、迁移风险与防范混淆 | 048 定向复测（12-12）3/3；12-13/15/19/27 复习 | 已复测通过，R2/R3 需独立复述 |
+| TanStack Query 缓存生命周期 | 049 热身 Q2 迁移防范仍缺；自测 S1 默认值答成 5s/3min（正确 0/5min）、场景未答；S2 对 `isPending` 与数据到达时机两次偏差 | 049 复习队列 12-14 起 + 050 mutation 实操 | 部分掌握（12-13） |
+| TanStack Query 写操作与分页 | 050 自测 S1 把 query 默认重试答成 2（正确 3）；S2 未答「只 onSuccess、不 onError 回滚」的失败后果；S3 `mutate` / `mutateAsync` 差异不完整；S5 `maxPages` 未答 | 050 复习队列 12-15 起 + 051 预取/SSR | 部分掌握（12-14） |
 
 ## 诊断结果（Day 001 填写）
 
@@ -578,3 +600,7 @@
 | 2026-12-10 | 044 | Zustand 深入 | ~2h（跨 12-09/10） | 热身 3.25/4；检查点 1.3/2；selector 切片 / useShallow / persist 版本迁移；购物车 + 主题 + 渲染实验；typecheck/build 通过（lint 仅故意 ref 警告）；UI 由 Claude 代补、用户验收通过；自测 2.1/3；044 完成 |
 | 2026-12-11 | 045 | Redux Toolkit 与 RTK Query 概览（了解级） | ~2h（跨 12-10/11） | 热身 3.95/5；RTK slice / thunk / RTK Query 代码由 Claude 代写；typecheck/lint/build 通过（day045 0 warnings）；自测三题由 Claude 讲解、用户确认；按用户要求不进入复习队列 |
 | 2026-12-11 | 046 | Jotai、原子化状态与 XState 概览（了解级） | ~1.5h | 热身 2.2/3；mini-jotai（atom 级订阅 / 依赖图）+ JotaiLab + useReducer 上传状态机与 XState v5 对照；代码由 Claude 代写；typecheck/lint/build 通过（day046 0 warnings）；按用户要求不进入复习队列 |
+| 2026-12-12 | 047 | 项目 B 状态重构实战 | ~2h（跨 12-11/12） | 热身 1.85/3，自测 3.6/5，定向复测 2/2；抽出 taskReducer（8 条测试通过）；Zustand store + persist（legacyAwareStorage / version 2 / migrate / merge / partialize）；Context/Provider 移除；TaskItem 改 memo + id selector；手动验收旧数据迁移与「前进」渲染日志通过；typecheck/test/build 通过 |
+| 2026-12-12 | 048 | 周复盘：状态管理选型报告 | ~2h | 热身 2.3/3；检查点 2.5/3；Admin 场景 21 个状态清单 + 推荐栈 + 10 条反模式 + 迁移/风险/团队规范 + 8 个面试速答 + Vue/Pinia 对照；报告由 Claude 起草、用户审阅确认；自测 2.75/5，定向复测 3/3；048 完成 |
+| 2026-12-13 | 049 | TanStack Query I：缓存生命周期 | ~2h | 热身 2.05/3（迁移防范、isPending 语义）；缓存模型 queryKey→Query→observer、status/fetchStatus、staleTime/gcTime、queryKey 设计；CacheLifecycleLab 实现去重/挂载卸载/staleTime/gcTime/筛选 key/placeholderData/retry；review 修 render 内 new QueryClient、done option 值重复、gcTime 默认 0、M4 未接线；自测 3.9/5；typecheck/lint 通过（day049 0 警告） |
+| 2026-12-14 | 050 | TanStack Query II：Mutation、乐观更新、无限滚动 | ~2h | 热身 2.3/3（049 默认值与 isPending、022 Query 职责）；mutation 生命周期/写后同步、乐观五步、useInfiniteQuery 游标分页；MutationLab 增删改 + 失败回滚，InfiniteLab 加载更多；review 修 disabled 逻辑、onSettled 清空草稿、setQueriesData→setQueryData；自测 3.4/5；typecheck/lint/build 通过 |

@@ -2,11 +2,11 @@ import type { Task, TaskStatus, TaskPriority } from './types'
 
 const STORAGE_KEY = 'task-board:tasks:v1'
 
-
 import { TASK_PRIORITIES, TASK_STATUSES } from './types'
 
 const isTask = (value: unknown): value is Task => {
-  if (typeof value !== 'object' || value === null || Array.isArray(value)) return false
+  if (typeof value !== 'object' || value === null || Array.isArray(value))
+    return false
   const t = value as Record<string, unknown>
   return (
     typeof t.id === 'string' &&
@@ -22,8 +22,4 @@ const isTask = (value: unknown): value is Task => {
 const parseTasks = (value: unknown): value is Task[] =>
   Array.isArray(value) && value.every(isTask)
 
-export {
-  STORAGE_KEY,
-  isTask,
-  parseTasks
-}
+export { STORAGE_KEY, isTask, parseTasks }

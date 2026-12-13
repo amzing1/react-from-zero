@@ -206,6 +206,38 @@ Vue 不是天生免疫 stale closure：如果在 setup 时把响应式对象解�
 
 一句：Pinia 的「细」来自响应式依赖追踪；Zustand 的「细」来自 selector 切片 + `Object.is` 比较——通知仍是全量，**细的是渲染**。
 
+### Day 047 补充：selector 粒度与 persist 迁移
+
+- **selector 不是万能的**：selector 只挡 store 通知；父组件重渲染仍会带动子组件。列表项需要 `memo` + 稳定 props（只传 id）+ 按 id selector，三者配合才有「只更新一项」。
+- **不可变更新是渲染粒度的前提**：更新时只替换命中的 task 对象，其余对象保持引用，`find` 返回同引用才能 `Object.is` bailout。
+- **大列表**：每个 item 都 `find` 是 O(n)，n 个 item 一次通知是 O(n²)；归一化 `Record<id, Task>` + `byId[id]` 降到 O(1)。
+- **persist 与 Pinia 持久化插件的对应**：`partialize` ↔ 选择持久化字段；`version` / `migrate` ↔ schema 升级；`merge` 是字段级校验与回退层（Pinia 侧通常要自己写）。
+- **旧数据是裸数组的坑**：persist 只在 version 是数字时调用 `migrate`；没有包装的历史数据要先在 storage 适配层归一化。
+
+一句：Vue 的 `watch` 能精细追踪「哪个字段变了」；Zustand 只告诉你「store 变了」，要靠 selector 切片 + `memo` 把「哪个组件该渲染」补回来。
+
+### Day 049 补充：TanStack Query 与 Vue Query
+
+| Vue 生态 | React 生态 | 关键差异 |
+|---|---|---|
+| Vue Query 的 `useQuery` | TanStack Query 的 `useQuery` | 同一缓存内核；key → Query → observer 模型相同 |
+| Pinia 手写缓存 / 失效 | Query 的 `staleTime` / `gcTime` / `invalidateQueries` | Pinia 管自有状态，Query 管服务端副本 |
+| `keepPreviousData` | `placeholderData: keepPreviousData` | v5 改名，且不写入缓存 |
+| `useFetch` / `useAsyncData`（Nuxt） | `useQuery` / Next.js 预取 | 框架内建 vs 独立缓存层；阶段 4 展开 |
+
+一句：Query ≈ 带生命周期与失效策略的服务端数据仓库；「新鲜度」（staleTime）和「内存保留」（gcTime）是两个时钟，stale 但仍被订阅的缓存不会被回收。
+
+### Day 050 补充：Mutation 与无限查询
+
+| Vue 生态 | React 生态 | 关键差异 |
+|---|---|---|
+| Vue Query `useMutation` | TanStack Query `useMutation` | 同一套 `onMutate` / `onError` / `onSettled` 语义 |
+| Pinia action 手动改良 state + 回滚 | `onMutate` + `setQueryData` + `onError` 回滚 | Pinia 改自有状态；Query 改服务端缓存副本，失败必须恢复快照 |
+| Vue Query `useInfiniteQuery` | `useInfiniteQuery` | v5 必填 `initialPageParam`；`getNextPageParam` 返回 null/undefined 结束 |
+| VueUse `useInfiniteScroll` | `IntersectionObserver` + `fetchNextPage` | 一个负责触发，一个负责分页状态与缓存 |
+
+一句：写操作后缓存必须显式同步（失效或校准）；乐观更新是缓存级，React 19 的 `useOptimistic` 是组件 / Action 级。
+
 ## 三、生命周期对照
 
 | Vue | React | 说明 |

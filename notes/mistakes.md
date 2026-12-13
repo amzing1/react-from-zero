@@ -112,6 +112,13 @@
 | 2026-12-03 | 条件调用报错机制 | 030 B2 说成「第 n 个 hook 对应到第 n+1 个 fiber」 | hook 状态按调用顺序存在组件 fiber 的 memoizedState 链表节点上；条件调用让第 N 个 hook 读写到别的节点，数量 / 顺序不匹配 → Rendered fewer/more hooks | Day 030 B2.1 | 2026-12-04 | 待复习 |
 | 2026-12-03 | Vue 插槽 / Mixin / composable 映射 | C1 只答 children | 默认插槽 ↔ children；具名 ↔ ReactNode prop；作用域 ↔ render props；Mixin ↔ HOC/Hook；composable ↔ Hook | Day 030 C1.2 | 2026-12-04 | 待复习 |
 | 2026-12-03 | Profiler 流程 / Compiler 边界 | 030 C3.4 未作答 | Profiler：录制交互 → commit 火焰图 → actualDuration vs baseDuration → 定位重渲染 → 修复 → 重录；Compiler 自动 memo，仍需手写：第三方边界、外部可变数据、极端性能、编译器 bailout / 未启用 | Day 030 C3.4 | 2026-12-04 | 未作答 |
+| 2026-12-12 | Zustand persist 旧数据迁移 | 以为裸数组会走 `migrate`；第一版改了 storage key 就直接忽略旧数据 | persist 只在 `version` 是数字且不等于当前版本时调用 `migrate`；裸数组 `version` 为 `undefined` → 走 `merge(undefined)` → 回退 seed。需在 storage 适配层归一化为 `{ state: { tasks }, version: 0 }`；`merge` 再做字段级校验并保留 actions | Day 047 代码 review + 自测 Q3/Q4 | 2026-12-13 | 已复测（12-12，R1 1.0） |
+| 2026-12-12 | selector 粒度与 memo | 只加 per-item selector 就以为列表项能独占更新 | selector 挡 store 通知；父级重渲染仍会带走子组件。`TaskItem` 需要 `memo` + 稳定 props（只传 `taskId`）+ 按 id selector，两者缺一不可 | Day 047 代码 review + 自测 Q2 | 2026-12-13 | 已纠正（代码 + 日志验收） |
+| 2026-12-12 | 大列表 selector 成本 | 未答出 `s.tasks.find(...)` 的成本 | 每个订阅者每次通知跑一次 `find`，n 个 item 总量 O(n²)；归一化 `Record<id, Task>`，selector 改为 `s.byId[id]`，降到 O(1) | Day 047 自测 Q5 / 定向复测 R2 | 2026-12-15 | 已复测（12-12，R2 1.0） |
+| 2026-12-12 | filter 的生命周期判据 | 用弹窗/notice 泛例，未落到 `filter` | `filter` 随 `TaskBoard` 挂载/卸载，离开即重置，只被工具栏和列表局部读取；放进 store 会跨页面存活，且每次输入通知所有订阅者 | Day 047 自测 Q1 | 2026-12-13 | 待复习 |
+| 2026-12-12 | Context 与 Zustand 的边界 | 只答「Context 局部、Zustand 全局」 | 本质是订阅/渲染粒度：Context value 变 → 所有消费者重渲染，无 selector；Zustand 通知全量，但 selector 切片 + `Object.is` 比较；两者都可局部/全局，按更新频率与粒度选 | Day 048 自测 Q3 / R1 | 2026-12-13 | 已复测（12-12，R1 1.0），待间隔复习 |
+| 2026-12-12 | Jotai / XState 的适用边界 | 只答 XState 层级/并行，漏 Jotai 与「不该用」 | Jotai：atom 级订阅 + 依赖图 + Suspense 异步；XState：状态图 + guard + invoke + 层级/并行/历史/可视化；简单开关、小应用、团队不熟不用 | Day 048 自测 Q4 / R2 | 2026-12-15 | 已复测（12-12，R2 1.0），需独立复述 |
+| 2026-12-12 | 迁移风险与防范 | 给出两个风险，没给两条防范 | 最大风险是迁移期双写/两个真相源；防范：按 domain 增量迁移 + 截止日期；单一写入方、旧层只读、迁完删除 Context；测试/适配层守住数据格式 | Day 048 自测 Q5 / R3 | 2026-12-15 | 已复测（12-12，R3 1.0），需独立复述 |
 
 | 2026-12-04 | commit 可中断性 / passive 时机 | 030 B 卷答「passive 可中断」 | commit 全程不可中断；`useEffect` 在 commit 后由 Scheduler 调度、通常绘制后执行；`useLayoutEffect` 在 layout 阶段、绘制前 | Day 030 B 卷 A1.2 | 2026-12-05 | Claude 代答，待自测 |
 | 2026-12-04 | StrictMode 双调用的目的 | 只答「放大副作用」 | ① 暴露不纯 render；② 检查 Effect cleanup 是否完整；③ 为可复用状态（隐藏/显示、卸载重挂载）做准备 | Day 030 B 卷 A1.3 | 2026-12-05 | Claude 代答，待自测 |
@@ -276,3 +283,7 @@
 | 2026-12-10 | 044 热身 + 检查点 + 自测 | 热身 3.25/4（Q1 0.7、Q2 0.6、Q3 0.95、Q4 1）；检查点 1.3/2（把 `get()` 当成闭包快照；selector 新对象机制不完整）；自测 2.1/3（Q1 未答双读一致性检查、Q3 hydration 时序不全） | 已写入错题；044 完成；12-11/12-13/12-17/12-25 复习 |
 | 2026-12-11 | 045 热身：044 复测 + 016/017/029 到期 + 045 自测讲解 | 3.95/5（Q1 1.0、Q2 0.5、Q3 0.6、Q4 1.0、Q5 0.85）；persist 水合与 dispatch 次数是缺口 | 已写入错题；045 了解级完成；Redux/RTK 不进入复习队列 |
 | 2026-12-11 | 046 热身：044 复测 + 043/018 到期 | 2.2/3（Q1 1.0、Q2 0.5、Q3 0.7）；已提交关键词理由、编辑草稿坏结局是缺口 | 已写入错题；046 了解级完成；Jotai/XState 不进入复习队列 |
+| 2026-12-12 | 047 热身 + 自测（5 题）+ 定向复测（2 题） | 热身 1.85/3；自测 3.6/5；复测 2/2；persist merge 字段级校验、find O(n) 成本、filter 生命周期是缺口 | 已写入错题；047 完成；12-13/12-15/12-19/12-27 复习 |
+| 2026-12-12 | 048 热身 + 检查点 + 自测（5 题）+ 定向复测（3 题） | 热身 2.3/3；检查点 2.5/3；自测 2.75/5；复测 3/3；Context/Zustand 边界、Jotai/XState、迁移防范是缺口 | 已写入错题；048 完成；12-13/12-15/12-19/12-27 复习 |
+| 2026-12-13 | 049 热身 + 自测（5 题） | 热身 2.05/3；自测 3.9/5；S1 staleTime/gcTime 默认值答成 5s/3min（正确 0/5min），场景未答；S2 `isPending` 与数据到达时机混淆（C2 同点复发）；S3/S4/S5 正确 | 已写入错题；049 完成；12-14/12-16/12-20/12-28 复习 |
+| 2026-12-14 | 050 热身 + 自测（5 题） | 热身 2.3/3；自测 3.4/5；S1 query 默认重试 3 答成 2；S2 未答「不写 onError 回滚」的失败后果；S3 mutate/mutateAsync 差异不完整；S5 maxPages 未答 | 已写入错题；050 完成；12-15/12-17/12-21/12-29 复习 |

@@ -1,18 +1,20 @@
 import { useState } from 'react'
-import { useTaskDispatch } from './TaskContext'
 import TaskForm, { type TaskFormValues } from './TaskForm'
 import type { Task } from './types'
+import { useTaskStore } from './taskStore'
 
 interface Props {
   task: Task
 }
 
 const TaskAction = ({ task }: Props) => {
-  const dispatch = useTaskDispatch()
+  const updateTask = useTaskStore((s) => s.updateTask)
+  const advanceTask = useTaskStore((s) => s.advanceTask)
+  const removeTask = useTaskStore((s) => s.removeTask)
   const [editing, setEditing] = useState(false)
 
   const handleUpdate = (values: TaskFormValues) => {
-    dispatch({ type: 'UPDATE_TASK', id: task.id, changes: values })
+    updateTask(task.id, values)
     setEditing(false)
   }
 
@@ -20,13 +22,11 @@ const TaskAction = ({ task }: Props) => {
     <div className="task-item__actions">
       <button
         disabled={task.status === 'done'}
-        onClick={() => dispatch({ type: 'ADVANCED_TASK', id: task.id })}
+        onClick={() => advanceTask(task.id)}
       >
         前进
       </button>
-      <button onClick={() => dispatch({ type: 'DELETE_TASK', id: task.id })}>
-        删除
-      </button>
+      <button onClick={() => removeTask(task.id)}>删除</button>
       {!editing && <button onClick={() => setEditing(true)}>编辑</button>}
       {editing && (
         <TaskForm

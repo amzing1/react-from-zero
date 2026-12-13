@@ -1,12 +1,17 @@
+import { memo } from 'react'
 import TaskAction from './TaskAction'
-import type { Task } from './types'
+import { useTaskStore } from './taskStore'
 
 interface Props {
-  task: Task
+  taskId: string
 }
 
-const TaskItem = ({ task }: Props) => {
-  console.log('render task item')
+const TaskItem = ({ taskId }: Props) => {
+  const task = useTaskStore((s) => s.tasks.find((v) => v.id === taskId))
+
+  if (!task) {
+    return null
+  }
 
   return (
     <article className="task-item">
@@ -21,4 +26,4 @@ const TaskItem = ({ task }: Props) => {
   )
 }
 
-export default TaskItem
+export default memo(TaskItem)
