@@ -7,11 +7,11 @@
 ## 当前状态
 
 - **当前阶段**：阶段 3 · 生态与工程化
-- **下次学习**：051 · TanStack Query III：SSR、预取与 SWR 对比
-- **下一个课时**：051 · TanStack Query III：SSR、预取与 SWR 对比
-- **进行中**：无
+- **下次学习**：052 · 数据层架构：API Client、DTO、错误与取消
+- **下一个课时**：052 · 数据层架构：API Client、DTO、错误与取消
+- **进行中**：052 · 数据层架构：API Client、DTO、错误与取消（2026-12-14 仅建学习单与脚手架，热身未开始；下次继续）
 - **039–042 补课**：12-07 收尾，剩余实操移入复习队列。
-- **已完成**：50 / 108
+- **已完成**：51 / 108
 - **连续学习**：23 天（11-22 至 12-14；11-21 中断）
 - **状态管理策略**：主力 Zustand；Redux/RTK、Jotai/XState 了解级、不进入复习队列；服务端状态以 TanStack Query 为主。
 - **开始日期**：2026-11-15
@@ -25,7 +25,7 @@
 | 0 · 起跑 | 001–006 | 6 / 6 ✅ |
 | 1 · React 核心 | 007–030 | 24 / 24 ✅ |
 | 2 · 并发与新范式 | 031–042 | 12 / 12 ✅ |
-| 3 · 生态与工程化 | 043–066 | 8 / 24 |
+| 3 · 生态与工程化 | 043–066 | 9 / 24 |
 | 4 · Next.js 与 RSC | 067–078 | 0 / 12 |
 | 5 · 底层原理 | 079–096 | 0 / 18 |
 | 6 · 综合与输出 | 097–108 | 0 / 12 |
@@ -117,7 +117,7 @@
 
 - [x] 049 · TanStack Query I：缓存生命周期（2026-12-13 完成；热身 2.05/3，自测 3.9/5；typecheck/lint 通过；实验由用户确认完成）
 - [x] 050 · TanStack Query II：Mutation、乐观更新、无限滚动（2026-12-14 完成；热身 2.3/3，自测 3.4/5；MutationLab / InfiniteLab 跑通；typecheck/lint/build 通过）
-- [ ] 051 · TanStack Query III：SSR、预取与 SWR 对比
+- [x] 051 · TanStack Query III：SSR、预取与 SWR 对比（2026-12-14 完成；热身 2.4/3，自测 3.8/5；依赖查询 / 预取 / SSR 水合实验通过；typecheck/lint/build 通过）
 - [ ] 052 · 数据层架构：API Client、DTO、错误与取消
 - [ ] 053 · 实时数据：WebSocket/SSE 与缓存同步
 - [ ] 054 · 项目 E：Dashboard 数据层 + 周复盘
@@ -384,14 +384,18 @@
 | 2026-12-15 | 048 | 1) Admin 场景：服务端列表、已提交筛选/分页、主题、备注草稿、退款向导分别放哪？用判据解释。2) Context / Zustand / Redux 的订阅与渲染差异？Jotai / XState 的增量价值与不该用的场景？3) 迁移最大的风险与两条防范？Query 接管服务端状态的职责有哪些？ | 待复习 |
 | 2026-12-19 | 048 | 1) Admin 场景：服务端列表、已提交筛选/分页、主题、备注草稿、退款向导分别放哪？用判据解释。2) Context / Zustand / Redux 的订阅与渲染差异？Jotai / XState 的增量价值与不该用的场景？3) 迁移最大的风险与两条防范？Query 接管服务端状态的职责有哪些？ | 待复习 |
 | 2026-12-27 | 048 | 1) Admin 场景：服务端列表、已提交筛选/分页、主题、备注草稿、退款向导分别放哪？用判据解释。2) Context / Zustand / Redux 的订阅与渲染差异？Jotai / XState 的增量价值与不该用的场景？3) 迁移最大的风险与两条防范？Query 接管服务端状态的职责有哪些？ | 待复习 |
-| 2026-12-14 | 049 | 1) staleTime 与 gcTime 分别控制什么？默认值是多少？为什么 stale 但仍有人订阅的缓存不会被回收？2) 两个组件挂同一个 queryKey：请求几次？`isPending` 由什么决定？卸载后缓存何时删除？重挂载先显示什么、何时发请求？3) queryKey 设计错误如何导致串数据？`invalidateQueries` 的前缀匹配如何工作？为什么 Query 数据不能复制进 Zustand？ | 部分完成（12-14 热身 Q1 0.9、Q2 0.7；Q3 未覆盖，12-16 再测） |
+| 2026-12-14 | 049 | 1) staleTime 与 gcTime 分别控制什么？默认值是多少？为什么 stale 但仍有人订阅的缓存不会被回收？2) 两个组件挂同一个 queryKey：请求几次？`isPending` 由什么决定？卸载后缓存何时删除？重挂载先显示什么、何时发请求？3) queryKey 设计错误如何导致串数据？`invalidateQueries` 的前缀匹配如何工作？为什么 Query 数据不能复制进 Zustand？ | 已完成（12-14 热身 Q1 0.9、Q2 0.7；Q3 于 051 热身覆盖） |
 | 2026-12-16 | 049 | 1) staleTime 与 gcTime 分别控制什么？默认值是多少？为什么 stale 但仍有人订阅的缓存不会被回收？2) 两个组件挂同一个 queryKey：请求几次？`isPending` 由什么决定？卸载后缓存何时删除？重挂载先显示什么、何时发请求？3) queryKey 设计错误如何导致串数据？`invalidateQueries` 的前缀匹配如何工作？为什么 Query 数据不能复制进 Zustand？ | 待复习 |
 | 2026-12-20 | 049 | 1) staleTime 与 gcTime 分别控制什么？默认值是多少？为什么 stale 但仍有人订阅的缓存不会被回收？2) 两个组件挂同一个 queryKey：请求几次？`isPending` 由什么决定？卸载后缓存何时删除？重挂载先显示什么、何时发请求？3) queryKey 设计错误如何导致串数据？`invalidateQueries` 的前缀匹配如何工作？为什么 Query 数据不能复制进 Zustand？ | 待复习 |
 | 2026-12-28 | 049 | 1) staleTime 与 gcTime 分别控制什么？默认值是多少？为什么 stale 但仍有人订阅的缓存不会被回收？2) 两个组件挂同一个 queryKey：请求几次？`isPending` 由什么决定？卸载后缓存何时删除？重挂载先显示什么、何时发请求？3) queryKey 设计错误如何导致串数据？`invalidateQueries` 的前缀匹配如何工作？为什么 Query 数据不能复制进 Zustand？ | 待复习 |
-| 2026-12-15 | 050 | 1) mutation 与 query 的差异（缓存 / 去重 / 重试 / 触发）？`mutate` 与 `mutateAsync` 的错误处理各是什么？2) 乐观更新五步？`cancelQueries` 防什么？`onError` 回滚什么？`onSettled` 为什么还要 invalidate？3) `useInfiniteQuery` 的 `initialPageParam` / `getNextPageParam` / `hasNextPage` 如何配合？页码与游标怎么选？失效无限查询的代价与 `maxPages` 的作用？ | 待复习 |
+| 2026-12-15 | 050 | 1) mutation 与 query 的差异（缓存 / 去重 / 重试 / 触发）？`mutate` 与 `mutateAsync` 的错误处理各是什么？2) 乐观更新五步？`cancelQueries` 防什么？`onError` 回滚什么？`onSettled` 为什么还要 invalidate？3) `useInfiniteQuery` 的 `initialPageParam` / `getNextPageParam` / `hasNextPage` 如何配合？页码与游标怎么选？失效无限查询的代价与 `maxPages` 的作用？ | 部分完成（051 热身 Q1 0.9、Q3 0.7；useInfiniteQuery / maxPages 顺延） |
 | 2026-12-17 | 050 | 1) mutation 与 query 的差异（缓存 / 去重 / 重试 / 触发）？`mutate` 与 `mutateAsync` 的错误处理各是什么？2) 乐观更新五步？`cancelQueries` 防什么？`onError` 回滚什么？`onSettled` 为什么还要 invalidate？3) `useInfiniteQuery` 的 `initialPageParam` / `getNextPageParam` / `hasNextPage` 如何配合？页码与游标怎么选？失效无限查询的代价与 `maxPages` 的作用？ | 待复习 |
 | 2026-12-21 | 050 | 1) mutation 与 query 的差异（缓存 / 去重 / 重试 / 触发）？`mutate` 与 `mutateAsync` 的错误处理各是什么？2) 乐观更新五步？`cancelQueries` 防什么？`onError` 回滚什么？`onSettled` 为什么还要 invalidate？3) `useInfiniteQuery` 的 `initialPageParam` / `getNextPageParam` / `hasNextPage` 如何配合？页码与游标怎么选？失效无限查询的代价与 `maxPages` 的作用？ | 待复习 |
 | 2026-12-29 | 050 | 1) mutation 与 query 的差异（缓存 / 去重 / 重试 / 触发）？`mutate` 与 `mutateAsync` 的错误处理各是什么？2) 乐观更新五步？`cancelQueries` 防什么？`onError` 回滚什么？`onSettled` 为什么还要 invalidate？3) `useInfiniteQuery` 的 `initialPageParam` / `getNextPageParam` / `hasNextPage` 如何配合？页码与游标怎么选？失效无限查询的代价与 `maxPages` 的作用？ | 待复习 |
+| 2026-12-15 | 051 | 1) `enabled: false` 时 `status` / `fetchStatus` / `isPending` / `isLoading` / `isFetching` 各是什么？为什么不能用 `isLoading` 判断依赖未就绪？2) `queryClient.query` / `prefetchQuery` / `fetchQuery` / `ensureQueryData` 的演进关系？预取的 `staleTime` 和组件 `staleTime` 各管什么？失败怎么处理？3) SSR 的完整流程？为什么每请求一个 QueryClient？`staleTime` 为什么建议大于 0？`dehydrate` 默认包含哪些 query？ | 待复习 |
+| 2026-12-17 | 051 | 1) `enabled: false` 时 `status` / `fetchStatus` / `isPending` / `isLoading` / `isFetching` 各是什么？为什么不能用 `isLoading` 判断依赖未就绪？2) `queryClient.query` / `prefetchQuery` / `fetchQuery` / `ensureQueryData` 的演进关系？预取的 `staleTime` 和组件 `staleTime` 各管什么？失败怎么处理？3) SSR 的完整流程？为什么每请求一个 QueryClient？`staleTime` 为什么建议大于 0？`dehydrate` 默认包含哪些 query？ | 待复习 |
+| 2026-12-21 | 051 | 1) `enabled: false` 时 `status` / `fetchStatus` / `isPending` / `isLoading` / `isFetching` 各是什么？为什么不能用 `isLoading` 判断依赖未就绪？2) `queryClient.query` / `prefetchQuery` / `fetchQuery` / `ensureQueryData` 的演进关系？预取的 `staleTime` 和组件 `staleTime` 各管什么？失败怎么处理？3) SSR 的完整流程？为什么每请求一个 QueryClient？`staleTime` 为什么建议大于 0？`dehydrate` 默认包含哪些 query？ | 待复习 |
+| 2026-12-29 | 051 | 1) `enabled: false` 时 `status` / `fetchStatus` / `isPending` / `isLoading` / `isFetching` 各是什么？为什么不能用 `isLoading` 判断依赖未就绪？2) `queryClient.query` / `prefetchQuery` / `fetchQuery` / `ensureQueryData` 的演进关系？预取的 `staleTime` 和组件 `staleTime` 各管什么？失败怎么处理？3) SSR 的完整流程？为什么每请求一个 QueryClient？`staleTime` 为什么建议大于 0？`dehydrate` 默认包含哪些 query？ | 待复习 |
 
 ### 039–042 定向补课
 
@@ -541,6 +545,9 @@
 | 状态管理选型与边界 | 048 自测 Q3/Q4/Q5 偏弱：Context/Zustand 只答「局部 vs 全局」、Jotai 漏答、迁移风险与防范混淆 | 048 定向复测（12-12）3/3；12-13/15/19/27 复习 | 已复测通过，R2/R3 需独立复述 |
 | TanStack Query 缓存生命周期 | 049 热身 Q2 迁移防范仍缺；自测 S1 默认值答成 5s/3min（正确 0/5min）、场景未答；S2 对 `isPending` 与数据到达时机两次偏差 | 049 复习队列 12-14 起 + 050 mutation 实操 | 部分掌握（12-13） |
 | TanStack Query 写操作与分页 | 050 自测 S1 把 query 默认重试答成 2（正确 3）；S2 未答「只 onSuccess、不 onError 回滚」的失败后果；S3 `mutate` / `mutateAsync` 差异不完整；S5 `maxPages` 未答 | 050 复习队列 12-15 起 + 051 预取/SSR | 部分掌握（12-14） |
+| 预取 API 演进与失败处理 | 051 自测 Q3 0.6：只答「优先 queryClient.query、失败静默」，未答 `fetchQuery` / `ensureQueryData` / `prefetchQuery` 的取代关系；关键预取不能一律静默 | 051 复习队列 12-15 起 + 052 数据层 | 待补（12-14） |
+| SSR 水合细节 | 051 自测 Q4 0.8：漏 `HydrationBoundary`、`dehydrate` 默认只带 successful query、序列化限制 | 051 复习队列 + 阶段 4 | 部分掌握（12-14） |
+| SWR vs TanStack Query 选型 | 051 自测 Q5 0.6：把 SWR 简化为「只适合 Next.js」，忽略两者共同点与 Query 在 Next.js 的用法 | 051 复习队列 + 阶段 4 框架选型 | 待补（12-14） |
 
 ## 诊断结果（Day 001 填写）
 
@@ -604,3 +611,4 @@
 | 2026-12-12 | 048 | 周复盘：状态管理选型报告 | ~2h | 热身 2.3/3；检查点 2.5/3；Admin 场景 21 个状态清单 + 推荐栈 + 10 条反模式 + 迁移/风险/团队规范 + 8 个面试速答 + Vue/Pinia 对照；报告由 Claude 起草、用户审阅确认；自测 2.75/5，定向复测 3/3；048 完成 |
 | 2026-12-13 | 049 | TanStack Query I：缓存生命周期 | ~2h | 热身 2.05/3（迁移防范、isPending 语义）；缓存模型 queryKey→Query→observer、status/fetchStatus、staleTime/gcTime、queryKey 设计；CacheLifecycleLab 实现去重/挂载卸载/staleTime/gcTime/筛选 key/placeholderData/retry；review 修 render 内 new QueryClient、done option 值重复、gcTime 默认 0、M4 未接线；自测 3.9/5；typecheck/lint 通过（day049 0 警告） |
 | 2026-12-14 | 050 | TanStack Query II：Mutation、乐观更新、无限滚动 | ~2h | 热身 2.3/3（049 默认值与 isPending、022 Query 职责）；mutation 生命周期/写后同步、乐观五步、useInfiniteQuery 游标分页；MutationLab 增删改 + 失败回滚，InfiniteLab 加载更多；review 修 disabled 逻辑、onSettled 清空草稿、setQueriesData→setQueryData；自测 3.4/5；typecheck/lint/build 通过 |
+| 2026-12-14 | 051 | TanStack Query III：SSR、预取与 SWR 对比 | ~2h | 热身 2.4/3（049 Q3、050 mutation/乐观更新复盘）；依赖查询 enabled 禁用态、useQueries 并行、5.108 queryClient.query 预取与 API 演进、SSR dehydrate/HydrationBoundary；DependentLab / PrefetchLab / HydrationLab 实现与 review；自测 3.8/5（预取 API 演进与 SWR 选型待补）；typecheck/lint/build 通过 |

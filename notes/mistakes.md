@@ -223,6 +223,9 @@
 | 「已提交关键词」由输入框字符派生 | 提交快照与草稿是两个独立状态；要分享/刷新保留时权威移到 URL | 部分掌握（12-11 复测 0.5） |
 | 服务端列表可复制进 useState | 两份权威；失去缓存/失效/去重/竞态处理；只复制明确的编辑草稿 | 已纠正（12-08 讲评） |
 | persist 异步水合 | 首帧默认值 → 水合后翻转；hasHydrated 门控 + 水合前不写回 | 部分掌握（12-11） |
+| 预取 API 演进只答出 queryClient.query | 5.108：`query` 取代 `fetchQuery`；`query({ staleTime: 'static' })` 取代 `ensureQueryData`；`prefetchQuery` deprecated，等价 `query(...).catch(noop)`；关键预取要 await 并处理错误 | 待补（12-14） |
+| SSR 水合漏 HydrationBoundary / 序列化 | 服务端每请求 client → query 预取 → dehydrate → 客户端新 client + HydrationBoundary；默认只带 successful query；staleTime > 0；状态需可安全序列化 | 部分掌握（12-14） |
+| SWR 只适合 Next.js | 两者都实现 stale-while-revalidate、去重、聚焦/重连；Query 是完整缓存 + mutation 工具链，SWR 更轻量；Query 同样可用于 Next.js | 待补（12-14） |
 
 ### 底层原理
 

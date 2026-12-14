@@ -238,6 +238,17 @@ Vue 不是天生免疫 stale closure：如果在 setup 时把响应式对象解�
 
 一句：写操作后缓存必须显式同步（失效或校准）；乐观更新是缓存级，React 19 的 `useOptimistic` 是组件 / Action 级。
 
+### Day 051 补充：依赖查询、预取与 SSR 水合
+
+| Vue / Nuxt | React | 关键差异 |
+|---|---|---|
+| Vue Query `enabled` | `useQuery({ enabled })` | 禁用时 `status: pending` / `fetchStatus: idle`；用 `fetchStatus` 区分「未启用」和「请求中」 |
+| Nuxt `useAsyncData` / `useFetch` | server QueryClient → `dehydrate` → `HydrationBoundary` | Nuxt 框架内建 SSR 数据传递；React 独立库需自己接线 |
+| Vue Router `beforeEnter` / `onServerPrefetch` | 路由 loader / `queryClient.query` | 都在渲染前取数；Query 还可用 hover 预取 |
+| `swrv`（SWR 的 Vue 版） | SWR | 同为轻量 stale-while-revalidate；Query 的缓存与写操作能力更完整 |
+
+一句：React 侧 SSR 的核心是「每请求一个 QueryClient → dehydrate → 客户端 HydrationBoundary」；预取的 `staleTime` 只影响那次 fetch，组件挂载时按组件自己的 `staleTime` 判断是否再请求。
+
 ## 三、生命周期对照
 
 | Vue | React | 说明 |
