@@ -226,6 +226,13 @@
 | 预取 API 演进只答出 queryClient.query | 5.108：`query` 取代 `fetchQuery`；`query({ staleTime: 'static' })` 取代 `ensureQueryData`；`prefetchQuery` deprecated，等价 `query(...).catch(noop)`；关键预取要 await 并处理错误 | 待补（12-14） |
 | SSR 水合漏 HydrationBoundary / 序列化 | 服务端每请求 client → query 预取 → dehydrate → 客户端新 client + HydrationBoundary；默认只带 successful query；staleTime > 0；状态需可安全序列化 | 部分掌握（12-14） |
 | SWR 只适合 Next.js | 两者都实现 stale-while-revalidate、去重、聚焦/重连；Query 是完整缓存 + mutation 工具链，SWR 更轻量；Query 同样可用于 Next.js | 待补（12-14） |
+| 数据层重试只记住 network / http | 错误分 abort / timeout / network / http / business / parse / contract；timeout 可重试；5xx 的 http 可重试，4xx 的 http 与 business 不重试；4xx 是客户端错误重试无意义，mutation 非幂等默认不重试；retry predicate 在 Query 层 | 已补测（12-16） |
+| DTO 校验放在 HTTP client 层 | 运行时校验放在 API 模块边界（tasks.ts）；client 是通用传输不知道 DTO；`as TaskDto` 只是编译期断言；坏数据抛 `ApiError('contract')` | 已补测（12-16） |
+| AbortSignal 超时与取消区分不完整 | `AbortSignal.any([userSignal, timeoutSignal])`；先判断 `timeoutSignal.aborted` → timeout；用户取消 / AbortError → abort；只 `setTimeout` 不会中断请求 | 部分掌握（12-16） |
+| Query signal 路径与取消 UI 未答 | `useQuery` → `queryFn({ signal })` → API → client → fetch；signal 在查询过期 / inactive / `cancelQueries` 时 abort；retry 在 Query 层；取消时 UI 静默，不显示错误 | 已补测（12-16，需间隔复测） |
+| 订阅型 useEffect 漏依赖数组 | 不传依赖数组会在每次 render 后执行：创建 EventSource → setState → render → cleanup 关闭 → 重建，形成连接循环；应传 `[queryClient]` 等稳定依赖，回调读最新 state 用 `useEffectEvent` | 已修正（12-17） |
+| invalidateQueries 前缀写错无反应 | `invalidateQueries` 按 key 前缀逐项匹配；`all: ['task']`（单数）无法匹配 `['tasks', 'list']`；用统一 base key 派生 `all/list` | 已修正（12-18） |
+| 实时数据理论未闭卷验证 | 用户要求跳过 053 自测；SSE/WebSocket 选型、重连 / Last-Event-ID、StrictMode / useEffectEvent 未复述 | 待复习（12-22，053 复习队列 12-23 起） |
 
 ### 底层原理
 

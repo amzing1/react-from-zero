@@ -7,15 +7,15 @@
 ## 当前状态
 
 - **当前阶段**：阶段 3 · 生态与工程化
-- **下次学习**：052 · 数据层架构：API Client、DTO、错误与取消
-- **下一个课时**：052 · 数据层架构：API Client、DTO、错误与取消
-- **进行中**：052 · 数据层架构：API Client、DTO、错误与取消（2026-12-15 热身、概念、实现完成；代码由 Claude 代写；闭卷自测待答）
+- **下次学习**：054 · 项目 E：Dashboard 数据层 + 周复盘
+- **下一个课时**：054 · 项目 E：Dashboard 数据层 + 周复盘
+- **进行中**：无
 - **039–042 补课**：12-07 收尾，剩余实操移入复习队列。
-- **已完成**：51 / 108
-- **连续学习**：24 天（11-22 至 12-15；11-21 中断）
+- **已完成**：53 / 108
+- **连续学习**：27 天（11-22 至 12-18；12-19 起中断；053 于 12-22 收尾）
 - **状态管理策略**：主力 Zustand；Redux/RTK、Jotai/XState 了解级、不进入复习队列；服务端状态以 TanStack Query 为主。
 - **开始日期**：2026-11-15
-- **最近更新**：2026-12-15
+- **最近更新**：2026-12-22
 - **计划周期**：18 周（每天约 2 小时，每周 6 天）
 
 ## 阶段进度
@@ -25,7 +25,7 @@
 | 0 · 起跑 | 001–006 | 6 / 6 ✅ |
 | 1 · React 核心 | 007–030 | 24 / 24 ✅ |
 | 2 · 并发与新范式 | 031–042 | 12 / 12 ✅ |
-| 3 · 生态与工程化 | 043–066 | 9 / 24 |
+| 3 · 生态与工程化 | 043–066 | 11 / 24 |
 | 4 · Next.js 与 RSC | 067–078 | 0 / 12 |
 | 5 · 底层原理 | 079–096 | 0 / 18 |
 | 6 · 综合与输出 | 097–108 | 0 / 12 |
@@ -118,8 +118,8 @@
 - [x] 049 · TanStack Query I：缓存生命周期（2026-12-13 完成；热身 2.05/3，自测 3.9/5；typecheck/lint 通过；实验由用户确认完成）
 - [x] 050 · TanStack Query II：Mutation、乐观更新、无限滚动（2026-12-14 完成；热身 2.3/3，自测 3.4/5；MutationLab / InfiniteLab 跑通；typecheck/lint/build 通过）
 - [x] 051 · TanStack Query III：SSR、预取与 SWR 对比（2026-12-14 完成；热身 2.4/3，自测 3.8/5；依赖查询 / 预取 / SSR 水合实验通过；typecheck/lint/build 通过）
-- [ ] 052 · 数据层架构：API Client、DTO、错误与取消
-- [ ] 053 · 实时数据：WebSocket/SSE 与缓存同步
+- [x] 052 · 数据层架构：API Client、DTO、错误与取消（2026-12-16 完成；热身 1.6/3，自测首测 2.4/5，补测 3/3 通过；代码由 Claude 代写；typecheck/lint/build 通过）
+- [x] 053 · 实时数据：WebSocket/SSE 与缓存同步（2026-12-22 收尾；实验 12-18 确认；用户要求跳过闭卷自测；SSE 补丁 / invalidate / 重连校准 / 轮询兜底完成；typecheck/lint/build 通过）
 - [ ] 054 · 项目 E：Dashboard 数据层 + 周复盘
 
 **第 10 周 · 路由、表单与样式**
@@ -323,7 +323,7 @@
 | 2026-12-02 | 026 | 1) 泛型组件推断来源与约束？`.tsx` 箭头泛型坑？`memo()` 对泛型的影响？Vue `generic="T"` 对应？2) 多态 `as` 的 Props 组合（`Omit` 两个作用）？ref 为什么用 `{ ref?: RefOf<C> }`？内部断言如何隔离？3) 判别联合 + `never` 如何消灭非法组合？受控/非受控严格联合的副作用？`ComponentProps` 家族与 React 19 ref-as-prop？ | 已完成（12-03 热身 Q1/Q2 覆盖泛型与多态；Q3 已于 12-02 覆盖） |
 | 2026-12-04 | 026 | 1) 泛型组件推断来源与约束？`.tsx` 箭头泛型坑？`memo()` 对泛型的影响？Vue `generic="T"` 对应？2) 多态 `as` 的 Props 组合（`Omit` 两个作用）？ref 为什么用 `{ ref?: RefOf<C> }`？内部断言如何隔离？3) 判别联合 + `never` 如何消灭非法组合？受控/非受控严格联合的副作用？`ComponentProps` 家族与 React 19 ref-as-prop？ | 待复习 |
 | 2026-12-08 | 026 | 1) 泛型组件推断来源与约束？`.tsx` 箭头泛型坑？`memo()` 对泛型的影响？Vue `generic="T"` 对应？2) 多态 `as` 的 Props 组合（`Omit` 两个作用）？ref 为什么用 `{ ref?: RefOf<C> }`？内部断言如何隔离？3) 判别联合 + `never` 如何消灭非法组合？受控/非受控严格联合的副作用？`ComponentProps` 家族与 React 19 ref-as-prop？ | 待复习 |
-| 2026-12-16 | 026 | 1) 泛型组件推断来源与约束？`.tsx` 箭头泛型坑？`memo()` 对泛型的影响？Vue `generic="T"` 对应？2) 多态 `as` 的 Props 组合（`Omit` 两个作用）？ref 为什么用 `{ ref?: RefOf<C> }`？内部断言如何隔离？3) 判别联合 + `never` 如何消灭非法组合？受控/非受控严格联合的副作用？`ComponentProps` 家族与 React 19 ref-as-prop？ | 待复习 |
+| 2026-12-16 | 026 | 1) 泛型组件推断来源与约束？`.tsx` 箭头泛型坑？`memo()` 对泛型的影响？Vue `generic="T"` 对应？2) 多态 `as` 的 Props 组合（`Omit` 两个作用）？ref 为什么用 `{ ref?: RefOf<C> }`？内部断言如何隔离？3) 判别联合 + `never` 如何消灭非法组合？受控/非受控严格联合的副作用？`ComponentProps` 家族与 React 19 ref-as-prop？ | 未覆盖，顺延（052 补测占用） |
 | 2026-12-03 | 027 | 1) 重渲染触发来源与 bailout？memo 浅比较/失效场景/Context 穿透？2) useMemo / useCallback 的职责、依赖规则、代价与 stale closure？React 为什么不能保证缓存命中？3) 结构优化顺序与 Profiler 流程？Compiler 后手写边界？Vue `computed` / `v-memo` 对应？ | 已完成（12-03 热身 Q2 0.8；bailout/缓存取舍已讲评） |
 | 2026-12-05 | 027 | 1) 重渲染触发来源与 bailout？memo 浅比较/失效场景/Context 穿透？2) useMemo / useCallback 的职责、依赖规则、代价与 stale closure？React 为什么不能保证缓存命中？3) 结构优化顺序与 Profiler 流程？Compiler 后手写边界？Vue `computed` / `v-memo` 对应？ | 待复习 |
 | 2026-12-09 | 027 | 1) 重渲染触发来源与 bailout？memo 浅比较/失效场景/Context 穿透？2) useMemo / useCallback 的职责、依赖规则、代价与 stale closure？React 为什么不能保证缓存命中？3) 结构优化顺序与 Profiler 流程？Compiler 后手写边界？Vue `computed` / `v-memo` 对应？ | 已完成（12-09 热身 Q3 0.95；bailout 与 Compiler 边界已答） |
@@ -385,17 +385,25 @@
 | 2026-12-19 | 048 | 1) Admin 场景：服务端列表、已提交筛选/分页、主题、备注草稿、退款向导分别放哪？用判据解释。2) Context / Zustand / Redux 的订阅与渲染差异？Jotai / XState 的增量价值与不该用的场景？3) 迁移最大的风险与两条防范？Query 接管服务端状态的职责有哪些？ | 待复习 |
 | 2026-12-27 | 048 | 1) Admin 场景：服务端列表、已提交筛选/分页、主题、备注草稿、退款向导分别放哪？用判据解释。2) Context / Zustand / Redux 的订阅与渲染差异？Jotai / XState 的增量价值与不该用的场景？3) 迁移最大的风险与两条防范？Query 接管服务端状态的职责有哪些？ | 待复习 |
 | 2026-12-14 | 049 | 1) staleTime 与 gcTime 分别控制什么？默认值是多少？为什么 stale 但仍有人订阅的缓存不会被回收？2) 两个组件挂同一个 queryKey：请求几次？`isPending` 由什么决定？卸载后缓存何时删除？重挂载先显示什么、何时发请求？3) queryKey 设计错误如何导致串数据？`invalidateQueries` 的前缀匹配如何工作？为什么 Query 数据不能复制进 Zustand？ | 已完成（12-14 热身 Q1 0.9、Q2 0.7；Q3 于 051 热身覆盖） |
-| 2026-12-16 | 049 | 1) staleTime 与 gcTime 分别控制什么？默认值是多少？为什么 stale 但仍有人订阅的缓存不会被回收？2) 两个组件挂同一个 queryKey：请求几次？`isPending` 由什么决定？卸载后缓存何时删除？重挂载先显示什么、何时发请求？3) queryKey 设计错误如何导致串数据？`invalidateQueries` 的前缀匹配如何工作？为什么 Query 数据不能复制进 Zustand？ | 待复习 |
+| 2026-12-16 | 049 | 1) staleTime 与 gcTime 分别控制什么？默认值是多少？为什么 stale 但仍有人订阅的缓存不会被回收？2) 两个组件挂同一个 queryKey：请求几次？`isPending` 由什么决定？卸载后缓存何时删除？重挂载先显示什么、何时发请求？3) queryKey 设计错误如何导致串数据？`invalidateQueries` 的前缀匹配如何工作？为什么 Query 数据不能复制进 Zustand？ | 未覆盖，顺延（052 补测占用） |
 | 2026-12-20 | 049 | 1) staleTime 与 gcTime 分别控制什么？默认值是多少？为什么 stale 但仍有人订阅的缓存不会被回收？2) 两个组件挂同一个 queryKey：请求几次？`isPending` 由什么决定？卸载后缓存何时删除？重挂载先显示什么、何时发请求？3) queryKey 设计错误如何导致串数据？`invalidateQueries` 的前缀匹配如何工作？为什么 Query 数据不能复制进 Zustand？ | 待复习 |
 | 2026-12-28 | 049 | 1) staleTime 与 gcTime 分别控制什么？默认值是多少？为什么 stale 但仍有人订阅的缓存不会被回收？2) 两个组件挂同一个 queryKey：请求几次？`isPending` 由什么决定？卸载后缓存何时删除？重挂载先显示什么、何时发请求？3) queryKey 设计错误如何导致串数据？`invalidateQueries` 的前缀匹配如何工作？为什么 Query 数据不能复制进 Zustand？ | 待复习 |
 | 2026-12-15 | 050 | 1) mutation 与 query 的差异（缓存 / 去重 / 重试 / 触发）？`mutate` 与 `mutateAsync` 的错误处理各是什么？2) 乐观更新五步？`cancelQueries` 防什么？`onError` 回滚什么？`onSettled` 为什么还要 invalidate？3) `useInfiniteQuery` 的 `initialPageParam` / `getNextPageParam` / `hasNextPage` 如何配合？页码与游标怎么选？失效无限查询的代价与 `maxPages` 的作用？ | 部分完成（051 热身 Q1 0.9、Q3 0.7；useInfiniteQuery / maxPages 顺延） |
 | 2026-12-17 | 050 | 1) mutation 与 query 的差异（缓存 / 去重 / 重试 / 触发）？`mutate` 与 `mutateAsync` 的错误处理各是什么？2) 乐观更新五步？`cancelQueries` 防什么？`onError` 回滚什么？`onSettled` 为什么还要 invalidate？3) `useInfiniteQuery` 的 `initialPageParam` / `getNextPageParam` / `hasNextPage` 如何配合？页码与游标怎么选？失效无限查询的代价与 `maxPages` 的作用？ | 待复习 |
 | 2026-12-21 | 050 | 1) mutation 与 query 的差异（缓存 / 去重 / 重试 / 触发）？`mutate` 与 `mutateAsync` 的错误处理各是什么？2) 乐观更新五步？`cancelQueries` 防什么？`onError` 回滚什么？`onSettled` 为什么还要 invalidate？3) `useInfiniteQuery` 的 `initialPageParam` / `getNextPageParam` / `hasNextPage` 如何配合？页码与游标怎么选？失效无限查询的代价与 `maxPages` 的作用？ | 待复习 |
 | 2026-12-29 | 050 | 1) mutation 与 query 的差异（缓存 / 去重 / 重试 / 触发）？`mutate` 与 `mutateAsync` 的错误处理各是什么？2) 乐观更新五步？`cancelQueries` 防什么？`onError` 回滚什么？`onSettled` 为什么还要 invalidate？3) `useInfiniteQuery` 的 `initialPageParam` / `getNextPageParam` / `hasNextPage` 如何配合？页码与游标怎么选？失效无限查询的代价与 `maxPages` 的作用？ | 待复习 |
-| 2026-12-15 | 051 | 1) `enabled: false` 时 `status` / `fetchStatus` / `isPending` / `isLoading` / `isFetching` 各是什么？为什么不能用 `isLoading` 判断依赖未就绪？2) `queryClient.query` / `prefetchQuery` / `fetchQuery` / `ensureQueryData` 的演进关系？预取的 `staleTime` 和组件 `staleTime` 各管什么？失败怎么处理？3) SSR 的完整流程？为什么每请求一个 QueryClient？`staleTime` 为什么建议大于 0？`dehydrate` 默认包含哪些 query？ | 待复习 |
+| 2026-12-15 | 051 | 1) `enabled: false` 时 `status` / `fetchStatus` / `isPending` / `isLoading` / `isFetching` 各是什么？为什么不能用 `isLoading` 判断依赖未就绪？2) `queryClient.query` / `prefetchQuery` / `fetchQuery` / `ensureQueryData` 的演进关系？预取的 `staleTime` 和组件 `staleTime` 各管什么？失败怎么处理？3) SSR 的完整流程？为什么每请求一个 QueryClient？`staleTime` 为什么建议大于 0？`dehydrate` 默认包含哪些 query？ | 部分完成（12-15 052 热身覆盖 Q2 预取 API；Q1/Q3 顺延） |
 | 2026-12-17 | 051 | 1) `enabled: false` 时 `status` / `fetchStatus` / `isPending` / `isLoading` / `isFetching` 各是什么？为什么不能用 `isLoading` 判断依赖未就绪？2) `queryClient.query` / `prefetchQuery` / `fetchQuery` / `ensureQueryData` 的演进关系？预取的 `staleTime` 和组件 `staleTime` 各管什么？失败怎么处理？3) SSR 的完整流程？为什么每请求一个 QueryClient？`staleTime` 为什么建议大于 0？`dehydrate` 默认包含哪些 query？ | 待复习 |
 | 2026-12-21 | 051 | 1) `enabled: false` 时 `status` / `fetchStatus` / `isPending` / `isLoading` / `isFetching` 各是什么？为什么不能用 `isLoading` 判断依赖未就绪？2) `queryClient.query` / `prefetchQuery` / `fetchQuery` / `ensureQueryData` 的演进关系？预取的 `staleTime` 和组件 `staleTime` 各管什么？失败怎么处理？3) SSR 的完整流程？为什么每请求一个 QueryClient？`staleTime` 为什么建议大于 0？`dehydrate` 默认包含哪些 query？ | 待复习 |
 | 2026-12-29 | 051 | 1) `enabled: false` 时 `status` / `fetchStatus` / `isPending` / `isLoading` / `isFetching` 各是什么？为什么不能用 `isLoading` 判断依赖未就绪？2) `queryClient.query` / `prefetchQuery` / `fetchQuery` / `ensureQueryData` 的演进关系？预取的 `staleTime` 和组件 `staleTime` 各管什么？失败怎么处理？3) SSR 的完整流程？为什么每请求一个 QueryClient？`staleTime` 为什么建议大于 0？`dehydrate` 默认包含哪些 query？ | 待复习 |
+| 2026-12-17 | 052 | 1) 数据层分几层、依赖方向是什么？为什么 HTTP client 不能 import React / Query？2) 错误分哪几类、哪些可重试？为什么 4xx 业务错误和 mutation 不重试？`AbortSignal.any` 如何区分取消与超时？3) DTO 与领域模型为何分开、运行时校验放哪层？Query 的 `signal` 路径、retry predicate 位置、取消时 UI 如何表现？ | 待复习 |
+| 2026-12-19 | 052 | 1) 数据层分几层、依赖方向是什么？为什么 HTTP client 不能 import React / Query？2) 错误分哪几类、哪些可重试？为什么 4xx 业务错误和 mutation 不重试？`AbortSignal.any` 如何区分取消与超时？3) DTO 与领域模型为何分开、运行时校验放哪层？Query 的 `signal` 路径、retry predicate 位置、取消时 UI 如何表现？ | 待复习 |
+| 2026-12-23 | 052 | 1) 数据层分几层、依赖方向是什么？为什么 HTTP client 不能 import React / Query？2) 错误分哪几类、哪些可重试？为什么 4xx 业务错误和 mutation 不重试？`AbortSignal.any` 如何区分取消与超时？3) DTO 与领域模型为何分开、运行时校验放哪层？Query 的 `signal` 路径、retry predicate 位置、取消时 UI 如何表现？ | 待复习 |
+| 2026-12-31 | 052 | 1) 数据层分几层、依赖方向是什么？为什么 HTTP client 不能 import React / Query？2) 错误分哪几类、哪些可重试？为什么 4xx 业务错误和 mutation 不重试？`AbortSignal.any` 如何区分取消与超时？3) DTO 与领域模型为何分开、运行时校验放哪层？Query 的 `signal` 路径、retry predicate 位置、取消时 UI 如何表现？ | 待复习 |
+| 2026-12-23 | 053 | 1) 轮询 / SSE / WebSocket 各适合什么场景？SSE 的重连、事件格式、鉴权限制是什么？2) 实时事件如何同步 Query 缓存？`setQueryData` 与 `invalidateQueries` 的语义、代价与适用场景？重复 / 乱序 / 丢失怎么处理？3) 断线重连如何设计（退避 + jitter、心跳、`Last-Event-ID`、重连后校准、轮询兜底）？StrictMode 下连接为什么两次、cleanup 清理什么、`useEffectEvent` 解决什么？ | 待复习 |
+| 2026-12-25 | 053 | 1) 轮询 / SSE / WebSocket 各适合什么场景？SSE 的重连、事件格式、鉴权限制是什么？2) 实时事件如何同步 Query 缓存？`setQueryData` 与 `invalidateQueries` 的语义、代价与适用场景？重复 / 乱序 / 丢失怎么处理？3) 断线重连如何设计（退避 + jitter、心跳、`Last-Event-ID`、重连后校准、轮询兜底）？StrictMode 下连接为什么两次、cleanup 清理什么、`useEffectEvent` 解决什么？ | 待复习 |
+| 2026-12-29 | 053 | 1) 轮询 / SSE / WebSocket 各适合什么场景？SSE 的重连、事件格式、鉴权限制是什么？2) 实时事件如何同步 Query 缓存？`setQueryData` 与 `invalidateQueries` 的语义、代价与适用场景？重复 / 乱序 / 丢失怎么处理？3) 断线重连如何设计（退避 + jitter、心跳、`Last-Event-ID`、重连后校准、轮询兜底）？StrictMode 下连接为什么两次、cleanup 清理什么、`useEffectEvent` 解决什么？ | 待复习 |
+| 2027-01-06 | 053 | 1) 轮询 / SSE / WebSocket 各适合什么场景？SSE 的重连、事件格式、鉴权限制是什么？2) 实时事件如何同步 Query 缓存？`setQueryData` 与 `invalidateQueries` 的语义、代价与适用场景？重复 / 乱序 / 丢失怎么处理？3) 断线重连如何设计（退避 + jitter、心跳、`Last-Event-ID`、重连后校准、轮询兜底）？StrictMode 下连接为什么两次、cleanup 清理什么、`useEffectEvent` 解决什么？ | 待复习 |
 
 ### 039–042 定向补课
 
@@ -444,6 +452,7 @@
 | 2026-12-11 | Jotai / XState 是否复习 | 已确认：了解级，不进入复习队列；需要时再引入真实依赖 |
 | 2026-12-12 | 047 收尾项：持久化手动验收、渲染日志对比、README / 对比表、闭卷自测 | 已解决（12-12）：旧裸数组迁移与「前进」渲染日志验收通过；自测 3.6/5，定向复测 2/2；README / 对比表已更新 |
 | 2026-12-12 | 048 选型报告：Claude 起草、用户审阅；R2/R3 在讲评后作答 | 已定稿并完成自测/复测；间隔复习需独立复述 R2/R3；Query 细节由 049–050 正常覆盖 |
+| 2026-12-22 | 053 用户要求跳过闭卷自测；12-17 ~ 12-21 到期复习未覆盖 | 053 按完成记录，题目进入 12-23 起复习队列；到期项顺延，优先在 054 热身覆盖 052 / 051 / 050 |
 
 ## 薄弱点与补强
 
@@ -548,6 +557,11 @@
 | 预取 API 演进与失败处理 | 051 自测 Q3 0.6：只答「优先 queryClient.query、失败静默」，未答 `fetchQuery` / `ensureQueryData` / `prefetchQuery` 的取代关系；关键预取不能一律静默 | 051 复习队列 12-15 起 + 052 数据层 | 待补（12-14） |
 | SSR 水合细节 | 051 自测 Q4 0.8：漏 `HydrationBoundary`、`dehydrate` 默认只带 successful query、序列化限制 | 051 复习队列 + 阶段 4 | 部分掌握（12-14） |
 | SWR vs TanStack Query 选型 | 051 自测 Q5 0.6：把 SWR 简化为「只适合 Next.js」，忽略两者共同点与 Query 在 Next.js 的用法 | 051 复习队列 + 阶段 4 框架选型 | 待补（12-14） |
+| 数据层错误分类与重试策略 | 052 首测 Q3 0.5：漏 `timeout` 可重试；把 4xx 业务错误 / mutation 不重试归因于职责划分；retry 层位置偏 | 052 复习队列 12-17 起 + 053 实时数据 | 已补测（12-16） |
+| DTO 边界与运行时校验 | 052 首测 Q4 0.5：把校验放在 http client 层；漏 DTO/领域分离原因与 `as` 的运行时空洞 | 052 复习队列 | 已补测（12-16） |
+| AbortSignal 组合与区分 | 052 首测 Q2 0.7：漏 `timeoutSignal.aborted` 优先判断与 `setTimeout` 不中断请求 | 052 复习队列 | 部分掌握（12-16） |
+| Query signal 传递与取消 UI | 052 首测 Q5 未答；补测复述通过 | 052 复习队列 | 已补测（12-16，需间隔复测） |
+| 实时数据与缓存同步（053） | 用户要求跳过闭卷自测；SSE / WebSocket 选型、重连 / Last-Event-ID、StrictMode / useEffectEvent 理论未验证 | 053 复习队列 12-23 起 + 054 项目 E | 待复习（12-22） |
 
 ## 诊断结果（Day 001 填写）
 
@@ -612,3 +626,5 @@
 | 2026-12-13 | 049 | TanStack Query I：缓存生命周期 | ~2h | 热身 2.05/3（迁移防范、isPending 语义）；缓存模型 queryKey→Query→observer、status/fetchStatus、staleTime/gcTime、queryKey 设计；CacheLifecycleLab 实现去重/挂载卸载/staleTime/gcTime/筛选 key/placeholderData/retry；review 修 render 内 new QueryClient、done option 值重复、gcTime 默认 0、M4 未接线；自测 3.9/5；typecheck/lint 通过（day049 0 警告） |
 | 2026-12-14 | 050 | TanStack Query II：Mutation、乐观更新、无限滚动 | ~2h | 热身 2.3/3（049 默认值与 isPending、022 Query 职责）；mutation 生命周期/写后同步、乐观五步、useInfiniteQuery 游标分页；MutationLab 增删改 + 失败回滚，InfiniteLab 加载更多；review 修 disabled 逻辑、onSettled 清空草稿、setQueriesData→setQueryData；自测 3.4/5；typecheck/lint/build 通过 |
 | 2026-12-14 | 051 | TanStack Query III：SSR、预取与 SWR 对比 | ~2h | 热身 2.4/3（049 Q3、050 mutation/乐观更新复盘）；依赖查询 enabled 禁用态、useQueries 并行、5.108 queryClient.query 预取与 API 演进、SSR dehydrate/HydrationBoundary；DependentLab / PrefetchLab / HydrationLab 实现与 review；自测 3.8/5（预取 API 演进与 SWR 选型待补）；typecheck/lint/build 通过 |
+| 2026-12-16 | 052 | 数据层架构：API Client、DTO、错误与取消 | ~2h（跨 12-15/16） | 热身 1.6/3（fetch 4xx / AbortError 混淆）；分层、AbortSignal.any + timeout、错误分类、DTO 校验映射、queryOptions/retry；代码由 Claude 代写（errors/client/tasks/http/queryOptions/TaskLab）；8 种 mock 场景实验通过；首测 2.4/5，补测 3/3 通过；typecheck/lint/build 通过 |
+| 2026-12-22 | 053 | 实时数据：WebSocket/SSE 与缓存同步 | ~2h（跨 12-16~18，12-22 收尾） | 热身 1.8/3（fetch 错误分类、invalidate/setQueryData、Effect 清理）；SSE 选型、setQueryData 补丁 vs invalidate、重连 / Last-Event-ID / 轮询兜底；mockRealtime + MockEventSource + useRealtimeTasks + RealtimeLab；修复 useEffect 依赖、MessageEvent 类型、prev 保护、updatedAt 防旧、taskKeys 单复数前缀；实验确认通过；用户要求跳过闭卷自测；typecheck/lint/build 通过 |

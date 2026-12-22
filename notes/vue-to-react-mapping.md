@@ -249,6 +249,30 @@ Vue 不是天生免疫 stale closure：如果在 setup 时把响应式对象解�
 
 一句：React 侧 SSR 的核心是「每请求一个 QueryClient → dehydrate → 客户端 HydrationBoundary」；预取的 `staleTime` 只影响那次 fetch，组件挂载时按组件自己的 `staleTime` 判断是否再请求。
 
+### Day 052 补充：数据层与 API Client
+
+| Vue / Nuxt | React | 关键差异 |
+|---|---|---|
+| axios 实例 + interceptors | `createHttpClient` + 组合函数 | axios 内建拦截器；fetch client 自己组合 auth / 日志 / 错误归一化 |
+| `ofetch` / Nuxt `$fetch` | typed client + `ApiError` | `$fetch` 自带 SSR、解析、错误；React 侧通常自己封装 |
+| Pinia action 里 `$fetch` + 手写 loading | API 模块 + `queryOptions` | Pinia 管客户端状态；服务端副本交给 Query 层 |
+| Vue Query `queryOptions` | TanStack Query `queryOptions` | 同一套 key / queryFn 复用思路 |
+| `onCleanup` / AbortController | Query `signal` + `AbortSignal.any` | 都靠 AbortSignal；Query 在查询过期 / inactive / cancelQueries 时 abort |
+
+一句：React 数据层的核心是「分层 + 归一化」——client 只管传输并把失败归一化成 `ApiError`，API 模块做 DTO 校验与映射，Query 层管缓存与 retry predicate，`signal` 从 Query 一路透传到 fetch。
+
+### Day 053 补充：实时数据与缓存同步
+
+| Vue / Nuxt | React | 关键差异 |
+|---|---|---|
+| VueUse `useEventSource` / `useWebSocket` | 自写 Hook 封装 `EventSource` / `WebSocket` + 重连 | VueUse 内建自动重连；React 侧在 `useEffect` 中订阅并 cleanup |
+| `onScopeDispose` / `onUnmounted` | `useEffect` cleanup | 都要移除监听、close、清 timer；StrictMode 双挂载要求 cleanup 干净 |
+| Pinia 直接改列表 | Query `setQueryData` / `invalidateQueries` | 别在 Pinia 再存一份服务端列表；事件写入 Query 缓存 |
+| Vue Query `queryClient.setQueryData` | 同名 API | 缓存核心一致；补丁需不可变更新、幂等、版本防乱序 |
+| Nuxt SSR 首屏 + 客户端订阅 | SSR 首屏 + 客户端订阅 | 实时连接只能在客户端建立；SSR 只负责首屏快照 |
+
+一句：实时数据是服务端缓存的另一个写入方——高频单条用 `setQueryData` 补丁，低频/复杂/重连用 `invalidateQueries` 校准；断线靠退避重连、`Last-Event-ID` 续传、轮询兜底。
+
 ## 三、生命周期对照
 
 | Vue | React | 说明 |
