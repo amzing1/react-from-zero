@@ -7,12 +7,13 @@
 ## 当前状态
 
 - **当前阶段**：阶段 3 · 生态与工程化
-- **下次学习**：054 · 项目 E：Dashboard 数据层 + 周复盘
-- **下一个课时**：054 · 项目 E：Dashboard 数据层 + 周复盘
+- **下次学习**：056 · TanStack Router 与类型安全路由
+- **下一个课时**：056 · TanStack Router 与类型安全路由
 - **进行中**：无
+- **跳过课时**：054（未完成，先于 054 完成 055）
 - **039–042 补课**：12-07 收尾，剩余实操移入复习队列。
-- **已完成**：53 / 108
-- **连续学习**：27 天（11-22 至 12-18；12-19 起中断；053 于 12-22 收尾）
+- **已完成**：54 / 108
+- **连续学习**：27 天（11-22 至 12-18；12-19 起中断；053 与 055 于 12-22 收尾）
 - **状态管理策略**：主力 Zustand；Redux/RTK、Jotai/XState 了解级、不进入复习队列；服务端状态以 TanStack Query 为主。
 - **开始日期**：2026-11-15
 - **最近更新**：2026-12-22
@@ -25,7 +26,7 @@
 | 0 · 起跑 | 001–006 | 6 / 6 ✅ |
 | 1 · React 核心 | 007–030 | 24 / 24 ✅ |
 | 2 · 并发与新范式 | 031–042 | 12 / 12 ✅ |
-| 3 · 生态与工程化 | 043–066 | 11 / 24 |
+| 3 · 生态与工程化 | 043–066 | 12 / 24 |
 | 4 · Next.js 与 RSC | 067–078 | 0 / 12 |
 | 5 · 底层原理 | 079–096 | 0 / 18 |
 | 6 · 综合与输出 | 097–108 | 0 / 12 |
@@ -120,11 +121,11 @@
 - [x] 051 · TanStack Query III：SSR、预取与 SWR 对比（2026-12-14 完成；热身 2.4/3，自测 3.8/5；依赖查询 / 预取 / SSR 水合实验通过；typecheck/lint/build 通过）
 - [x] 052 · 数据层架构：API Client、DTO、错误与取消（2026-12-16 完成；热身 1.6/3，自测首测 2.4/5，补测 3/3 通过；代码由 Claude 代写；typecheck/lint/build 通过）
 - [x] 053 · 实时数据：WebSocket/SSE 与缓存同步（2026-12-22 收尾；实验 12-18 确认；用户要求跳过闭卷自测；SSE 补丁 / invalidate / 重连校准 / 轮询兜底完成；typecheck/lint/build 通过）
-- [ ] 054 · 项目 E：Dashboard 数据层 + 周复盘
+- [ ] 054 · 项目 E：Dashboard 数据层 + 周复盘（⏸ 暂跳，未完成）
 
 **第 10 周 · 路由、表单与样式**
 
-- [ ] 055 · React Router v7 数据路由
+- [x] 055 · React Router v7 数据路由（2026-12-22 完成；自测约 4/5，定向补测通过；实验由 Codex 实现并验收）
 - [ ] 056 · TanStack Router 与类型安全路由
 - [ ] 057 · react-hook-form + zod
 - [ ] 058 · 样式方案：CSS Modules/Tailwind/CSS-in-JS
@@ -414,6 +415,15 @@
 | 2026-12-14 | 7 天 | 1) 核对当前构建中的 Fragment ref，如何做最小验证？ 2) 去掉 useMemo 后订阅重连如何定位并验收？ 3) 切换订单时给边界换 key 有何影响？ | 未覆盖，顺延（并入后续热身） |
 | 2026-12-22 | 15 天 | 1) 如何区分同订单刷新、切换订单和失败重试？ 2) 如何复测方向动画和组件的局部编译？ 3) 加载重试和发布成功时分别如何保护编辑中的草稿？ | 待复习 |
 
+### 055 · React Router
+
+| 日期 | 课时 | 复习问题 | 状态 |
+|---|---|---|---|
+| 2026-12-23 | 055 | 1) 列表进详情时哪些 loader 会执行，什么时候会复用根 loader？2) 导航提交与行内 fetcher 的等待状态、结果分别在哪里读？3) loader 如何复用 Query 缓存，action 后怎样同步 Query 数据？ | 待复习 |
+| 2026-12-25 | 055 | 1) 列表进详情时哪些 loader 会执行，什么时候会复用根 loader？2) 导航提交与行内 fetcher 的等待状态、结果分别在哪里读？3) loader 如何复用 Query 缓存，action 后怎样同步 Query 数据？ | 待复习 |
+| 2026-12-29 | 055 | 1) 列表进详情时哪些 loader 会执行，什么时候会复用根 loader？2) 导航提交与行内 fetcher 的等待状态、结果分别在哪里读？3) loader 如何复用 Query 缓存，action 后怎样同步 Query 数据？ | 待复习 |
+| 2027-01-06 | 055 | 1) 列表进详情时哪些 loader 会执行，什么时候会复用根 loader？2) 导航提交与行内 fetcher 的等待状态、结果分别在哪里读？3) loader 如何复用 Query 缓存，action 后怎样同步 Query 数据？ | 待复习 |
+
 ## 待解决疑问
 
 | 日期 | 问题 | 结论/状态 |
@@ -452,7 +462,8 @@
 | 2026-12-11 | Jotai / XState 是否复习 | 已确认：了解级，不进入复习队列；需要时再引入真实依赖 |
 | 2026-12-12 | 047 收尾项：持久化手动验收、渲染日志对比、README / 对比表、闭卷自测 | 已解决（12-12）：旧裸数组迁移与「前进」渲染日志验收通过；自测 3.6/5，定向复测 2/2；README / 对比表已更新 |
 | 2026-12-12 | 048 选型报告：Claude 起草、用户审阅；R2/R3 在讲评后作答 | 已定稿并完成自测/复测；间隔复习需独立复述 R2/R3；Query 细节由 049–050 正常覆盖 |
-| 2026-12-22 | 053 用户要求跳过闭卷自测；12-17 ~ 12-21 到期复习未覆盖 | 053 按完成记录，题目进入 12-23 起复习队列；到期项顺延，优先在 054 热身覆盖 052 / 051 / 050 |
+| 2026-12-22 | 053 用户要求跳过闭卷自测；12-17 ~ 12-21 到期复习未覆盖 | 053 按完成记录，题目进入 12-23 起复习队列；到期项顺延，在后续热身覆盖 052 / 051 / 050 |
+| 2026-12-20 | 暂跳 054，先学习 055 | 合并后按主线记录保留 052、053 已完成，054 暂跳未完成；055 按 React Router 8.5.5 验收 |
 
 ## 薄弱点与补强
 
@@ -628,3 +639,4 @@
 | 2026-12-14 | 051 | TanStack Query III：SSR、预取与 SWR 对比 | ~2h | 热身 2.4/3（049 Q3、050 mutation/乐观更新复盘）；依赖查询 enabled 禁用态、useQueries 并行、5.108 queryClient.query 预取与 API 演进、SSR dehydrate/HydrationBoundary；DependentLab / PrefetchLab / HydrationLab 实现与 review；自测 3.8/5（预取 API 演进与 SWR 选型待补）；typecheck/lint/build 通过 |
 | 2026-12-16 | 052 | 数据层架构：API Client、DTO、错误与取消 | ~2h（跨 12-15/16） | 热身 1.6/3（fetch 4xx / AbortError 混淆）；分层、AbortSignal.any + timeout、错误分类、DTO 校验映射、queryOptions/retry；代码由 Claude 代写（errors/client/tasks/http/queryOptions/TaskLab）；8 种 mock 场景实验通过；首测 2.4/5，补测 3/3 通过；typecheck/lint/build 通过 |
 | 2026-12-22 | 053 | 实时数据：WebSocket/SSE 与缓存同步 | ~2h（跨 12-16~18，12-22 收尾） | 热身 1.8/3（fetch 错误分类、invalidate/setQueryData、Effect 清理）；SSE 选型、setQueryData 补丁 vs invalidate、重连 / Last-Event-ID / 轮询兜底；mockRealtime + MockEventSource + useRealtimeTasks + RealtimeLab；修复 useEffect 依赖、MessageEvent 类型、prev 保护、updatedAt 防旧、taskKeys 单复数前缀；实验确认通过；用户要求跳过闭卷自测；typecheck/lint/build 通过 |
+| 2026-12-22 | 055 | React Router 数据路由 | 12-20 至 2026-12-22 | 自测约 4/5，定向补测通过；用户委托 Codex 实现任务面板，浏览器验收通过；typecheck/lint/build 通过，统计页按需加载 |
